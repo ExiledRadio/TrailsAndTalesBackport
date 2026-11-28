@@ -11,7 +11,9 @@ import org.objectweb.asm.tree.MethodNode;
  * P2, 1.20's step sounds for players: {@code Entity.move}'s one call {@code this.playStepSound(blockpos, block)}
  * becomes {@code StepSounds.playStepSound(this, blockpos, block)} (same arguments on the stack, nothing else moves).
  * The hook plays 1.20.6's {@code Player.playStepSound} for players and calls the entity's own method for every other
- * entity, so overrides keep working.
+ * entity, so overrides keep working. In the same method, the swim sound 1.12.2 plays instead of a step in water becomes
+ * {@code StepSounds.swimSound(this, sound, volume, pitch)}: 1.20.6's {@code Player.playStepSound} adds a muffled step
+ * while walking on the bottom.
  */
 public final class StepSoundTransformer implements IClassTransformer {
 
@@ -50,6 +52,36 @@ public final class StepSoundTransformer implements IClassTransformer {
                 "com/exiledradio/trailsandtalesbackport/misc/StepSounds", "playStepSound",
                 "(L" + ENTITY + ";Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/Block;)V", false));
         Asm.applied(PATCH + " Entity.move playStepSound");
+        patchSwim(move);
         return true;
+    }
+
+    /**
+     * The water branch next to it: the first {@code this.playSound(sound, volume, pitch)} after {@code this.getSwimSound()}
+     * becomes {@code StepSounds.swimSound(this, sound, volume, pitch)} (same stack), which also plays 1.20.6's muffled step
+     * for a player walking on the bottom.
+     */
+    static void patchSwim(MethodNode move) {
+        boolean afterSwim = false;
+        MethodInsnNode play = null;
+        int swims = 0;
+        for (AbstractInsnNode insn : move.instructions.toArray()) {
+            if (Asm.isCall(insn, ENTITY, "getSwimSound", "func_184184_Z", "()Lnet/minecraft/util/SoundEvent;")) {
+                afterSwim = true;
+                swims++;
+            } else if (afterSwim && insn.getOpcode() == Opcodes.INVOKEVIRTUAL
+                    && Asm.isCall(insn, ENTITY, "playSound", "func_184185_a", "(Lnet/minecraft/util/SoundEvent;FF)V")) {
+                play = (MethodInsnNode) insn;
+                afterSwim = false;
+            }
+        }
+        if (swims != 1 || play == null) {
+            Asm.LOG.warn("{} swim part skipped: Entity.move has {} getSwimSound calls, expected 1 followed by playSound", PATCH, swims);
+            return;
+        }
+        move.instructions.set(play, new MethodInsnNode(Opcodes.INVOKESTATIC,
+                "com/exiledradio/trailsandtalesbackport/misc/StepSounds", "swimSound",
+                "(L" + ENTITY + ";Lnet/minecraft/util/SoundEvent;FF)V", false));
+        Asm.applied(PATCH + " Entity.move swim sound");
     }
 }

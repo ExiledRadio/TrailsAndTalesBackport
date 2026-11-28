@@ -3,6 +3,7 @@ package com.exiledradio.trailsandtalesbackport.archaeology;
 import com.exiledradio.backportcore.gameevent.GameEvent;
 import com.exiledradio.trailsandtalesbackport.common.Vibrations;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockCactus;
 import net.minecraft.block.BlockFalling;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.EnumPushReaction;
@@ -14,13 +15,17 @@ import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.common.EnumPlantType;
+import net.minecraftforge.common.IPlantable;
 
 import java.util.Random;
 
@@ -186,6 +191,34 @@ public class BlockSuspicious extends BlockFalling {
     @Override
     public EnumPushReaction getPushReaction(IBlockState state) {
         return EnumPushReaction.DESTROY;
+    }
+
+    /**
+     * 1.20: suspicious sand is in {@code #sand}, so cactus, dead bushes and sugar cane (beside water) grow on it as on
+     * sand ({@code CactusBlock}, {@code #dead_bush_may_place_on}, {@code SugarCaneBlock}). Suspicious gravel is in
+     * neither {@code #sand} nor {@code #dirt}, so it holds none of them. 1.12.2's default answers by block, and knew
+     * neither.
+     */
+    @Override
+    public boolean canSustainPlant(IBlockState state, IBlockAccess world, BlockPos pos, EnumFacing direction,
+                                   IPlantable plantable) {
+        if (this.turnsInto.getBlock() != Blocks.SAND) {
+            return super.canSustainPlant(state, world, pos, direction, plantable);
+        }
+        EnumPlantType type = plantable.getPlantType(world, pos.offset(direction));
+        if (plantable instanceof BlockCactus || type == EnumPlantType.Desert) {
+            return true;
+        }
+        if (type == EnumPlantType.Beach) {
+            for (EnumFacing side : EnumFacing.Plane.HORIZONTAL) {
+                IBlockState next = world.getBlockState(pos.offset(side));
+                if (next.getMaterial() == Material.WATER || next.getBlock() == Blocks.FROSTED_ICE) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return super.canSustainPlant(state, world, pos, direction, plantable);
     }
 
     /**

@@ -172,3 +172,11 @@ With **Backport Core `core-locate-biome`** (its dev jar as `deps/BackportCore-lo
 *   1.20's underwater fog color: Backport Core's `water.WaterColors` (`core-tt`); Update Aquatic reads it.
 *   The glow squid spawn entry is Caves & Cliffs'; amethyst geodes, glow lichen, tuff and copper in the grove come
     from C&C's own 1.12 generation where installed.
+
+## Bone meal (1.0.6)
+
+1.20.6's `GrassBlock.performBonemeal`: where a try lands on air, 1 in 8 grows the biome's first flower feature, the
+grove's `flower_cherry` (96 tries, 6 across, 2 up or down, pink petals of any facing and 1 to 4 flowers), set with flag 2.
+`BiomeCherryGrove.plantFlower` (which 1.12.2's `BlockGrass.grow` calls at that point) places the same patch through
+`CherryGroveDecorator.bonemealPetals`. With pink petals off, 1.12.2's flowers. `-Pselftest=fixes` bone meals a grass
+field set to the grove (petals, no 1.12.2 flowers) and one set to plains (flowers, no petals).

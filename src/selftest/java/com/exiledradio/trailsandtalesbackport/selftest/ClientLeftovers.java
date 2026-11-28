@@ -137,6 +137,21 @@ final class ClientLeftovers {
         ok(Look120.dimensionReason(true, -1, 0) == Look120.Reason.OTHER, "respawning after death: the menu background");
         ok(Look120.dimensionReason(false, 0, 7) == Look120.Reason.OTHER, "another dimension: the menu background");
 
+        // 1.0.6's client fixes: P23 and wet wolves.
+        ok(com.exiledradio.trailsandtalesbackport.asm.Asm.APPLIED.contains("P23 WorldClient.showBarrierParticles"),
+                "P23 is applied on the client: " + com.exiledradio.trailsandtalesbackport.asm.Asm.APPLIED);
+        net.minecraft.entity.passive.EntityWolf wet = new net.minecraft.entity.passive.EntityWolf(this.mc.world);
+        net.minecraftforge.fml.relauncher.ReflectionHelper.setPrivateValue(net.minecraft.entity.passive.EntityWolf.class, wet, true,
+                "isWet", "field_70925_g");
+        float tint = com.exiledradio.trailsandtalesbackport.wolf.client.RenderWolfVariant.wetTint(wet, 0.0F);
+        ok(Math.abs(tint - Math.min(wet.getShadingWhileWet(0.0F), 1.0F)) < 1.0E-6F,
+                "a wet wolf's body is tinted by its wet shade alone, not also by its brightness: " + tint);
+        boolean fixes = com.exiledradio.trailsandtalesbackport.ModConfig.mechanics.bugFixes;
+        com.exiledradio.trailsandtalesbackport.ModConfig.mechanics.bugFixes = false;
+        ok(com.exiledradio.trailsandtalesbackport.wolf.client.RenderWolfVariant.wetTint(wet, 0.0F) < 0.0F,
+                "with the fixes off, 1.12.2's darker color is left alone");
+        com.exiledradio.trailsandtalesbackport.ModConfig.mechanics.bugFixes = fixes;
+
         // Other mods' signs: none in the dev client, so nothing is wrapped (vanilla's and ours are not).
         ok(OtherSignRenderer.WRAPPED.isEmpty(), "no sign renderer of this mod or vanilla's is wrapped: " + OtherSignRenderer.WRAPPED);
     }

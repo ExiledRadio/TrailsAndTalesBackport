@@ -1,13 +1,17 @@
 package com.exiledradio.trailsandtalesbackport.biome;
 
+import com.exiledradio.trailsandtalesbackport.cherry.CherryContent;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntityRabbit;
 import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.BiomeDecorator;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+
+import java.util.Random;
 
 /**
  * 1.20's cherry grove ({@code worldgen/biome/cherry_grove.json}, from the 1.20.6 jar's data generator) as a 1.12.2
@@ -74,6 +78,20 @@ public class BiomeCherryGrove extends Biome {
     @Override
     public BiomeDecorator createBiomeDecorator() {
         return getModdedBiomeDecorator(new CherryGroveDecorator());
+    }
+
+    /**
+     * Bone meal on grass: 1.20's {@code GrassBlock.performBonemeal} grows the biome's first flower feature where 1.12.2
+     * would plant one flower, and the grove's is {@code flower_cherry}, so a patch of pink petals grows around the spot
+     * instead of 1.12.2's poppies and dandelions. Without pink petals (the cherry stream off), 1.12.2's flowers.
+     */
+    @Override
+    public void plantFlower(World world, Random rand, BlockPos pos) {
+        if (CherryContent.petals == null) {
+            super.plantFlower(world, rand, pos);
+        } else {
+            CherryGroveDecorator.bonemealPetals(world, rand, pos);
+        }
     }
 
     @Override

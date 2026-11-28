@@ -176,3 +176,10 @@ them the by-name way.
 *   A real arrow flying into a pot (the impact event was posted directly), a piston pushing one, a hopper block
     ticking into one.
 *   With Village & Pillage, Caves & Cliffs or Update Aquatic installed (their stew, dyes, candles; ocean ruins).
+
+## Plants on suspicious sand (1.0.6)
+
+1.20 puts suspicious sand in `#sand`, so cactus, dead bushes (`#dead_bush_may_place_on`) and sugar cane beside water
+grow on it; suspicious gravel is in neither `#sand` nor `#dirt`. `BlockSuspicious.canSustainPlant` answers so for the
+sand one. Bamboo on both (`#bamboo_plantable_on`) is not done here: the bamboo plant is Village & Pillage's
+(`bamboo.plant` is its exact copy), so its soil list is a request there.

@@ -72,6 +72,7 @@ public final class SelfTestRunner {
             new JigsawDumpSelfTest(),
             new MechanicsSelfTest(),
             new MechanicsLowSelfTest(),
+            new BugFixesSelfTest(),
     };
 
     private final List<String> wanted;

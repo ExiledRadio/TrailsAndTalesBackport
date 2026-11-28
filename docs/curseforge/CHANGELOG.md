@@ -1,3 +1,21 @@
+# 1.0.6
+
+*   **Farmers plant torchflower seeds and pitcher pods**, as in 1.20: with Village & Pillage Backport installed, villagers pick them up and farmers plant them on farmland. Like 1.20's, they never harvest them.
+*   **Bone meal in a cherry grove grows pink petals**, a patch around where 1.12.2 grew a flower, instead of poppies and dandelions.
+*   **Cactus, dead bushes and sugar cane grow on suspicious sand**, as on sand.
+*   **Walking on the bottom underwater** plays the block's step sound, muffled, with the swimming sound (part of 1.20 Step Sounds).
+*   **1.20.x Bug Fixes**, a new setting on the Mechanics page (on by default):
+    *   Falling anvils no longer destroy items and experience orbs.
+    *   Tamed wolves no longer attack an armor stand you hit.
+    *   Armor stands no longer make bubbles underwater.
+    *   Slime spawners work outside slime chunks and swamps.
+    *   Chorus fruit's teleport sound plays once, where you land, and you hear it too.
+    *   Shulker boxes update observers when they start and finish opening or closing.
+    *   A held barrier's particles show at Minimal particles.
+    *   Wet wolves are no longer drawn extra dark in dim light.
+
+Needs Backport Core 1.4.9 or newer.
+
 # 1.0.5
 
 *   **Fixed: on a server, brushing with the brush in your offhand kicked you** ("Internal server error"). Singleplayer was not affected.

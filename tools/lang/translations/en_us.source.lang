@@ -58,12 +58,11 @@ config.trailsandtalesbackport.mechanics.entityNames=Names of Looked-At Entities
 config.trailsandtalesbackport.mechanics.gameRules=1.20 Game Rules
 config.trailsandtalesbackport.mechanics.barrierParticles=No Barrier Landing Particles
 config.trailsandtalesbackport.mechanics.witherColor=1.20 Wither Color
+config.trailsandtalesbackport.mechanics.bugFixes=1.20.x Bug Fixes
 config.trailsandtalesbackport.lookAndFeel=Look and Feel
 config.trailsandtalesbackport.lookAndFeel.enabled=Enabled
 config.trailsandtalesbackport.lookAndFeel.gameMusic=A Familiar Room in the Game Music
 config.trailsandtalesbackport.lookAndFeel.biomeMusic=Biome Music
-debug.profiler_chart.help=F3 + 1 = Show profiler chart
-debug.fps_charts.help=F3 + 2 = Show FPS and TPS charts
 config.trailsandtalesbackport.presentation1205=1.20.5 World Warnings and Viossa
 config.trailsandtalesbackport.presentation1205.chunkToasts=Chunk Load and Save Failure Toasts
 config.trailsandtalesbackport.presentation1205.lowDiskSpace=Low Disk Space Warnings
@@ -136,6 +135,7 @@ config.trailsandtalesbackport.mechanics.entityNames.tooltip=1.20.3: the custom n
 config.trailsandtalesbackport.mechanics.gameRules.tooltip=1.20.2 to 1.20.5's game rules: enderPearlsVanishOnDeath, projectilesCanBreakBlocks, playersNetherPortalDefaultDelay, playersNetherPortalCreativeDelay and spawnChunkRadius; and randomTickSpeed also sets how fast snow and ice form and cauldrons fill in the rain (0 stops them).
 config.trailsandtalesbackport.mechanics.barrierParticles.tooltip=1.20.2: landing on a barrier makes no particles.
 config.trailsandtalesbackport.mechanics.witherColor.tooltip=1.20: Wither's particles are the lighter gray-brown of 1.20.
+config.trailsandtalesbackport.mechanics.bugFixes.tooltip=1.20.x's fixes to old behavior: falling anvils spare items and experience orbs; tamed wolves leave armor stands alone; armor stands make no bubbles underwater; slime spawners work outside slime chunks; chorus fruit's sound plays where you land; shulker boxes update observers as they open and close; a held barrier's particles show at Minimal particles; wet wolves are not drawn darker by the light.
 config.trailsandtalesbackport.lookAndFeel.tooltip=1.20's look: the cherry grove panorama, the title logo, splashes, menu music and the rest.
 config.trailsandtalesbackport.lookAndFeel.enabled.tooltip=1.20's title screen, splashes, menu music, options and loading screen through Backport Core.
 config.trailsandtalesbackport.lookAndFeel.gameMusic.tooltip=1.20 adds A Familiar Room to the music that plays in every overworld biome.

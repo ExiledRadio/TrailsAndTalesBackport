@@ -43,6 +43,11 @@ public final class TrailsAndTalesCore implements IFMLLoadingPlugin {
             "com.exiledradio.trailsandtalesbackport.asm.PortalTimeTransformer", // P18
             "com.exiledradio.trailsandtalesbackport.asm.PrecipitationTransformer", // P19
             "com.exiledradio.trailsandtalesbackport.asm.EntityNameTransformer", // P20
+            "com.exiledradio.trailsandtalesbackport.asm.VillagerSeedTransformer", // P21
+            "com.exiledradio.trailsandtalesbackport.asm.FallingBlockTransformer", // P22
+            "com.exiledradio.trailsandtalesbackport.asm.BarrierParticleTransformer", // P23
+            "com.exiledradio.trailsandtalesbackport.asm.ChorusSoundTransformer", // P24
+            "com.exiledradio.trailsandtalesbackport.asm.WolfTargetTransformer", // P25
     };
 
     @Override

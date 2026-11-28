@@ -104,6 +104,47 @@ melee hitbox (no 1.12.2 code to match found); end portal arrival tickets (1.12.2
   dead player, portal delays, the snow/ice chance at 0, 3 and 300, `spawnChunkRadius` and Tricky Trials' 0); the
   pearl sound (and none for a teleport without a pearl); Wither's color. Each with its setting off.
 
+## The xisumavoid audit's gaps (1.0.6)
+
+Checked against the 1.20.6 jar (Mojang's names), behind `mechanics.bugFixes` unless said:
+
+- P22: `FallingBlockEntity.causeFallDamage` hurts `LIVING_ENTITY_STILL_ALIVE` and `NO_CREATIVE_OR_SPECTATOR` only, so a
+  landing anvil leaves items and experience orbs (1.12.2 destroyed them).
+- P25: `Wolf.wantsToAttack` adds `ArmorStand` to creepers and ghasts. (1.20.6 also leaves tamed animals alone; that
+  clause is older than 1.20 and was not part of the audit, so it is not added.)
+- P24: `ChorusFruitItem.finishUsingItem` plays one `CHORUS_FRUIT_TELEPORT`, at the destination, with `playSound(null, ...)`.
+- P23: the barrier's `block_marker` particle overrides the limiter (`ParticleTypes.BLOCK_MARKER` is registered with
+  `overrideLimiter`); 1.12.2's barrier particle is dropped at Minimal. Client-only patch; its hook is tested on the server.
+- Shulker boxes: 1.20.2's `doNeighborUpdates` adds `updateNeighbourShapes`, which observers see, at the four moments the
+  lid starts or stops. Done here as `updateObservingBlocksAt`, from a per-tick look at each box's status. The plain
+  neighbor update is 1.19.3's and Wild Update Backport's (`changes.shulkerBoxes`), so it is not done twice.
+- Armor stands: `#can_breathe_under_water` lists `armor_stand` (1.20.3), so no air runs out and no bubbles come out.
+- Slime spawners: `Slime.checkSlimeSpawnRules` returns `checkMobSpawnRules` (a block below to spawn on) first for
+  `MobSpawnType.isSpawner`; the spawner still wants room. Magma cubes keep theirs.
+- Wet wolves: `WolfRenderer.render` tints the body by `getWetShade` alone and resets it before the layers; 1.12.2's
+  `RenderWolf` also multiplied by `getBrightness()`, which the light map already applies.
+- Under water, a player walking on the bottom also plays the block's step muffled (P2, `misc.stepSounds`):
+  `Player.playStepSound` when `isInWater()`.
+- Creative players breaking an armor stand in one hit (1.20.2's fix) was already 1.12.2's: `isCreativePlayer` breaks it
+  at once. Checked, not changed.
+
+Tests (`-Pselftest=fixes`, `BugFixesSelfTest`): an anvil's `fall` over an item, an orb and a pig (off: item and orb
+gone); a world listener sees the barrier particle forced (off: not); a zombie eating chorus fruit makes one sound where
+it lands (off: two); a tamed wolf and an armor stand, a zombie (off: attacks the stand); a shulker box ticked open and
+shut updates an observer four times and the observer has a tick pending; an armor stand under water for 400 ticks keeps
+its air (off: runs out); `canEntitySpawnSpawner` for a slime at y 100 outside a swamp (off: refused; needs a floor);
+a creative player's one hit; the muffled step on stone, none when off the bottom or with step sounds off.
+
+Left: the supporting-block rule (23w18a; a rewrite of how 1.12.2 finds the block under an entity), riding with slow falling,
+levitation or Jump Boost (slow falling is Update Aquatic's effect, and a ridden mob's effects are Backport Core's
+riding work), seed-deterministic loot (random sequences for
+every loot table), minecart passenger positions (1.20.2's attachment points), map icons for monuments and mansions
+(explorer maps are other backports'), projectiles keeping their owner through portals (1.12.2 does not even save an
+arrow's owner), chorus flowers and `projectilesCanBreakBlocks` (1.12.2's projectiles never break chorus flowers, so the
+rule has nothing to cover), "Grass" to "Short Grass" (Core's version wording), and the creeper and wither glow layer and
+spawner rendering fixes (not checked against 1.12.2's renderers). Dispensed boats sitting in the water (1.20's dispenser puts the boat 1.25 blocks out, not 1.125): boats and their
+dispenser behavior are Backport Core's, so that is a Core request.
+
 ## Not done, not tested
 
 - `EntityAIAttackMelee.shouldExecute`'s case with no path (1.20.2 starts the goal when already in melee range) keeps

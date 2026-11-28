@@ -163,6 +163,7 @@ config.trailsandtalesbackport.mechanics.entityNames=Назви сутносте�
 config.trailsandtalesbackport.mechanics.gameRules=Ігрові правила (1.20)
 config.trailsandtalesbackport.mechanics.barrierParticles=Без частинок приземлення на бар'єрах
 config.trailsandtalesbackport.mechanics.witherColor=Колір висушування (1.20)
+config.trailsandtalesbackport.mechanics.bugFixes=Виправлення помилок з 1.20.x
 
 # --- common ---
 subtitles.trailsandtalesbackport.item.axe.strip=Сокира скрегоче
@@ -477,6 +478,7 @@ config.trailsandtalesbackport.mechanics.entityNames.tooltip=1.20.3: власна
 config.trailsandtalesbackport.mechanics.gameRules.tooltip=Ігрові правила з 1.20.2–1.20.5: enderPearlsVanishOnDeath, projectilesCanBreakBlocks, playersNetherPortalDefaultDelay, playersNetherPortalCreativeDelay та spawnChunkRadius; а randomTickSpeed також визначає, як швидко утворюються сніг і лід та наповнюються казани під дощем (0 зупиняє це).
 config.trailsandtalesbackport.mechanics.barrierParticles.tooltip=1.20.2: приземлення на бар'єр не створює частинок.
 config.trailsandtalesbackport.mechanics.witherColor.tooltip=1.20: частинки ефекту «Висушування» мають світліший сіро-коричневий колір з 1.20.
+config.trailsandtalesbackport.mechanics.bugFixes.tooltip=Виправлення помилок з 1.20.x: ковадла, що падають, не знищують предмети й сфери досвіду; приручені вовки не чіпають стійки для обладунків; стійки для обладунків не пускають бульбашок під водою; породжувачі слимаків працюють поза чанками слимаків; звук фрукта хорусу лунає там, де ви приземлилися; шалкерові коробки активують спостерігачі під час відкриття та закриття; частинки бар'єра в руці видно й за мінімуму частинок; мокрі вовки не темнішають від світла додатково.
 config.trailsandtalesbackport.lookAndFeel.tooltip=Вигляд 1.20: панорама вишневого гаю, логотип головного меню, спливні тексти, музика меню та решта.
 config.trailsandtalesbackport.lookAndFeel.enabled.tooltip=Головне меню, спливні тексти, музика меню, налаштування та екран завантаження з 1.20 через Backport Core.
 config.trailsandtalesbackport.lookAndFeel.gameMusic.tooltip=У 1.20 трек A Familiar Room додано до музики, що звучить в усіх біомах Верхнього світу.

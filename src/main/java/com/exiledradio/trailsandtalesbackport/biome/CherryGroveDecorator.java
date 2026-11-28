@@ -308,6 +308,26 @@ public class CherryGroveDecorator extends BiomeDecorator {
      */
     static int patch(World world, Random random, BlockPos origin, int tries, int spread, int ySpread,
                      IBlockState state, BlockPinkPetals petals) {
+        return patch(world, random, origin, tries, spread, ySpread, state, petals, 2 | 16);
+    }
+
+    /**
+     * {@code flower_cherry} grown by bone meal: 1.20's {@code GrassBlock.performBonemeal} places the biome's first flower
+     * feature where it would have put a flower, which in the grove is this whole patch of petals.
+     *
+     * @return the petals placed
+     */
+    public static int bonemealPetals(World world, Random random, BlockPos origin) {
+        BlockPinkPetals petals = CherryContent.petals;
+        if (petals == null) {
+            return 0;
+        }
+        // 1.20's features set blocks with flag 2 (to clients, no neighbor updates), at worldgen and from bone meal alike.
+        return patch(world, random, origin, PETALS_TRIES, PETALS_SPREAD, PETALS_Y_SPREAD, null, petals, 2);
+    }
+
+    static int patch(World world, Random random, BlockPos origin, int tries, int spread, int ySpread,
+                     IBlockState state, BlockPinkPetals petals, int flags) {
         int placed = 0;
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         for (int i = 0; i < tries; i++) {
@@ -326,7 +346,7 @@ public class CherryGroveDecorator extends BiomeDecorator {
                         .withProperty(BlockPinkPetals.AMOUNT, 1 + (pick >> 2));
             }
             if (canStand(world, at, place)) {
-                world.setBlockState(at.toImmutable(), place, 2 | 16);
+                world.setBlockState(at.toImmutable(), place, flags);
                 placed++;
             }
         }

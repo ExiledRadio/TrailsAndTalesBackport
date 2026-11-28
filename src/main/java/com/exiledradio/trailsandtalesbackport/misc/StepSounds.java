@@ -5,13 +5,19 @@ import com.exiledradio.trailsandtalesbackport.ModConfig;
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCarpet;
+import net.minecraft.block.BlockFence;
+import net.minecraft.block.BlockFenceGate;
+import net.minecraft.block.BlockWall;
 import net.minecraft.block.SoundType;
+import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import java.lang.invoke.MethodHandle;
@@ -89,6 +95,43 @@ public final class StepSounds {
             }
         }
         callOwn(entity, pos, block);
+    }
+
+    /** For the self-test: the block of the last muffled underwater step, or null. */
+    public static volatile Block lastUnderwater;
+
+    /**
+     * P2, {@code Entity.move}'s swim sound, which 1.12.2 plays in water instead of a step. 1.20.6's
+     * {@code Player.playStepSound} plays the swim sound and the block's step muffled (0.05 of its volume, pitch 0.8),
+     * reached only while the player walks on the bottom ({@code Entity.vibrationAndSoundEffectsFromBlock}: on the
+     * ground or a ladder). Swimming above the bottom plays the swim sound alone, as before.
+     */
+    public static void swimSound(Entity entity, SoundEvent sound, float volume, float pitch) {
+        entity.playSound(sound, volume, pitch);
+        if (!(entity instanceof EntityPlayer) || !enabled()) {
+            return;
+        }
+        EntityPlayer player = (EntityPlayer) entity;
+        if (!player.onGround && !player.isOnLadder()) {
+            return;
+        }
+        // Entity.move's step block: 0.2 below the feet, or the fence, wall or gate a block lower.
+        BlockPos pos = new BlockPos(MathHelper.floor(entity.posX), MathHelper.floor(entity.posY - 0.2D), MathHelper.floor(entity.posZ));
+        IBlockState state = entity.world.getBlockState(pos);
+        if (state.getMaterial() == Material.AIR) {
+            IBlockState below = entity.world.getBlockState(pos.down());
+            Block b = below.getBlock();
+            if (b instanceof BlockFence || b instanceof BlockWall || b instanceof BlockFenceGate) {
+                pos = pos.down();
+                state = below;
+            }
+        }
+        if (state.getMaterial() == Material.AIR || state.getMaterial().isLiquid()) {
+            return;
+        }
+        SoundType t = state.getBlock().getSoundType(state, entity.world, pos, entity);
+        entity.playSound(t.getStepSound(), t.getVolume() * 0.05F, t.getPitch() * 0.8F);
+        lastUnderwater = state.getBlock();
     }
 
     private static void callOwn(Entity entity, BlockPos pos, Block block) {

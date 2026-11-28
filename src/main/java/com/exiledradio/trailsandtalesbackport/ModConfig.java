@@ -402,6 +402,13 @@ public final class ModConfig {
         @Config.Comment("1.20: Wither's particles are the lighter gray-brown of 1.20.")
         @Config.LangKey("config.trailsandtalesbackport.mechanics.witherColor")
         public boolean witherColor = true;
+
+        @Config.Comment({"1.20.x's fixes to old behavior: falling anvils spare items and experience orbs; tamed wolves leave",
+                "armor stands alone; armor stands make no bubbles underwater; slime spawners work outside slime chunks;",
+                "chorus fruit's sound plays where you land; shulker boxes update observers as they open and close; a held",
+                "barrier's particles show at Minimal particles; wet wolves are not drawn darker by the light."})
+        @Config.LangKey("config.trailsandtalesbackport.mechanics.bugFixes")
+        public boolean bugFixes = true;
     }
 
     public static final class LookAndFeel {

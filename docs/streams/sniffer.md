@@ -127,6 +127,16 @@ random: first seed after 420-4160 ticks). `-Pselftest=all`: **`pass=521 fail=0`*
     (1.14): without it there is none.
 *   **Head turn limit**: `SnifferHead` gives the look helper and the body helper 1.20's 50 degrees (1.12.2 fixes 75).
 
+## Farmers plant the seeds (1.0.6, P21)
+
+1.20.6's `Villager.WANTED_ITEMS` adds torchflower seeds and pitcher pods, and `hasFarmSeeds` and `HarvestFarmland` plant
+anything in `#villager_plantable_seeds` on empty farmland. Neither is ever harvested: the torchflower crop turns into a
+torchflower instead of ripening, and the pitcher crop is not a `CropBlock`. P21 makes `EntityVillager` pick both up
+(`updateEquipmentIfNeeded`) and count them as seeds (`isFarmItemInInventory`), only with Village & Pillage Backport,
+whose `EntityAIFarm` plants any item that grows on farmland as a crop; both items are `ItemSeeds` on farmland, so it
+plants them with no compile link. Without it, 1.12.2's villagers are unchanged. `-Pselftest=fixes` checks the pickup,
+the seed check, the gate, and with Village & Pillage in `eclipse/mods`, its goal planting each crop.
+
 ## Elsewhere
 
 *   **Game events**: 1.20's digging `entity_action` and the egg's `block_place` are posted since stream Sc

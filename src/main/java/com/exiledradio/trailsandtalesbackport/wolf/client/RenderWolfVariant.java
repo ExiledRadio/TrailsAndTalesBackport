@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.wolf.client;
 
+import com.exiledradio.trailsandtalesbackport.mechanics.BugFixes;
 import com.exiledradio.backportcore.presentation.VanillaRevisions;
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 import com.exiledradio.trailsandtalesbackport.wolf.WolfArmor;
@@ -80,8 +81,39 @@ public class RenderWolfVariant extends RenderWolf {
     @Override
     public void doRender(EntityWolf wolf, double x, double y, double z, float entityYaw, float partialTicks) {
         this.mainModel = modelFor(wolf);
+        this.partialTicksForShade = partialTicks;
         super.doRender(wolf, x, y, z, entityYaw, partialTicks);
     }
+
+    /**
+     * 1.20.5's {@code WolfRenderer.render}: a wet wolf's body is shaded by {@code getWetShade} alone, and its armor and
+     * collar are not. 1.12.2's {@code RenderWolf} multiplied the shade by the wolf's brightness, which the light map
+     * already applies, so a wet wolf was drawn twice as dark in the shade, layers and all.
+     */
+    @Override
+    protected void renderModel(EntityWolf wolf, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw,
+                               float headPitch, float scaleFactor) {
+        float f = wetTint(wolf, this.partialTicksForShade);
+        boolean shade = f >= 0.0F;
+        if (shade) {
+            GlStateManager.color(f, f, f);
+        }
+        super.renderModel(wolf, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scaleFactor);
+        if (shade) {
+            GlStateManager.color(1.0F, 1.0F, 1.0F);
+        }
+    }
+
+    /** @return 1.20.5's tint of a wet wolf's body ({@code getWetShade}), or -1 to leave 1.12.2's color as it is */
+    public static float wetTint(EntityWolf wolf, float partialTicks) {
+        if (!wolf.isWolfWet() || !BugFixes.enabled()) {
+            return -1.0F;
+        }
+        return Math.min(wolf.getShadingWhileWet(partialTicks), 1.0F);
+    }
+
+    /** The frame's partial tick, which {@code renderModel} is not given. */
+    private float partialTicksForShade;
 
     static WolfVariant variant(EntityWolf wolf) {
         WolfData data = WolfData.of(wolf);

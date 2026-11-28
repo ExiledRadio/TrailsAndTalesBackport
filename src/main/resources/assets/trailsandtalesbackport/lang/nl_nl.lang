@@ -163,6 +163,7 @@ config.trailsandtalesbackport.mechanics.entityNames=Namen van bekeken entiteiten
 config.trailsandtalesbackport.mechanics.gameRules=Spelregels (1.20)
 config.trailsandtalesbackport.mechanics.barrierParticles=Geen landingsdeeltjes op barrières
 config.trailsandtalesbackport.mechanics.witherColor=Kleur van Verschrompeling (1.20)
+config.trailsandtalesbackport.mechanics.bugFixes=Bugfixes uit 1.20.x
 
 # --- common ---
 subtitles.trailsandtalesbackport.item.axe.strip=Bijl schraapt
@@ -477,6 +478,7 @@ config.trailsandtalesbackport.mechanics.entityNames.tooltip=1.20.3: de eigen naa
 config.trailsandtalesbackport.mechanics.gameRules.tooltip=Spelregels van 1.20.2 tot 1.20.5: enderPearlsVanishOnDeath, projectilesCanBreakBlocks, playersNetherPortalDefaultDelay, playersNetherPortalCreativeDelay en spawnChunkRadius; en randomTickSpeed bepaalt ook hoe snel sneeuw en ijs zich vormen en ketels zich vullen in de regen (0 stopt dat).
 config.trailsandtalesbackport.mechanics.barrierParticles.tooltip=1.20.2: landen op een barrière maakt geen deeltjes.
 config.trailsandtalesbackport.mechanics.witherColor.tooltip=1.20: de deeltjes van Verschrompeling hebben het lichtere grijsbruin van 1.20.
+config.trailsandtalesbackport.mechanics.bugFixes.tooltip=Bugfixes uit 1.20.x: vallende aambeelden sparen voorwerpen en ervaringsbollen; getemde wolven laten harnashouders met rust; harnashouders maken onder water geen bubbels; slijmkubuskooien werken ook buiten slijmchunks; het geluid van chorusfruit klinkt waar je landt; shulkerdozen activeren observeerders bij openen en sluiten; de deeltjes van een vastgehouden barrière verschijnen ook bij minimale deeltjes; natte wolven worden niet extra donker door het licht.
 config.trailsandtalesbackport.lookAndFeel.tooltip=Het uiterlijk van 1.20: het kersenboomgaardpanorama, het titellogo, de splashteksten, de menumuziek en de rest.
 config.trailsandtalesbackport.lookAndFeel.enabled.tooltip=Het hoofdmenu, de splashteksten, de menumuziek, de instellingen en het laadscherm uit 1.20 via Backport Core.
 config.trailsandtalesbackport.lookAndFeel.gameMusic.tooltip=1.20 voegt A Familiar Room toe aan de muziek die in elk bioom van de bovenwereld speelt.
