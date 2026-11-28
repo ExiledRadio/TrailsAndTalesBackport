@@ -125,6 +125,17 @@ Checked against the 1.20.6 jar (Mojang's names), behind `mechanics.bugFixes` unl
   `RenderWolf` also multiplied by `getBrightness()`, which the light map already applies.
 - Under water, a player walking on the bottom also plays the block's step muffled (P2, `misc.stepSounds`):
   `Player.playStepSound` when `isInWater()`.
+- Projectiles through portals: 1.20.3's `Projectile.restoreFrom` keeps the cached owner on the copy a portal makes.
+  1.12.2 copies the entity through its saved data, which keeps no arrow's or fireball's shooter and finds a throwable's
+  thrower only by name in the new world. `EntityTravelToDimensionEvent` notes the owner by UUID (the copy keeps it) and
+  `EntityJoinWorldEvent` gives it back (arrows, `EntityThrowable`s, fireballs).
+- Already right, now tested: the camel's dash, sit, stand and eat game events (1.20.6's `Camel`), a hopper filling a
+  chiseled bookshelf posting `block_change` (1.20.2), hanging sign lines 60 pixels wide, and chorus plants holding no
+  hanging sign (1.20.2; 1.12.2's chorus box has no bottom center without a plant below).
+- Backport Core 1.5.0: works with it unchanged (T&T still needs only 1.4.9). Its P77 chorus part logs "skipped"
+  because P24 already took the call; T&T's hooks keep a silent eater quiet, as P77 would. Its P82 posts
+  `block_destroy` from `World.destroyBlock`, so a decorated pot a projectile shatters is now broken by hand (1.12.2's
+  `destroyBlock` steps) and posts one event, from the projectile, on either Core.
 - Creative players breaking an armor stand in one hit (1.20.2's fix) was already 1.12.2's: `isCreativePlayer` breaks it
   at once. Checked, not changed.
 
@@ -139,8 +150,7 @@ Left: the supporting-block rule (23w18a; a rewrite of how 1.12.2 finds the block
 levitation or Jump Boost (slow falling is Update Aquatic's effect, and a ridden mob's effects are Backport Core's
 riding work), seed-deterministic loot (random sequences for
 every loot table), minecart passenger positions (1.20.2's attachment points), map icons for monuments and mansions
-(explorer maps are other backports'), projectiles keeping their owner through portals (1.12.2 does not even save an
-arrow's owner), chorus flowers and `projectilesCanBreakBlocks` (1.12.2's projectiles never break chorus flowers, so the
+(explorer maps are other backports'), chorus flowers and `projectilesCanBreakBlocks` (1.12.2's projectiles never break chorus flowers, so the
 rule has nothing to cover), "Grass" to "Short Grass" (Core's version wording), and the creeper and wither glow layer and
 spawner rendering fixes (not checked against 1.12.2's renderers). Dispensed boats sitting in the water (1.20's dispenser puts the boat 1.25 blocks out, not 1.125): boats and their
 dispenser behavior are Backport Core's, so that is a Core request.

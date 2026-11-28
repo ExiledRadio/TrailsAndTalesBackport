@@ -406,7 +406,8 @@ public final class ModConfig {
         @Config.Comment({"1.20.x's fixes to old behavior: falling anvils spare items and experience orbs; tamed wolves leave",
                 "armor stands alone; armor stands make no bubbles underwater; slime spawners work outside slime chunks;",
                 "chorus fruit's sound plays where you land; shulker boxes update observers as they open and close; a held",
-                "barrier's particles show at Minimal particles; wet wolves are not drawn darker by the light."})
+                "barrier's particles show at Minimal particles; wet wolves are not drawn darker by the light; arrows, thrown items",
+                "and fireballs keep their owner through portals."})
         @Config.LangKey("config.trailsandtalesbackport.mechanics.bugFixes")
         public boolean bugFixes = true;
     }

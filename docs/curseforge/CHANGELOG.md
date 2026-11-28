@@ -13,6 +13,7 @@
     *   Shulker boxes update observers when they start and finish opening or closing.
     *   A held barrier's particles show at Minimal particles.
     *   Wet wolves are no longer drawn extra dark in dim light.
+    *   Arrows, thrown items and fireballs keep whoever shot them through a portal, so a kill on the other side still counts as theirs.
 
 Needs Backport Core 1.4.9 or newer.
 

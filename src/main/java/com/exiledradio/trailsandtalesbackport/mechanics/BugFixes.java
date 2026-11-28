@@ -9,6 +9,9 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityArmorStand;
 import net.minecraft.entity.monster.EntitySlime;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.entity.projectile.EntityFireball;
+import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityShulkerBox;
 import net.minecraft.util.EnumParticleTypes;
@@ -18,6 +21,8 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -25,10 +30,15 @@ import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
+import net.minecraftforge.fml.relauncher.ReflectionHelper;
+
+import javax.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.WeakHashMap;
 
 /**
@@ -41,7 +51,8 @@ import java.util.WeakHashMap;
  *   <li>a shulker box updates observers as its lid starts and stops moving (1.20.2);</li>
  *   <li>armor stands breathe underwater, so they make no bubbles (1.20.3);</li>
  *   <li>slime spawners spawn slimes anywhere, not only in slime chunks and swamps (1.20.3);</li>
- *   <li>wet wolves are shaded by the shake alone, not also by the light (1.20.5, {@code RenderWolfVariant}).</li>
+ *   <li>wet wolves are shaded by the shake alone, not also by the light (1.20.5, {@code RenderWolfVariant});</li>
+ *   <li>projectiles keep their owner through portals (1.20.3).</li>
  * </ul>
  */
 @Mod.EventBusSubscriber(modid = TrailsAndTalesBackport.MOD_ID)
@@ -182,6 +193,74 @@ public final class BugFixes {
                 event.world.updateObservingBlocksAt(pos, state.getBlock());
                 shulkerUpdates++;
             }
+        }
+    }
+
+    // ---- projectiles through portals (1.20.3) -----------------------------------------------------------------
+
+    /** Owners of projectiles changing dimension this tick, by the projectile's UUID (the copy keeps it). */
+    private static final Map<UUID, Entity> TRAVELING = new HashMap<UUID, Entity>();
+
+    /**
+     * 1.20.3's {@code Projectile.restoreFrom} carries the cached owner over to the copy a portal makes, so an arrow,
+     * snowball, ender pearl, potion or fireball that goes through still belongs to whoever shot it (kill credit,
+     * damage, pickup rights). 1.12.2 copies the projectile through its saved data, which keeps no arrow's or fireball's
+     * shooter and finds a throwable's thrower by name only in the new world, so the copy had no owner.
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void projectileTravels(EntityTravelToDimensionEvent event) {
+        Entity e = event.getEntity();
+        if (event.isCanceled() || e.world.isRemote || !enabled()) {
+            return;
+        }
+        Entity owner = ownerOf(e);
+        if (owner != null) {
+            TRAVELING.put(e.getUniqueID(), owner);
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void projectileArrives(EntityJoinWorldEvent event) {
+        if (event.getWorld().isRemote || TRAVELING.isEmpty()) {
+            return;
+        }
+        Entity e = event.getEntity();
+        Entity owner = TRAVELING.remove(e.getUniqueID());
+        if (owner != null && ownerOf(e) == null) {
+            setOwner(e, owner);
+        }
+    }
+
+    /** A travel another mod stopped after this one saw it leaves nothing behind past the tick. */
+    @SubscribeEvent
+    public static void serverTick(TickEvent.ServerTickEvent event) {
+        if (event.phase == TickEvent.Phase.END && !TRAVELING.isEmpty()) {
+            TRAVELING.clear();
+        }
+    }
+
+    @Nullable
+    static Entity ownerOf(Entity e) {
+        if (e instanceof EntityArrow) {
+            return ((EntityArrow) e).shootingEntity;
+        }
+        if (e instanceof EntityFireball) {
+            return ((EntityFireball) e).shootingEntity;
+        }
+        if (e instanceof EntityThrowable) {
+            return ((EntityThrowable) e).getThrower();
+        }
+        return null;
+    }
+
+    static void setOwner(Entity e, Entity owner) {
+        if (e instanceof EntityArrow) {
+            ((EntityArrow) e).shootingEntity = owner;
+        } else if (e instanceof EntityFireball && owner instanceof EntityLivingBase) {
+            ((EntityFireball) e).shootingEntity = (EntityLivingBase) owner;
+        } else if (e instanceof EntityThrowable && owner instanceof EntityLivingBase) {
+            ReflectionHelper.setPrivateValue(EntityThrowable.class, (EntityThrowable) e, (EntityLivingBase) owner,
+                    "thrower", "field_70192_c");
         }
     }
 

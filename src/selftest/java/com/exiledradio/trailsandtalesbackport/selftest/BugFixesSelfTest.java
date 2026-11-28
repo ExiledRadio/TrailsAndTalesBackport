@@ -1,5 +1,12 @@
 package com.exiledradio.trailsandtalesbackport.selftest;
 
+import com.exiledradio.backportcore.gameevent.GameEvent;
+import com.exiledradio.backportcore.gameevent.GameEvents;
+import com.exiledradio.trailsandtalesbackport.bookshelf.BookshelfContent;
+import com.exiledradio.trailsandtalesbackport.camel.CamelContent;
+import com.exiledradio.trailsandtalesbackport.camel.EntityCamel;
+import com.exiledradio.trailsandtalesbackport.hangingsign.BlockHangingSign;
+import com.exiledradio.trailsandtalesbackport.hangingsign.client.HangingSignRenderer;
 import com.exiledradio.trailsandtalesbackport.ModConfig;
 import com.exiledradio.trailsandtalesbackport.archaeology.ArchaeologyContent;
 import com.exiledradio.trailsandtalesbackport.asm.Asm;
@@ -27,6 +34,15 @@ import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.entity.projectile.EntityFireball;
+import net.minecraft.entity.projectile.EntitySmallFireball;
+import net.minecraft.entity.projectile.EntitySnowball;
+import net.minecraft.entity.projectile.EntityThrowable;
+import net.minecraft.entity.projectile.EntityTippedArrow;
+import net.minecraft.tileentity.TileEntityHopper;
+import net.minecraft.world.WorldServer;
+import net.minecraftforge.common.util.ITeleporter;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.init.SoundEvents;
@@ -80,6 +96,10 @@ public final class BugFixesSelfTest implements SelfTest {
         groveBonemeal(c);
         suspiciousSoil(c);
         underwaterSteps(c);
+        camelEvents(c);
+        snifferEvents(c);
+        bookshelfEvent(c);
+        hangingSigns(c);
         boolean was = ModConfig.mechanics.bugFixes;
         try {
             ModConfig.mechanics.bugFixes = true;
@@ -91,6 +111,7 @@ public final class BugFixesSelfTest implements SelfTest {
             armorStandAir(c);
             slimeSpawners(c);
             creativeArmorStand(c);
+            projectileOwners(c);
         } finally {
             ModConfig.mechanics.bugFixes = was;
         }
@@ -481,6 +502,155 @@ public final class BugFixesSelfTest implements SelfTest {
         stand.attackEntityFrom(DamageSource.causePlayerDamage(player), 1.0F);
         c.ok(stand.isDead, "a creative player breaks an armor stand in one hit (already so in 1.12.2)");
         player.capabilities.isCreativeMode = false;
+    }
+
+    // ---- camels' and the bookshelf's game events (1.20, 1.20.2) -----------------------------------------------
+
+    private static boolean eventsOn(Check c) {
+        boolean on = GameEvents.active();
+        if (!on) {
+            c.ok(true, "game events are off (no backport asks for them); camel and bookshelf events not checked");
+        }
+        return on;
+    }
+
+    private static void camelEvents(Check c) throws Exception {
+        if (!eventsOn(c) || CamelContent.enabled() == false) {
+            return;
+        }
+        BlockPos at = c.area().add(16, 0, 16);
+        SensorSelfTest.Ears ears = new SensorSelfTest.Ears(at.west(3));
+        GameEvents.add(c.world, ears);
+        try {
+            EntityCamel camel = new EntityCamel(c.world);
+            camel.setPosition(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+            c.world.spawnEntity(camel);
+            ears.clear();
+            camel.handleStartJump(80);
+            c.ok(ears.heard.contains(GameEvent.ENTITY_ACTION), "a camel's dash is an entity_action (1.20's Camel.handleStartJump): " + ears.heard);
+            ears.clear();
+            camel.sitDown();
+            c.ok(ears.heard.contains(GameEvent.ENTITY_ACTION), "a camel sitting down is an entity_action: " + ears.heard);
+            ears.clear();
+            camel.standUp();
+            c.ok(ears.heard.contains(GameEvent.ENTITY_ACTION), "a camel standing up is an entity_action: " + ears.heard);
+            ears.clear();
+            camel.standUpInstantly();
+            c.ok(ears.heard.contains(GameEvent.ENTITY_ACTION), "a camel standing up at once is an entity_action: " + ears.heard);
+            ears.clear();
+            camel.setHealth(camel.getMaxHealth() - 4.0F);
+            Method eat = EntityCamel.class.getDeclaredMethod("handleEating", EntityPlayer.class, ItemStack.class);
+            eat.setAccessible(true);
+            boolean ate = (Boolean) eat.invoke(camel, c.player("cameleater", at), new ItemStack(Blocks.CACTUS));
+            c.ok(ate && ears.heard.contains(GameEvent.EAT), "a camel eating cactus is an eat event: " + ears.heard);
+            camel.setDead();
+        } finally {
+            GameEvents.remove(c.world, ears);
+        }
+    }
+
+    private static void snifferEvents(Check c) {
+        if (!eventsOn(c) || SnifferContent.snifferEgg == null) {
+            return;
+        }
+        BlockPos at = c.area().add(16, 0, 16);
+        SensorSelfTest.Ears ears = new SensorSelfTest.Ears(at.west(3));
+        GameEvents.add(c.world, ears);
+        try {
+            com.exiledradio.trailsandtalesbackport.sniffer.EntitySniffer sniffer = new com.exiledradio.trailsandtalesbackport.sniffer.EntitySniffer(c.world);
+            sniffer.setPosition(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+            c.world.spawnEntity(sniffer);
+            sniffer.transitionTo(com.exiledradio.trailsandtalesbackport.sniffer.SnifferState.DIGGING);
+            ears.clear();
+            for (int i = 0; i < 10; i++) {
+                sniffer.onUpdate();
+            }
+            c.ok(ears.heard.contains(GameEvent.ENTITY_ACTION) && ears.sources.contains(sniffer),
+                    "a digging sniffer is an entity_action every 10 ticks (1.20's Sniffer): " + ears.heard);
+            sniffer.setDead();
+            ears.clear();
+            c.world.setBlockState(at.add(2, 0, 0), SnifferContent.snifferEgg.getDefaultState(), 3);
+            c.ok(ears.heard.contains(GameEvent.BLOCK_PLACE), "a sniffer egg placed is a block_place: " + ears.heard);
+        } finally {
+            GameEvents.remove(c.world, ears);
+        }
+    }
+
+    private static void bookshelfEvent(Check c) {
+        if (!eventsOn(c) || BookshelfContent.shelf == null) {
+            return;
+        }
+        BlockPos at = c.area().add(16, 0, 16);
+        c.world.setBlockState(at, BookshelfContent.shelf.getDefaultState(), 3);
+        c.world.setBlockState(at.up(), Blocks.HOPPER.getDefaultState(), 3);
+        TileEntityHopper hopper = (TileEntityHopper) c.world.getTileEntity(at.up());
+        hopper.setInventorySlotContents(0, new ItemStack(Items.BOOK, 1));
+        SensorSelfTest.Ears ears = new SensorSelfTest.Ears(at.west(3));
+        GameEvents.add(c.world, ears);
+        try {
+            for (int i = 0; i < 40; i++) {
+                hopper.update();
+            }
+            c.ok(hopper.getStackInSlot(0).isEmpty(), "the hopper put its book in the shelf");
+            c.ok(ears.heard.contains(GameEvent.BLOCK_CHANGE), "a hopper filling a chiseled bookshelf is a block_change (1.20.2): " + ears.heard);
+        } finally {
+            GameEvents.remove(c.world, ears);
+        }
+    }
+
+    // ---- hanging signs (rows the audit did not check) ----------------------------------------------------------
+
+    private static void hangingSigns(Check c) {
+        c.eq(60, HangingSignRenderer.MAX_WIDTH, "a hanging sign's lines are 60 pixels wide (1.20-pre3's longer lines)");
+        BlockPos at = c.area().add(4, 4, 4);
+        c.world.setBlockState(at, Blocks.CHORUS_PLANT.getDefaultState(), 2 | 16);
+        c.world.setBlockState(at.up(), Blocks.CHORUS_PLANT.getDefaultState(), 2 | 16);
+        c.ok(!BlockHangingSign.Ceiling.holdsCenter(c.world, at), "a chorus plant holds no hanging sign below it (1.20.2)");
+        c.world.setBlockState(at, Blocks.OAK_FENCE.getDefaultState(), 2 | 16);
+        c.ok(BlockHangingSign.Ceiling.holdsCenter(c.world, at), "a fence still holds one");
+    }
+
+    // ---- projectiles through portals (1.20.3) ------------------------------------------------------------------
+
+    private static void projectileOwners(Check c) {
+        WorldServer nether = c.world.getMinecraftServer().getWorld(-1);
+        if (!c.ok(nether != null, "the Nether is loaded")) {
+            return;
+        }
+        BlockPos at = c.area().add(4, 0, 4);
+        EntityZombie shooter = new EntityZombie(c.world);
+        shooter.setPosition(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        c.world.spawnEntity(shooter);
+
+        Entity moved = through(c, new EntityTippedArrow(c.world, shooter), at);
+        c.ok(moved instanceof EntityArrow && ((EntityArrow) moved).shootingEntity == shooter, "an arrow keeps its shooter through a portal (1.20.3)");
+        moved = through(c, new EntitySnowball(c.world, shooter), at);
+        c.ok(moved instanceof EntityThrowable && ((EntityThrowable) moved).getThrower() == shooter, "a snowball keeps its thrower through a portal");
+        moved = through(c, new EntitySmallFireball(c.world, shooter, 0, 0, 1), at);
+        c.ok(moved instanceof EntityFireball && ((EntityFireball) moved).shootingEntity == shooter, "a fireball keeps its shooter through a portal");
+
+        ModConfig.mechanics.bugFixes = false;
+        moved = through(c, new EntityTippedArrow(c.world, shooter), at);
+        ModConfig.mechanics.bugFixes = true;
+        c.ok(moved instanceof EntityArrow && ((EntityArrow) moved).shootingEntity == null, "with the fixes off, the arrow arrives with no shooter (1.12.2)");
+        shooter.setDead();
+    }
+
+    /** Sends a projectile from the overworld to the Nether, straight across (no portal built); @return its copy there */
+    @Nullable
+    private static Entity through(Check c, Entity projectile, BlockPos at) {
+        projectile.setPosition(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5);
+        c.world.spawnEntity(projectile);
+        Entity copy = projectile.changeDimension(-1, new ITeleporter() {
+            @Override
+            public void placeEntity(World world, Entity entity, float yaw) {
+                entity.setPosition(at.getX() + 0.5, 100, at.getZ() + 0.5);
+            }
+        });
+        if (copy != null) {
+            copy.setDead();
+        }
+        return copy;
     }
 
     // ---- a recording listener ----------------------------------------------------------------------------------
