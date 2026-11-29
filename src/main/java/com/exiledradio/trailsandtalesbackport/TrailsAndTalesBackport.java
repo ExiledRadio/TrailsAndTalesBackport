@@ -53,6 +53,7 @@ public final class TrailsAndTalesBackport {
         // placement).
         com.exiledradio.backportcore.creative.CreativePlacement.placeSpawnEggs(MOD_ID);
         NetworkHandler.init();
+        com.exiledradio.trailsandtalesbackport.smithing.ModdedArmorTrims.register();
         com.exiledradio.trailsandtalesbackport.cherry.CherryContent.preInit();
         com.exiledradio.trailsandtalesbackport.bamboo.BambooWoodContent.preInit();
         com.exiledradio.trailsandtalesbackport.migrate.FutureMcPairs.preInit();

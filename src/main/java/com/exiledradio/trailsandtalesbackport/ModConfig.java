@@ -260,6 +260,26 @@ public final class ModConfig {
         @Config.Comment("Amethyst geodes for this mod's copy of amethyst (only without Caves & Cliffs Backport).")
         @Config.LangKey("config.trailsandtalesbackport.smithing.geodes")
         public boolean geodes = true;
+
+        @Config.Comment({
+                "Bonus, beyond 1.20: armor trims on other mods' armor. Their icons show the trim, fitted to each",
+                "piece, and armor with a model of its own shows it on the model, not on horns or spikes.",
+                "  CHECKED - only the armor checked piece by piece, RLCraft and RLCraft Dregora's; other mods'",
+                "    armor shows trims as in 1.20,",
+                "  ALL - every mod's armor, fitted automatically where it was not checked,",
+                "  OFF - as in 1.20: other mods' armor takes a trim, but shows it only when it uses vanilla's",
+                "    armor model.",
+                "Hats, crowns, masks and glasses never take a trim. Client only; a server ignores it. Takes effect",
+                "at once."
+        })
+        @Setting.Client
+        @Config.LangKey("config.trailsandtalesbackport.smithing.moddedArmorTrims")
+        public ModdedArmorTrims moddedArmorTrims = ModdedArmorTrims.CHECKED;
+    }
+
+    /** {@link Smithing#moddedArmorTrims}. */
+    public enum ModdedArmorTrims {
+        CHECKED, ALL, OFF
     }
 
     public static final class Armadillos {

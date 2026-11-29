@@ -62,6 +62,8 @@ Wolves now come in nine variants, each from its own biome. Tamed wolves have mor
 
 Smithing templates turn up in structures all over the world. Put one on the smithing table with a piece of armor and an ingot, gem or crystal to trim it. There are sixteen patterns in ten materials, and they show on the armor you wear. Upgrading to netherite needs its template now.
 
+**Bonus: trims on other mods' armor.** Their icons show the trim, fitted to each piece, and armor with a model of its own shows it on the model, not on horns or spikes. Every RLCraft and RLCraft Dregora piece was checked by hand. Other mods' armor stays as in 1.20 unless you set Modded Armor Trims to All, or Off for none.
+
 ![Trimmed armor in a smithy](https://media.forgecdn.net/attachments/2226/649/tt-trims-jpg.jpg)
 
 ## Blocks
