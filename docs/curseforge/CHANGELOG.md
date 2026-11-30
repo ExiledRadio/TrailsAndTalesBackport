@@ -3,6 +3,8 @@
 *   **Farmers plant torchflower seeds and pitcher pods**, as in 1.20: with Village & Pillage Backport installed, villagers pick them up and farmers plant them on farmland. Like 1.20's, they never harvest them.
 *   **Bone meal in a cherry grove grows pink petals**, a patch around where 1.12.2 grew a flower, instead of poppies and dandelions.
 *   **Cactus, dead bushes and sugar cane grow on suspicious sand**, as on sand.
+*   **Camels spawn in deserts** with Tricky Trials Backport installed, as in 1.21.5.
+*   **The mace breaks decorated pots** (Tricky Trials Backport), as in 1.21.
 *   **Walking on the bottom underwater** plays the block's step sound, muffled, with the swimming sound (part of 1.20 Step Sounds).
 *   **1.20.x Bug Fixes**, a new setting on the Mechanics page (on by default):
     *   Falling anvils no longer destroy items and experience orbs.

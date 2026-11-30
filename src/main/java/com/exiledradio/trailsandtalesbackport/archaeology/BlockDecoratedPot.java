@@ -238,7 +238,13 @@ public class BlockDecoratedPot extends Block implements Waterloggable {
 
     // --- breaking --------------------------------------------------------------------------------
 
-    /** 1.20's {@code breaks_decorated_pots} item tag: swords, axes, pickaxes, shovels, hoes, the trident. */
+    /** Tricky Trials Backport's mace (1.21). */
+    static final net.minecraft.util.ResourceLocation MACE = new net.minecraft.util.ResourceLocation("trickytrialsbackport", "mace");
+
+    /**
+     * 1.20's {@code breaks_decorated_pots} item tag: swords, axes, pickaxes, shovels, hoes, the trident; and 1.21's mace,
+     * which exists only with Tricky Trials Backport.
+     */
     public static boolean breaksPots(ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
@@ -252,7 +258,11 @@ public class BlockDecoratedPot extends Block implements Waterloggable {
                 return true;
             }
         }
-        return item.getRegistryName() != null && "trident".equals(item.getRegistryName().getPath());
+        if (item.getRegistryName() == null) {
+            return false;
+        }
+        String path = item.getRegistryName().getPath();
+        return "trident".equals(path) || item.getRegistryName().equals(MACE);
     }
 
     /** True if breaking with this main-hand item cracks the pot (vanilla's {@code playerWillDestroy}). */

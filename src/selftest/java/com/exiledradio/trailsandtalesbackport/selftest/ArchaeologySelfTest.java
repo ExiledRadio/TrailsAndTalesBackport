@@ -516,6 +516,12 @@ public final class ArchaeologySelfTest implements SelfTest {
         c.ok(BlockDecoratedPot.breaksPots(new ItemStack(Items.GOLDEN_HOE)) && BlockDecoratedPot.breaksPots(new ItemStack(Items.STONE_AXE))
                 && BlockDecoratedPot.breaksPots(new ItemStack(Items.DIAMOND_SHOVEL)) && !BlockDecoratedPot.breaksPots(new ItemStack(Items.SHEARS)),
                 "breaks_decorated_pots: tools yes, shears no");
+        net.minecraft.item.Item mace = net.minecraftforge.fml.common.registry.ForgeRegistries.ITEMS.getValue(
+                new net.minecraft.util.ResourceLocation("trickytrialsbackport", "mace"));
+        if (mace == null) {
+            mace = new net.minecraft.item.Item().setRegistryName("trickytrialsbackport", "mace");
+        }
+        c.ok(BlockDecoratedPot.breaksPots(new ItemStack(mace)), "breaks_decorated_pots: Tricky Trials' mace (1.21)");
 
         // Careful Restoration.
         Advancement adv = c.world.getMinecraftServer().getAdvancementManager().getAdvancement(ArchaeologyContent.CAREFUL_RESTORATION);

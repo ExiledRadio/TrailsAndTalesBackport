@@ -86,6 +86,7 @@ public final class TrailsAndTalesBackport {
         com.exiledradio.trailsandtalesbackport.sniffer.SnifferContent.init();
         com.exiledradio.trailsandtalesbackport.common.Compat.init();
         com.exiledradio.trailsandtalesbackport.armadillo.ArmadilloContent.init();
+        com.exiledradio.trailsandtalesbackport.camel.CamelContent.init();
         com.exiledradio.trailsandtalesbackport.wolf.WolfContent.init();
         com.exiledradio.trailsandtalesbackport.heads.HeadsContent.init();
         com.exiledradio.trailsandtalesbackport.sign.SignsContent.init();
