@@ -1,3 +1,9 @@
+# 1.0.7
+
+*   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static cherry there.
+
+Needs Backport Core 1.5.1 or newer.
+
 # 1.0.6
 
 *   **Farmers plant torchflower seeds and pitcher pods**, as in 1.20: with Village & Pillage Backport installed, villagers pick them up and farmers plant them on farmland. Like 1.20's, they never harvest them.
