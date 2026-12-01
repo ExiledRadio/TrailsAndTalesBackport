@@ -72,7 +72,9 @@ public final class CherryContent {
         }
         JigsawPools.FeaturePlacer cherry = (world, pos, random, feature) -> {
             if (sapling != null && sapling.canPlaceBlockAt(world, pos)) {
-                if (!com.exiledradio.backportcore.compat.DynamicTrees.grow(world, pos, random, "dtbackport:cherry")) {
+                if (com.exiledradio.backportcore.compat.DynamicTrees.has(world, pos, "dtbackport:cherry")) {
+                    com.exiledradio.backportcore.compat.DynamicTrees.grow(world, pos, random, "dtbackport:cherry");   // a refused spot stays empty
+                } else {
                     new CherryTree(false).generate(world, random, pos);
                 }
             }

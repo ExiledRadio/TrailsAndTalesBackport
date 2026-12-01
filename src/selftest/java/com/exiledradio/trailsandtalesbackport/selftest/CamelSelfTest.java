@@ -3,6 +3,7 @@ package com.exiledradio.trailsandtalesbackport.selftest;
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 import com.exiledradio.trailsandtalesbackport.camel.CamelAdvancements;
 import com.exiledradio.trailsandtalesbackport.camel.CamelContent;
+import com.exiledradio.trailsandtalesbackport.camel.CamelSpawns;
 import com.exiledradio.trailsandtalesbackport.camel.CamelVillages;
 import com.exiledradio.trailsandtalesbackport.camel.EntityCamel;
 
@@ -85,6 +86,27 @@ public final class CamelSelfTest implements SelfTest {
             babies += spawned.isChild() ? 1 : 0;
         }
         c.eq(0, babies, "spawned camels are grown");
+        naturalSpawns(c);
+    }
+
+    /** 1.21.5: deserts, weight 1, 1-1, on sand; none while 1.21.5 is not installed (1.20). */
+    private void naturalSpawns(Check c) {
+        c.ok(CamelSpawns.spawnsIn("desert") && CamelSpawns.spawnsIn("desert_hills") && CamelSpawns.spawnsIn("mutated_desert")
+                && !CamelSpawns.spawnsIn("savanna"), "desert biomes, 1.12.2 and 1.18 names");
+        net.minecraft.world.biome.Biome.SpawnListEntry desert = null;
+        for (net.minecraft.world.biome.Biome.SpawnListEntry e : net.minecraft.init.Biomes.DESERT.getSpawnableList(net.minecraft.entity.EnumCreatureType.CREATURE)) {
+            if (e.entityClass == EntityCamel.class) {
+                desert = e;
+            }
+        }
+        if (CamelSpawns.active()) {
+            c.ok(desert != null && desert.itemWeight == 1 && desert.minGroupCount == 1 && desert.maxGroupCount == 1, "1.21.5+: desert camels, 1, 1-1");
+        } else {
+            c.ok(desert == null, "1.20: no natural camels");
+        }
+        c.ok(EntityCamel.isSpawnableOn(Blocks.SAND.getDefaultState())
+                && EntityCamel.isSpawnableOn(Blocks.SAND.getDefaultState().withProperty(net.minecraft.block.BlockSand.VARIANT, net.minecraft.block.BlockSand.EnumType.RED_SAND))
+                && !EntityCamel.isSpawnableOn(Blocks.GRASS.getDefaultState()), "spawns on sand and red sand, not grass");
     }
 
     private EntityCamel spawn(Check c, BlockPos area, double x, double z, float yaw) {

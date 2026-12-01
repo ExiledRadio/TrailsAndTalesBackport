@@ -26,7 +26,7 @@ import java.util.List;
  *   <li>The long data serializer the camel's pose tick needs ({@code trailsandtalesbackport:long}).</li>
  *   <li>Camels in desert villages ({@link CamelVillages}) and in <i>Two by Two</i> ({@link CamelAdvancements}).</li>
  * </ul>
- * Camels never spawn naturally, as in 1.20.
+ * Camels never spawn naturally, as in 1.20, unless 1.21.5 or later is installed ({@link CamelSpawns}).
  */
 @Mod.EventBusSubscriber(modid = TrailsAndTalesBackport.MOD_ID)
 public final class CamelContent {
@@ -68,6 +68,11 @@ public final class CamelContent {
             MinecraftForge.EVENT_BUS.register(new CamelVillages());
             MinecraftForge.EVENT_BUS.register(new CamelAdvancements());
         }
+    }
+
+    /** Init: 1.21.5's desert spawns, which need every biome registered. */
+    public static void init() {
+        CamelSpawns.addAll();
     }
 
     // ------------------------------------------------------------------ registry events

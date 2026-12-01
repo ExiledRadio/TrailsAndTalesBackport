@@ -183,8 +183,11 @@ public class CherryGroveDecorator extends BiomeDecorator {
                 if (treeTries != null) {
                     treeTries.add(floor);
                 }
-                // With Dynamic Trees - Backport, a dynamic cherry grows in the static one's place.
-                if (!com.exiledradio.backportcore.compat.DynamicTrees.grow(world, floor, random, "dtbackport:cherry")) {
+                // With Dynamic Trees - Backport, a dynamic cherry grows in the static one's place; where Dynamic Trees
+                // refuses the spot (its soil, no room), nothing grows, as in its own worldgen.
+                if (com.exiledradio.backportcore.compat.DynamicTrees.has(world, floor, "dtbackport:cherry")) {
+                    com.exiledradio.backportcore.compat.DynamicTrees.grow(world, floor, random, "dtbackport:cherry");
+                } else {
                     new CherryTree(false).generate(world, random, floor);
                 }
             }

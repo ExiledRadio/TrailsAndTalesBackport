@@ -734,6 +734,23 @@ public class EntityCamel extends AbstractHorse {
         return !stack.isEmpty() && stack.getItem() == Item.getItemFromBlock(Blocks.CACTUS);
     }
 
+    /**
+     * 1.21.5's {@code checkCamelSpawnRules}: on {@code #camels_spawnable_on} in light above 8 (1.12.2's animal rule
+     * wants grass, which deserts never have).
+     */
+    @Override
+    public boolean getCanSpawnHere() {
+        BlockPos pos = new BlockPos(MathHelper.floor(this.posX), MathHelper.floor(getEntityBoundingBox().minY), MathHelper.floor(this.posZ));
+        return isSpawnableOn(this.world.getBlockState(pos.down())) && this.world.getLight(pos) > 8
+                && getBlockPathWeight(pos) >= 0.0F && this.world.getBlockState(pos.down()).canEntitySpawn(this);
+    }
+
+    /** 26.3's {@code camels_spawnable_on}: {@code #sand} (sand, red sand, suspicious sand). */
+    public static boolean isSpawnableOn(net.minecraft.block.state.IBlockState state) {
+        Block b = state.getBlock();
+        return b == Blocks.SAND || (b != Blocks.AIR && b == com.exiledradio.trailsandtalesbackport.archaeology.ArchaeologyContent.suspiciousSand);
+    }
+
     /** 1.20's camel {@code handleEating}: heals 2, falls in love when grown, grows a baby by 10 seconds. */
     @Override
     protected boolean handleEating(EntityPlayer player, ItemStack stack) {

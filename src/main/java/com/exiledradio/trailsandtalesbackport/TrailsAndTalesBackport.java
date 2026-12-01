@@ -34,7 +34,7 @@ import org.apache.logging.log4j.Logger;
         // ahead of this mod's it turned this mod's planks into oak trapdoors instead of their own.
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/trailsandtalesbackport.json",
-        dependencies = "required-after:backportcore@[1.4.9,);before:quark"
+        dependencies = "required-after:backportcore@[1.5.1,);before:quark"
 )
 public final class TrailsAndTalesBackport {
 
@@ -87,6 +87,7 @@ public final class TrailsAndTalesBackport {
         com.exiledradio.trailsandtalesbackport.sniffer.SnifferContent.init();
         com.exiledradio.trailsandtalesbackport.common.Compat.init();
         com.exiledradio.trailsandtalesbackport.armadillo.ArmadilloContent.init();
+        com.exiledradio.trailsandtalesbackport.camel.CamelContent.init();
         com.exiledradio.trailsandtalesbackport.wolf.WolfContent.init();
         com.exiledradio.trailsandtalesbackport.heads.HeadsContent.init();
         com.exiledradio.trailsandtalesbackport.sign.SignsContent.init();

@@ -1,8 +1,17 @@
+# 1.0.7
+
+*   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static cherry there.
+
+Needs Backport Core 1.5.1 or newer.
+*   **Bonus: armor trims on other mods' armor** (Modded Armor Trims, in the smithing settings): their icons show the trim, fitted to each piece, and armor with a model of its own shows it on the model, not on horns or spikes. Checked (the default) covers the RLCraft and RLCraft Dregora armor checked piece by piece, All every mod's armor, Off none. Hats, crowns and masks take no trim. Needs Backport Core 1.5.1.
+
 # 1.0.6
 
 *   **Farmers plant torchflower seeds and pitcher pods**, as in 1.20: with Village & Pillage Backport installed, villagers pick them up and farmers plant them on farmland. Like 1.20's, they never harvest them.
 *   **Bone meal in a cherry grove grows pink petals**, a patch around where 1.12.2 grew a flower, instead of poppies and dandelions.
 *   **Cactus, dead bushes and sugar cane grow on suspicious sand**, as on sand.
+*   **Camels spawn in deserts** with Tricky Trials Backport installed, as in 1.21.5.
+*   **The mace breaks decorated pots** (Tricky Trials Backport), as in 1.21.
 *   **Walking on the bottom underwater** plays the block's step sound, muffled, with the swimming sound (part of 1.20 Step Sounds).
 *   **1.20.x Bug Fixes**, a new setting on the Mechanics page (on by default):
     *   Falling anvils no longer destroy items and experience orbs.
@@ -14,7 +23,6 @@
     *   A held barrier's particles show at Minimal particles.
     *   Wet wolves are no longer drawn extra dark in dim light.
     *   Arrows, thrown items and fireballs keep whoever shot them through a portal, so a kill on the other side still counts as theirs.
-*   **Bonus: armor trims on other mods' armor** (Modded Armor Trims, in the smithing settings): their icons show the trim, fitted to each piece, and armor with a model of its own shows it on the model, not on horns or spikes. Checked (the default) covers the RLCraft and RLCraft Dregora armor checked piece by piece, All every mod's armor, Off none. Hats, crowns and masks take no trim. Needs Backport Core 1.5.0.
 
 Needs Backport Core 1.4.9 or newer.
 
