@@ -47,3 +47,46 @@ Each image replaces its `<!-- PENDING image: tt-... -->` line once it is on the 
   second, so scene 6 has one rider and a villager walking beside it.
 * A NoAI sniffer can't be posed mid-dig (its state isn't saved), so scene 5 shows it standing over the moss it has
   dug, with the seed beside it.
+
+## Revamp, 2026-12-01 (REVAMP_PLAN R2, R3, R5)
+
+Replacement shots for the trims and sensor rooms, a relit study, a hero shot and four GIFs. The drafts were approved
+on 2026-12-01; the finals are still to be taken.
+
+* **Where the scenes are built:** a copy of `TrailsAndTalesShowcase` at `G:\VBPTest\showcase-tntgd\tt` (Forge 2860,
+  ports 25744/25745, the 1.5.1 jar set from `showcase119\mods` plus the SceneAct mod). Start it with
+  `bash G:\VBPTest\showcase-tntgd\tt\tools\start_server.sh`. Scene scripts: `tt\tools\scenes\tt13_trimraid.py`,
+  `tt14_sensordoor.py`, `tt15_herodig.py`. A few edits after the scripts were made by hand (lanterns on the lamp
+  posts, extra hidden lights, the hero's armor stand and snifflet moved); they are saved in that world.
+* **Finals:** shoot in Backport Showcase with the family Complementary preset (`SCENES.md`), with this world copied
+  in as a new save. The draft frames came from a shader-on scratch client, for framing only; none get uploaded.
+* **Brightness** is `lumcheck.py`'s mean of the draft (the gate is 60).
+
+### Stills
+
+| File | Replaces | Teleport | Time | In frame | Draft brightness |
+| --- | --- | --- | --- | --- | --- |
+| `tt-hero` | new, first image on the page | `/tp @p -1243.4 69.8 -1876.8 125 18` | `/time set 3500` | The trail ruins dig in the morning: the sniffer and snifflet at the pit's edge, the saddled camel by the tent, two armadillos (one rolled up), the archaeologist with a brush over half-brushed gravel, found sherds on a spruce slab table, decorated pots | 97 |
+| `tt-trims` | `tt-trims` (the smithy room) | `/tp @p 677.6 72 -810 -90 -2` | `/time set 9500` | Five armored mobs climbing the lakeside slope toward the village in trimmed armor: skeletons in iron (ward, gold) and gold (snout, netherite), a wither skeleton in diamond (sentry, redstone), a zombie in netherite (silence, amethyst), a stray in chainmail (wild, emerald) | 126 |
+| `tt-sensor` | `tt-sensor` (the cellar room) | `/tp @p 641 87.8 -812 32 22` | `/time set 6000` | A doorbell at the study's open front door: a calibrated sculk sensor (active) tuned by a comparator off a chiseled bookshelf, dust to two lit lamp posts with lanterns, amethyst and a note block | 113 |
+| `tt-study` | `tt-study` (was too dark, 34) | `/tp @p 635.2 87.4 -803.2 -40 10` | `/time set 6000` | The same study, lit with hidden light blocks | 63 |
+
+### GIFs
+
+Captured with the GIF tools in `G:\VBPTest\showcase-tntgd\tools` (`gif_tt.py <which>`, then `mkgif.py`): full
+frames, no transparency, one palette, under 4 MB. That size cap holds full frames to 560-640 px wide.
+
+| File | Section | Camera | What happens |
+| --- | --- | --- | --- |
+| `tt-sniffer-dig.gif` | The sniffer | `665.6 88.2 -816.8 100 16`, time 3000 | The garden sniffer sniffs, digs into the moss and brings up a seed |
+| `tt-brush-sherd.gif` | Archaeology | first person, `-1805.5 80 -1405.2 180 34`, holding a brush | Brushing a suspicious sand block on the desert plaza down to an archer pottery sherd |
+| `tt-armadillo-roll.gif` | Armadillos and wolves | `-1800.9 96.2 -1431.9 -150 24`, time 3000 | An armadillo on the badlands ledge rolls up |
+| `tt-camel-dash.gif` | Camels | `-1829.5 86.8 -1416 180 8`, time 3000 | A saddled camel on the plaza dashes west across the frame (a part-charged dash, power 0.6, played at 0.8x) |
+
+### Known limits found while shooting
+
+* Trims on iron and diamond armor don't render on zombies or husks (gold, netherite and chainmail do, and every
+  skeleton type is fine), so the trims shot uses skeleton types for those suits. Not looked into yet.
+* A sitting camel dashes in its lying pose. The village's camels sit and wander, so the GIF summons its own camel
+  (`tag dashcam`) and calls `standUpInstantly` before the dash. A dash east from that spot hits a house.
+* The brushing GIF is tight: the player stands low in a corner of the plaza. Reframe it for the final if needed.
