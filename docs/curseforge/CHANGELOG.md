@@ -1,9 +1,9 @@
 # 1.0.7
 
 *   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static cherry there.
+*   **Bonus: armor trims on other mods' armor** (Modded Armor Trims, in the smithing settings): their icons show the trim, fitted to each piece, and armor with a model of its own shows it on the model, not on horns or spikes. Checked (the default) covers the RLCraft and RLCraft Dregora armor checked piece by piece, All every mod's armor, Off none. Hats, crowns and masks take no trim.
 
 Needs Backport Core 1.5.1 or newer.
-*   **Bonus: armor trims on other mods' armor** (Modded Armor Trims, in the smithing settings): their icons show the trim, fitted to each piece, and armor with a model of its own shows it on the model, not on horns or spikes. Checked (the default) covers the RLCraft and RLCraft Dregora armor checked piece by piece, All every mod's armor, Off none. Hats, crowns and masks take no trim. Needs Backport Core 1.5.1.
 
 # 1.0.6
 
