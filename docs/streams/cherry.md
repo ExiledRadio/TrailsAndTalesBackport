@@ -20,11 +20,11 @@ Package `cherry`, shared wood code in `common/wood`. Config `cherry` (`enabled`)
 
 ## How it works
 
-*   **`common/wood`** is the wood-set code bamboo will share: `WoodKind` (name, map colors, 1.20's per-wood
-    sounds), `WoodBlocks` (each block extends vanilla's block of that shape, so every `instanceof` check
-    holds), `WoodSign` (standing, wall, our own `TileEntitySign` subclass `trailsandtalesbackport:sign`, item),
-    `WoodSet` (registration, 1.20.6's recipes, fuel times, ore names, flammability), `AxeStripping`,
-    `VanillaWoodRecipes` and the client `WoodSignRenderer`.
+*   **The wood set** is Backport Core's `wood` package (Core 1.6.0; this mod had its own copy before):
+    `WoodKind` (name, map colors, 1.20's per-wood sounds), `WoodBlocks` (each block extends vanilla's block of that
+    shape, so every `instanceof` check holds), `WoodSign` (standing, wall, item), `WoodSet` (registration, 1.20.6's
+    recipes, fuel times, ore names, flammability), `VanillaWoodRecipes` and the client `WoodSignRenderer`. This mod
+    keeps `common/wood`'s `AxeStripping` and `SignTile` (our `TileEntitySign` subclass, `trailsandtalesbackport:sign`).
 *   **Wood sounds**: doors, trapdoors, fence gates, buttons and pressure plates play the wood's events directly
     instead of vanilla's hard-wired world events (1006/1012, 1008/1014), on click and on redstone.
 *   **Leaf decay at distance 7**: our logs tell leaves within 7 to check when broken (vanilla logs reach 4), and

@@ -7,7 +7,7 @@ import com.exiledradio.trailsandtalesbackport.ModConfig;
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 import com.exiledradio.trailsandtalesbackport.common.Content;
 import com.exiledradio.trailsandtalesbackport.common.Owners;
-import com.exiledradio.trailsandtalesbackport.common.wood.WoodKind;
+import com.exiledradio.backportcore.wood.WoodKind;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
@@ -56,7 +56,7 @@ public final class SensorContent {
     public static final Material MATERIAL = new Material(MapColor.CYAN);
 
     private static final List<SoundEvent> SOUNDS = new ArrayList<SoundEvent>();
-    static final SoundType SENSOR_SOUND = WoodKind.soundType(SOUNDS, "block.sculk_sensor", 1.0F, 1.0F);
+    static final SoundType SENSOR_SOUND = WoodKind.soundType(TrailsAndTalesBackport.MOD_ID, SOUNDS, "block.sculk_sensor", 1.0F, 1.0F);
     static final SoundEvent CLICKING = event("block.sculk_sensor.clicking");
     static final SoundEvent CLICKING_STOP = event("block.sculk_sensor.clicking_stop");
     static final SoundEvent RESONATE = event("block.amethyst_block.resonate");

@@ -4,7 +4,6 @@ import com.exiledradio.backportcore.ownership.BlockOwnership;
 import com.exiledradio.trailsandtalesbackport.ModConfig;
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 import com.exiledradio.trailsandtalesbackport.common.BlockPotted;
-import com.exiledradio.trailsandtalesbackport.common.Compat;
 import com.exiledradio.trailsandtalesbackport.common.Content;
 import com.exiledradio.trailsandtalesbackport.common.Owners;
 
@@ -184,10 +183,10 @@ public final class SnifferContent {
         pottedTorchflower.setPlant(torchflowerItem);
 
         // 1.20's composter chances.
-        Compat.compost(0.3F, torchflowerSeeds);
-        Compat.compost(0.3F, pitcherPod);
-        Compat.compost(0.85F, torchflowerItem);
-        Compat.compost(0.85F, pitcherPlantItem);
+        Content.COMPOST.add(0.3F, torchflowerSeeds);
+        Content.COMPOST.add(0.3F, pitcherPod);
+        Content.COMPOST.add(0.85F, torchflowerItem);
+        Content.COMPOST.add(0.85F, pitcherPlantItem);
         suspiciousStew();
     }
 

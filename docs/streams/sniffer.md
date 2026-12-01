@@ -73,7 +73,7 @@ Package `sniffer` (client parts in `sniffer.client`). Config `sniffer` (`enabled
 *   **Family**: diggable and hatch-boost blocks by registry path under Caves & Cliffs' or Wild Update's id
     (`rooted_dirt`, `moss_block`, `mud`, `muddy_mangrove_roots`; `moss_block`); bee flowers through Buzzy Bees'
     `BeeFlowers.addFlower`/`addFlowerItem` by reflection; composter chances (0.3 seeds and pods, 0.85
-    flowers) through `common/Compat`. Chickens' and parrots' 1.12.2 seed sets get both items.
+    flowers) through `Content.COMPOST` (Backport Core's `compat.Composting`). Chickens' and parrots' 1.12.2 seed sets get both items.
 *   **For the archaeology and structure streams**: the egg is `Owners.ours("sniffer_egg")`
     (`trailsandtalesbackport:sniffer_egg`), null when this stream is off. Warm ocean ruins' table is theirs.
 *   **Client**: `ModelSniffer` is 1.20's model part for part (192 x 192 texture, the same cubes, pivots and

@@ -3,7 +3,7 @@ package com.exiledradio.trailsandtalesbackport.selftest;
 import com.exiledradio.trailsandtalesbackport.bamboo.BambooWoodContent;
 import com.exiledradio.trailsandtalesbackport.common.Content;
 import com.exiledradio.trailsandtalesbackport.common.Owners;
-import com.exiledradio.trailsandtalesbackport.common.wood.WoodSet;
+import com.exiledradio.backportcore.wood.WoodSet;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRotatedPillar;

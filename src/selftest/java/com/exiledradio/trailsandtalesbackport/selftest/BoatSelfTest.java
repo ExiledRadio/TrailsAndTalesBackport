@@ -1,7 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.selftest;
 
 import com.exiledradio.trailsandtalesbackport.boat.BoatContent;
-import com.exiledradio.trailsandtalesbackport.boat.BoatWood;
 import com.exiledradio.trailsandtalesbackport.common.Content;
 import com.exiledradio.backportcore.boat.EntityWoodBoat;
 import com.exiledradio.backportcore.boat.EntityWoodChestBoat;
@@ -35,10 +34,10 @@ public final class BoatSelfTest implements SelfTest {
 
     @Override
     public void run(Check c) {
-        Item boat = BoatContent.item(BoatWood.CHERRY, false);
-        Item chestBoat = BoatContent.item(BoatWood.CHERRY, true);
-        Item raft = BoatContent.item(BoatWood.BAMBOO, false);
-        Item chestRaft = BoatContent.item(BoatWood.BAMBOO, true);
+        Item boat = BoatContent.item("cherry", false);
+        Item chestBoat = BoatContent.item("cherry", true);
+        Item raft = BoatContent.item("bamboo", false);
+        Item chestRaft = BoatContent.item("bamboo", true);
         if (!c.ok(boat != null && chestBoat != null && raft != null && chestRaft != null, "four boat items")) {
             return;
         }
@@ -47,7 +46,7 @@ public final class BoatSelfTest implements SelfTest {
         c.eq(1, boat.getItemStackLimit(new ItemStack(boat)), "boats stack to 1");
         c.eq(Boats.BOAT, Boats.renamedTo(Content.id("boat")), "our old boats load as Core's");
         c.eq(Boats.CHEST_BOAT, Boats.renamedTo(Content.id("chest_boat")), "our old chest boats load as Core's");
-        c.ok(BoatWood.BAMBOO.core() != null && BoatWood.BAMBOO.core().raft, "bamboo is a raft in Core");
+        c.ok(BoatContent.BOATS.core("bamboo") != null && BoatContent.BOATS.core("bamboo").raft, "bamboo is a raft in Core");
         c.eq(1200, TileEntityFurnace.getItemBurnTime(new ItemStack(raft)), "rafts burn 1200");
 
         ItemStack cherry = new ItemStack(Item.REGISTRY.getObject(new net.minecraft.util.ResourceLocation("trailsandtalesbackport:cherry_planks")));
@@ -78,7 +77,7 @@ public final class BoatSelfTest implements SelfTest {
         c.ok(placed != null && !(placed instanceof EntityWoodChestBoat), "a cherry boat was placed on the water");
         c.eq(0, held.getCount(), "the item is used");
         if (placed != null) {
-            c.eq(BoatWood.CHERRY.core(), placed.getWood(), "it is cherry");
+            c.eq(BoatContent.BOATS.core("cherry"), placed.getWood(), "it is cherry");
             c.eq("backportcore:boat", net.minecraft.entity.EntityList.getKey(placed).toString(), "it is Backport Core's boat");
             c.eq(boat, placed.getItemBoat(), "and is picked as the cherry boat");
             for (int i = 0; i < 40; i++) {
@@ -91,12 +90,12 @@ public final class BoatSelfTest implements SelfTest {
         }
 
         // Riders: a raft seats its rider higher than a boat does.
-        EntityWoodBoat r = new EntityWoodBoat(c.world, area.getX() + 7.5, area.getY() - 1, area.getZ() + 7.5, BoatWood.BAMBOO.core());
-        EntityWoodBoat b = new EntityWoodBoat(c.world, area.getX() + 7.5, area.getY() - 1, area.getZ() + 7.5, BoatWood.CHERRY.core());
+        EntityWoodBoat r = new EntityWoodBoat(c.world, area.getX() + 7.5, area.getY() - 1, area.getZ() + 7.5, BoatContent.BOATS.core("bamboo"));
+        EntityWoodBoat b = new EntityWoodBoat(c.world, area.getX() + 7.5, area.getY() - 1, area.getZ() + 7.5, BoatContent.BOATS.core("cherry"));
         c.ok(r.getMountedYOffset() > b.getMountedYOffset(), "a raft's rider sits higher: " + r.getMountedYOffset());
 
         // Chest boats: one rider, a 27-slot chest, contents saved and dropped.
-        EntityWoodChestBoat chest = new EntityWoodChestBoat(c.world, area.getX() + 7.5, area.getY() - 1, area.getZ() + 9.5, BoatWood.BAMBOO.core());
+        EntityWoodChestBoat chest = new EntityWoodChestBoat(c.world, area.getX() + 7.5, area.getY() - 1, area.getZ() + 9.5, BoatContent.BOATS.core("bamboo"));
         c.world.spawnEntity(chest);
         EntityPig pig = new EntityPig(c.world);
         pig.setPosition(chest.posX, chest.posY, chest.posZ);
@@ -125,7 +124,7 @@ public final class BoatSelfTest implements SelfTest {
         c.ok(loaded instanceof EntityWoodChestBoat, "saved and loaded as a chest boat: " + loaded);
         if (loaded instanceof EntityWoodChestBoat) {
             EntityWoodChestBoat l = (EntityWoodChestBoat) loaded;
-            c.eq(BoatWood.BAMBOO.core(), l.getWood(), "keeps its wood");
+            c.eq(BoatContent.BOATS.core("bamboo"), l.getWood(), "keeps its wood");
             c.eq(3, l.getStackInSlot(0).getCount(), "keeps its diamonds");
             c.eq(Items.APPLE, l.getStackInSlot(26).getItem(), "keeps its last slot");
         }

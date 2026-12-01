@@ -6,8 +6,9 @@ import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 import com.exiledradio.trailsandtalesbackport.common.Content;
 import com.exiledradio.trailsandtalesbackport.common.Owners;
 import com.exiledradio.trailsandtalesbackport.common.wood.AxeStripping;
-import com.exiledradio.trailsandtalesbackport.common.wood.WoodKind;
-import com.exiledradio.trailsandtalesbackport.common.wood.WoodSet;
+import com.exiledradio.backportcore.wood.WoodKind;
+import com.exiledradio.backportcore.wood.WoodSet;
+import com.exiledradio.trailsandtalesbackport.common.wood.SignTile;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.MapColor;
@@ -35,7 +36,7 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 @Mod.EventBusSubscriber(modid = TrailsAndTalesBackport.MOD_ID)
 public final class BambooWoodContent {
 
-    public static final WoodKind BAMBOO = new WoodKind("bamboo", "bamboo_wood", MapColor.YELLOW, MapColor.FOLIAGE);
+    public static final WoodKind BAMBOO = new WoodKind(TrailsAndTalesBackport.MOD_ID, "bamboo", "bamboo_wood", MapColor.YELLOW, MapColor.FOLIAGE);
 
     /** Null when the stream is off. */
     public static WoodSet set;
@@ -68,7 +69,7 @@ public final class BambooWoodContent {
         if (!enabled()) {
             return;
         }
-        set = WoodSet.bamboo(BAMBOO);
+        set = WoodSet.bamboo(BAMBOO).waterloggable().sign(SignTile.class, SignTile::new).build(Content.WOOD);
         set.registerBlocks(event.getRegistry());
         AxeStripping.add(set.stripping());
     }

@@ -4,7 +4,7 @@ import com.exiledradio.backportcore.ownership.BlockOwnership;
 import com.exiledradio.trailsandtalesbackport.ModConfig;
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 import com.exiledradio.trailsandtalesbackport.common.Content;
-import com.exiledradio.trailsandtalesbackport.common.wood.WoodKind;
+import com.exiledradio.backportcore.wood.WoodKind;
 
 import net.minecraft.advancements.Advancement;
 import net.minecraft.block.Block;
@@ -72,9 +72,9 @@ public final class ArchaeologyContent {
     public static final ResourceLocation CAREFUL_RESTORATION = Content.id("adventure/craft_decorated_pot_using_only_sherds");
 
     private static final List<SoundEvent> SOUNDS = new ArrayList<SoundEvent>();
-    static final SoundType SUSPICIOUS_SAND = WoodKind.soundType(SOUNDS, "block.suspicious_sand", 1.0F, 1.0F);
-    static final SoundType SUSPICIOUS_GRAVEL = WoodKind.soundType(SOUNDS, "block.suspicious_gravel", 1.0F, 1.0F);
-    static final SoundType DECORATED_POT = WoodKind.soundType(SOUNDS, "block.decorated_pot", 1.0F, 1.0F);
+    static final SoundType SUSPICIOUS_SAND = WoodKind.soundType(TrailsAndTalesBackport.MOD_ID, SOUNDS, "block.suspicious_sand", 1.0F, 1.0F);
+    static final SoundType SUSPICIOUS_GRAVEL = WoodKind.soundType(TrailsAndTalesBackport.MOD_ID, SOUNDS, "block.suspicious_gravel", 1.0F, 1.0F);
+    static final SoundType DECORATED_POT = WoodKind.soundType(TrailsAndTalesBackport.MOD_ID, SOUNDS, "block.decorated_pot", 1.0F, 1.0F);
     static final SoundEvent POT_SHATTER = event("block.decorated_pot.shatter");
     static final SoundType DECORATED_POT_CRACKED = new SoundType(1.0F, 1.0F, POT_SHATTER, DECORATED_POT.getStepSound(),
             DECORATED_POT.getPlaceSound(), DECORATED_POT.getHitSound(), DECORATED_POT.getFallSound());

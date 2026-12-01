@@ -2,8 +2,8 @@ package com.exiledradio.trailsandtalesbackport.sign.client;
 
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 import com.exiledradio.trailsandtalesbackport.common.Owners;
-import com.exiledradio.trailsandtalesbackport.common.wood.WoodKind;
-import com.exiledradio.trailsandtalesbackport.common.wood.WoodSign;
+import com.exiledradio.backportcore.wood.WoodKind;
+import com.exiledradio.backportcore.wood.WoodSign;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockStandingSign;

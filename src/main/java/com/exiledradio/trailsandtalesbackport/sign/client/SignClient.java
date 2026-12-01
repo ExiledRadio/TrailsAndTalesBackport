@@ -1,6 +1,7 @@
 package com.exiledradio.trailsandtalesbackport.sign.client;
 
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
+import com.exiledradio.trailsandtalesbackport.common.wood.SignTile;
 import com.exiledradio.trailsandtalesbackport.sign.SignsContent;
 
 import net.minecraft.client.Minecraft;
@@ -46,7 +47,7 @@ public final class SignClient {
         }
         StandardSignRenderer standard = new StandardSignRenderer();
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntitySign.class, standard);
-        bind(com.exiledradio.trailsandtalesbackport.common.wood.WoodSign.Tile.class, standard);
+        bind(SignTile.class, standard);
         try {
             Class<?> theirs = Class.forName("com.exiledradio.villagerbackport.building.TileEntityWoodSign", false,
                     SignClient.class.getClassLoader());
