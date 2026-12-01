@@ -60,7 +60,8 @@ public enum HangingWood {
 
     /**
      * What the recipe takes: 1.20's stripped log of this wood from whichever mod has it. For vanilla woods:
-     * Village & Pillage's, else Update Aquatic's copy, else this mod's own copy.
+     * Backport Core's (its shared blocks, from Core 1.5.1), else an older Village & Pillage's, else an older Update
+     * Aquatic's copy, else this mod's own copy.
      *
      * @return the ingredient stack, or null when the wood's mod lacks it (no recipe)
      */
@@ -80,7 +81,10 @@ public enum HangingWood {
             case POPLAR:
                 return stack(Owners.theirs(this.mod, "stripped_poplar_log"));
             default:
-                Item stripped = Owners.theirs(Owners.VILLAGE_AND_PILLAGE, "stripped_" + this.name + "_log");
+                Item stripped = Owners.theirs("backportcore", "stripped_" + this.name + "_log");
+                if (stripped == null) {
+                    stripped = Owners.theirs(Owners.VILLAGE_AND_PILLAGE, "stripped_" + this.name + "_log");
+                }
                 if (stripped == null) {
                     stripped = Owners.theirs(Owners.UPDATE_AQUATIC, "stripped_" + this.name + "_log");
                 }

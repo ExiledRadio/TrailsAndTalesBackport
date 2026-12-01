@@ -29,6 +29,19 @@ public final class StrippedLogSelfTest implements SelfTest {
 
     @Override
     public void run(Check c) {
+        if (com.exiledradio.backportcore.shared.SharedBlocks.registers("stripped_oak_log")) {
+            // Backport Core 1.5.1 and later: the stripped logs are Core's shared blocks, in every game.
+            c.ok(StrippedLogCopies.LOGS.isEmpty() && StrippedLogCopies.BARK.isEmpty(), "no copies beside Backport Core's");
+            for (HangingWood w : new HangingWood[] {HangingWood.OAK, HangingWood.SPRUCE, HangingWood.DARK_OAK}) {
+                c.eq("backportcore", w.log().getItem().getRegistryName().getNamespace(), "hanging signs use Core's stripped log: " + w);
+            }
+            c.eq("backportcore", com.exiledradio.backportcore.ownership.BlockOwnership.owner("stripped_birch_wood"), "Core owns them");
+            c.ok(com.exiledradio.backportcore.ownership.CopyRemapping.target(net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS,
+                    new net.minecraft.util.ResourceLocation("trailsandtalesbackport", "stripped_spruce_log"), "backportcore")
+                    == com.exiledradio.backportcore.shared.SharedBlocks.strippedLog(com.exiledradio.backportcore.shared.Wood.SPRUCE),
+                    "a world's copies become Core's");
+            return;
+        }
         boolean owner = Owners.present(Owners.VILLAGE_AND_PILLAGE) || Owners.present(Owners.UPDATE_AQUATIC);
         if (owner) {
             c.ok(StrippedLogCopies.LOGS.isEmpty(), "no copies with an owner installed");
