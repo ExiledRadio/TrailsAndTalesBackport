@@ -493,3 +493,7 @@ subtitles.trailsandtalesbackport.entity.player.teleport=Гравець теле�
 item.trailsandtalesbackport.poplar_hanging_sign.name=Тополева вивіска
 tile.trailsandtalesbackport.poplar_hanging_sign.name=Тополева вивіска
 tile.trailsandtalesbackport.poplar_wall_hanging_sign.name=Тополева настінна вивіска
+config.trailsandtalesbackport.biomes=Біоми
+config.trailsandtalesbackport.biomes.tooltip=Як часто генеруються біоми цього мода.
+config.trailsandtalesbackport.biomes.weights=Ваги
+config.trailsandtalesbackport.biomes.weights.tooltip=Як часто генерується кожен біом, у вигляді 'biome=number': 1 — типово, 2 — удвічі частіше, 0.5 — удвічі рідше, 0 — вимкнути. Змінюються лише чанки, згенеровані відтепер; уже згенеровані чанки зберігають свої біоми. У світах 1.18 з Caves & Cliffs він натомість розміщується за кліматом 1.20.

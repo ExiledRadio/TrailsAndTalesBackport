@@ -493,3 +493,7 @@ subtitles.trailsandtalesbackport.entity.player.teleport=Joueur qui se téléport
 item.trailsandtalesbackport.poplar_hanging_sign.name=Pancarte suspendue en peuplier
 tile.trailsandtalesbackport.poplar_hanging_sign.name=Pancarte suspendue en peuplier
 tile.trailsandtalesbackport.poplar_wall_hanging_sign.name=Pancarte suspendue murale en peuplier
+config.trailsandtalesbackport.biomes=Biomes
+config.trailsandtalesbackport.biomes.tooltip=La fréquence de génération des biomes de ce mod.
+config.trailsandtalesbackport.biomes.weights=Poids
+config.trailsandtalesbackport.biomes.weights.tooltip=La fréquence de génération de chaque biome, sous la forme 'biome=number' : 1 est la valeur par défaut, 2 la double, 0.5 la divise par deux, 0 le désactive. Seuls les chunks générés à partir de maintenant changent ; les chunks déjà générés gardent leurs biomes. Les mondes 1.18 de Caves & Cliffs le placent plutôt selon le climat de la 1.20.

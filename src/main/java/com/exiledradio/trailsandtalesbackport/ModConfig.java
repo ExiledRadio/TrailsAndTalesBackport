@@ -129,6 +129,11 @@ public final class ModConfig {
     @Config.Comment("1.20's look: the cherry grove panorama, the title logo, splashes, menu music and the rest.")
     public static final LookAndFeel lookAndFeel = new LookAndFeel();
 
+    @Setting.Feature(icon = "trailsandtalesbackport:cherry_log")
+    @Config.LangKey("config.trailsandtalesbackport.biomes")
+    @Config.Comment("How often this mod's biomes generate.")
+    public static final Biomes biomes = new Biomes();
+
     // ------------------------------------------------------------------------------------------
     // Categories. Each stream owns exactly one.
     // ------------------------------------------------------------------------------------------
@@ -427,6 +432,16 @@ public final class ModConfig {
         @Config.Comment("1.20's biome music: Bromeliad, Crescent Dunes, Echo in the Wind and the older tracks in jungles, deserts, badlands, forests, old growth taigas and the cherry grove, and 1.20's lists in Caves & Cliffs' 1.18 biomes.")
         @Config.LangKey("config.trailsandtalesbackport.lookAndFeel.biomeMusic")
         public boolean biomeMusic = true;
+    }
+
+    public static final class Biomes {
+        @Config.RequiresWorldRestart
+        @Config.Comment({"How often each biome generates, as 'biome=number': 1 is the default, 2 doubles it, 0.5 halves it, 0 turns",
+                "it off. Only chunks generated from now on change; chunks already generated keep their biomes.",
+                "Caves & Cliffs' 1.18 worlds place it by 1.20's climate instead."})
+        @Setting.NewChunks
+        @Config.LangKey("config.trailsandtalesbackport.biomes.weights")
+        public String[] weights = {"cherry_grove=1"};
     }
 
     // ------------------------------------------------------------------------------------------

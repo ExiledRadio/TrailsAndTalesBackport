@@ -493,3 +493,7 @@ subtitles.trailsandtalesbackport.entity.player.teleport=プレイヤーがテレ
 item.trailsandtalesbackport.poplar_hanging_sign.name=ポプラの吊り看板
 tile.trailsandtalesbackport.poplar_hanging_sign.name=ポプラの吊り看板
 tile.trailsandtalesbackport.poplar_wall_hanging_sign.name=壁に付けられたポプラの吊り看板
+config.trailsandtalesbackport.biomes=バイオーム
+config.trailsandtalesbackport.biomes.tooltip=このModのバイオームが生成される頻度。
+config.trailsandtalesbackport.biomes.weights=重み
+config.trailsandtalesbackport.biomes.weights.tooltip=各バイオームが生成される頻度を 'biome=number' の形式で指定します。1 がデフォルト、2 で2倍、0.5 で半分、0 でオフになります。変わるのはこれから生成されるチャンクだけで、生成済みのチャンクはバイオームをそのまま保ちます。Caves & Cliffs の1.18ワールドでは、代わりに 1.20 の気候で配置されます。

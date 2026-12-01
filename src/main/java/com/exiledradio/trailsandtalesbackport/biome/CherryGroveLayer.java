@@ -1,5 +1,7 @@
 package com.exiledradio.trailsandtalesbackport.biome;
 
+import com.exiledradio.trailsandtalesbackport.BiomeWeights;
+
 import net.minecraft.init.Biomes;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.gen.layer.GenLayer;
@@ -31,6 +33,9 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
  * the hills becomes grove ({@link #CHANCE}) is set so the grove's share of the world is 1.20's (0.30% of the
  * overworld's area, measured over 1.20's own biome source; {@code docs/streams/grove.md}).
  *
+ * <p>{@code biomes.weights}' {@code cherry_grove} scales the one in {@link #CHANCE} ({@link BiomeWeights#hit}): at 1 the
+ * mask draws exactly what it always did; 0 leaves the grove out.
+ *
  * <h2>How</h2>
  * Forge's {@link WorldTypeEvent.InitBiomeGens} hands over the final layers: the 1:4 biome map that shapes terrain,
  * and the 1:1 map stored in chunks, which is vanilla's voronoi zoom of that same 1:4 map. The grove goes into the
@@ -61,7 +66,8 @@ public final class CherryGroveLayer {
     public static void onInitBiomeGens(WorldTypeEvent.InitBiomeGens event) {
         BiomeCherryGrove grove = CherryGroveContent.biome;
         GenLayer[] layers = event.getNewBiomeGens();
-        if (grove == null || !CherryGroveContent.generates() || layers == null || layers.length < 2) {
+        if (grove == null || !CherryGroveContent.generates() || layers == null || layers.length < 2
+                || BiomeWeights.get(BiomeWeights.CHERRY_GROVE) <= 0.0D) {
             return;
         }
         event.setNewBiomeGens(wrap(layers, event.getSeed(), grove));
@@ -116,8 +122,20 @@ public final class CherryGroveLayer {
 
     /** 1 in {@link #CHANCE} cells grove (1), the rest not (0). */
     static final class Cells extends GenLayer {
+        private final double weight;
+
         Cells(long seed) {
             super(seed);
+            this.weight = BiomeWeights.get(BiomeWeights.CHERRY_GROVE);
+        }
+
+        /** One cell's roll, after {@code initChunkSeed}: at weight 1 the one draw it always made. */
+        private boolean roll() {
+            boolean rolled = nextInt(CHANCE) == 0;
+            if (this.weight == 1.0D) {
+                return rolled;
+            }
+            return BiomeWeights.hit(rolled, CHANCE, this.weight, nextInt(1 << 24) / (double) (1 << 24));
         }
 
         @Override
@@ -126,7 +144,7 @@ public final class CherryGroveLayer {
             for (int dz = 0; dz < depth; dz++) {
                 for (int dx = 0; dx < width; dx++) {
                     initChunkSeed(x + dx, z + dz);
-                    out[dx + dz * width] = nextInt(CHANCE) == 0 ? 1 : 0;
+                    out[dx + dz * width] = roll() ? 1 : 0;
                 }
             }
             return out;

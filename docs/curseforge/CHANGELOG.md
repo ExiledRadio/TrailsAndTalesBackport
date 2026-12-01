@@ -1,5 +1,6 @@
 # 1.0.7
 
+*   **Biome weights**: `biomes.weights` sets how often the cherry grove generates (`cherry_grove=1` is the default, 2 doubles it, 0 turns it off). Only newly generated chunks change. Caves & Cliffs' 1.18 worlds place it by 1.20's climate instead.
 *   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static cherry there.
 *   Hanging signs of the six vanilla woods are made from Backport Core's stripped logs (Backport Core 1.5.1). This mod's own copies of those logs in existing worlds become Backport Core's.
 
