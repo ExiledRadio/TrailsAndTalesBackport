@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -30,13 +31,13 @@ public final class VillagerSeedTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.entity.passive.EntityVillager".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
-        MethodNode pickUp = Asm.method(node, "updateEquipmentIfNeeded", "func_175445_a", "(Lnet/minecraft/entity/item/EntityItem;)V");
-        MethodNode seeds = Asm.method(node, "isFarmItemInInventory", "func_175556_cs", "()Z");
+        MethodNode pickUp = AsmUtil.method(node, "updateEquipmentIfNeeded", "func_175445_a", "(Lnet/minecraft/entity/item/EntityItem;)V");
+        MethodNode seeds = AsmUtil.method(node, "isFarmItemInInventory", "func_175556_cs", "()Z");
         if (pickUp == null || seeds == null) {
             Asm.LOG.warn("{} skipped: EntityVillager.updateEquipmentIfNeeded or isFarmItemInInventory not found", PATCH);
             return false;
@@ -44,7 +45,7 @@ public final class VillagerSeedTransformer implements IClassTransformer {
         MethodInsnNode call = null;
         int calls = 0;
         for (AbstractInsnNode insn : pickUp.instructions.toArray()) {
-            if (Asm.isCall(insn, VILLAGER, "canVillagerPickupItem", "func_175558_a", "(Lnet/minecraft/item/Item;)Z")) {
+            if (AsmUtil.isCall(insn, VILLAGER, "canVillagerPickupItem", "func_175558_a", "(Lnet/minecraft/item/Item;)Z")) {
                 call = (MethodInsnNode) insn;
                 calls++;
             }

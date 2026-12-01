@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
@@ -26,13 +27,13 @@ public final class ChunkFailureTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.world.gen.ChunkProviderServer".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
-        MethodNode save = Asm.method(node, "saveChunkData", "func_73242_b", "(Lnet/minecraft/world/chunk/Chunk;)V");
-        MethodNode load = Asm.method(node, "loadChunkFromFile", "func_73239_e", "(II)Lnet/minecraft/world/chunk/Chunk;");
+        MethodNode save = AsmUtil.method(node, "saveChunkData", "func_73242_b", "(Lnet/minecraft/world/chunk/Chunk;)V");
+        MethodNode load = AsmUtil.method(node, "loadChunkFromFile", "func_73239_e", "(II)Lnet/minecraft/world/chunk/Chunk;");
         if (save == null || load == null || (save.access & Opcodes.ACC_STATIC) != 0 || (load.access & Opcodes.ACC_STATIC) != 0) {
             Asm.LOG.warn("{} skipped: ChunkProviderServer.saveChunkData / loadChunkFromFile not found as expected; "
                     + "chunk toasts only for failures whose chunk the log names", PATCH);

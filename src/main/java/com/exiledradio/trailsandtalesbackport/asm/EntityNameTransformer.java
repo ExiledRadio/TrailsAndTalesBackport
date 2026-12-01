@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
@@ -22,12 +23,12 @@ public final class EntityNameTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.client.renderer.entity.Render".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
-        MethodNode m = Asm.method(node, "canRenderName", "func_177070_b", "(Lnet/minecraft/entity/Entity;)Z");
+        MethodNode m = AsmUtil.method(node, "canRenderName", "func_177070_b", "(Lnet/minecraft/entity/Entity;)Z");
         if (m == null || (m.access & Opcodes.ACC_ABSTRACT) != 0) {
             Asm.LOG.warn("{} skipped: Render.canRenderName not found", PATCH);
             return false;

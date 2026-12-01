@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -29,13 +30,13 @@ public final class SpongeTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.block.BlockSponge".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
         boolean changed = false;
-        if (Asm.method(node, "getSoundType", "getSoundType", SOUND_DESC) != null) {
+        if (AsmUtil.method(node, "getSoundType", "getSoundType", SOUND_DESC) != null) {
             Asm.LOG.warn("{}: BlockSponge already has getSoundType (another coremod); wet sponges keep its sounds", PATCH);
         } else {
             MethodNode m = new MethodNode(Opcodes.ACC_PUBLIC, "getSoundType", SOUND_DESC, null, null);
@@ -51,13 +52,13 @@ public final class SpongeTransformer implements IClassTransformer {
             Asm.applied(PATCH + " BlockSponge.getSoundType");
             changed = true;
         }
-        MethodNode absorb = Asm.method(node, "tryAbsorb", "func_176311_e",
+        MethodNode absorb = AsmUtil.method(node, "tryAbsorb", "func_176311_e",
                 "(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;)V");
         MethodInsnNode call = null;
         int calls = 0;
         if (absorb != null) {
             for (AbstractInsnNode insn : absorb.instructions.toArray()) {
-                if (insn.getOpcode() == Opcodes.INVOKEVIRTUAL && Asm.isCall(insn, "net/minecraft/world/World", "playEvent", "func_175718_b",
+                if (insn.getOpcode() == Opcodes.INVOKEVIRTUAL && AsmUtil.isCall(insn, "net/minecraft/world/World", "playEvent", "func_175718_b",
                         "(ILnet/minecraft/util/math/BlockPos;I)V")) {
                     call = (MethodInsnNode) insn;
                     calls++;

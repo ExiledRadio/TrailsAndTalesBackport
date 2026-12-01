@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -31,12 +32,12 @@ public final class EnchantingTableTransformer implements IClassTransformer {
             return bytes;
         }
         if ("net.minecraft.inventory.ContainerEnchantment".equals(transformedName)) {
-            ClassNode node = Asm.read(bytes);
-            return patchContainer(node) ? Asm.write(node) : bytes;
+            ClassNode node = AsmUtil.read(bytes);
+            return patchContainer(node) ? AsmUtil.write(node) : bytes;
         }
         if ("net.minecraft.block.BlockEnchantmentTable".equals(transformedName)) {
-            ClassNode node = Asm.read(bytes);
-            return patchBlock(node) ? Asm.write(node) : bytes;
+            ClassNode node = AsmUtil.read(bytes);
+            return patchBlock(node) ? AsmUtil.write(node) : bytes;
         }
         return bytes;
     }
@@ -63,7 +64,7 @@ public final class EnchantingTableTransformer implements IClassTransformer {
     }
 
     public static boolean patchContainer(ClassNode node) {
-        MethodNode m = Asm.method(node, "onCraftMatrixChanged", "func_75130_a", "(Lnet/minecraft/inventory/IInventory;)V");
+        MethodNode m = AsmUtil.method(node, "onCraftMatrixChanged", "func_75130_a", "(Lnet/minecraft/inventory/IInventory;)V");
         String world = field(node, WORLD);
         String position = field(node, POS);
         if (m == null || world == null || position == null) {
@@ -81,7 +82,7 @@ public final class EnchantingTableTransformer implements IClassTransformer {
         MethodInsnNode seed = null;
         int seeds = 0;
         for (AbstractInsnNode insn : m.instructions.toArray()) {
-            if (Asm.isCall(insn, "java/util/Random", "setSeed", "setSeed", "(J)V")) {
+            if (AsmUtil.isCall(insn, "java/util/Random", "setSeed", "setSeed", "(J)V")) {
                 if (seed == null) {
                     seed = (MethodInsnNode) insn;
                 }
@@ -118,7 +119,7 @@ public final class EnchantingTableTransformer implements IClassTransformer {
     }
 
     public static boolean patchBlock(ClassNode node) {
-        MethodNode m = Asm.method(node, "randomDisplayTick", "func_180655_c",
+        MethodNode m = AsmUtil.method(node, "randomDisplayTick", "func_180655_c",
                 "(Lnet/minecraft/block/state/IBlockState;" + WORLD + POS + "Ljava/util/Random;)V");
         if (m == null) {
             // Client-only: a dedicated server's class has no randomDisplayTick.
@@ -128,7 +129,7 @@ public final class EnchantingTableTransformer implements IClassTransformer {
         MethodInsnNode call = null;
         int calls = 0;
         for (AbstractInsnNode insn : m.instructions.toArray()) {
-            if (insn.getOpcode() == Opcodes.INVOKEVIRTUAL && Asm.isCall(insn, "net/minecraft/world/World", "isAirBlock", "func_175623_d", "(" + POS + ")Z")) {
+            if (insn.getOpcode() == Opcodes.INVOKEVIRTUAL && AsmUtil.isCall(insn, "net/minecraft/world/World", "isAirBlock", "func_175623_d", "(" + POS + ")Z")) {
                 call = (MethodInsnNode) insn;
                 calls++;
             }

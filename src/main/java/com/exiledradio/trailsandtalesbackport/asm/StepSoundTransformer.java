@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -26,12 +27,12 @@ public final class StepSoundTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.entity.Entity".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
-        MethodNode move = Asm.method(node, "move", "func_70091_d", "(Lnet/minecraft/entity/MoverType;DDD)V");
+        MethodNode move = AsmUtil.method(node, "move", "func_70091_d", "(Lnet/minecraft/entity/MoverType;DDD)V");
         if (move == null) {
             Asm.LOG.warn("{} skipped: Entity.move not found; step sounds stay 1.12.2's", PATCH);
             return false;
@@ -39,7 +40,7 @@ public final class StepSoundTransformer implements IClassTransformer {
         MethodInsnNode call = null;
         int calls = 0;
         for (AbstractInsnNode insn : move.instructions.toArray()) {
-            if (insn.getOpcode() == Opcodes.INVOKEVIRTUAL && Asm.isCall(insn, ENTITY, "playStepSound", "func_180429_a", DESC)) {
+            if (insn.getOpcode() == Opcodes.INVOKEVIRTUAL && AsmUtil.isCall(insn, ENTITY, "playStepSound", "func_180429_a", DESC)) {
                 call = (MethodInsnNode) insn;
                 calls++;
             }
@@ -66,11 +67,11 @@ public final class StepSoundTransformer implements IClassTransformer {
         MethodInsnNode play = null;
         int swims = 0;
         for (AbstractInsnNode insn : move.instructions.toArray()) {
-            if (Asm.isCall(insn, ENTITY, "getSwimSound", "func_184184_Z", "()Lnet/minecraft/util/SoundEvent;")) {
+            if (AsmUtil.isCall(insn, ENTITY, "getSwimSound", "func_184184_Z", "()Lnet/minecraft/util/SoundEvent;")) {
                 afterSwim = true;
                 swims++;
             } else if (afterSwim && insn.getOpcode() == Opcodes.INVOKEVIRTUAL
-                    && Asm.isCall(insn, ENTITY, "playSound", "func_184185_a", "(Lnet/minecraft/util/SoundEvent;FF)V")) {
+                    && AsmUtil.isCall(insn, ENTITY, "playSound", "func_184185_a", "(Lnet/minecraft/util/SoundEvent;FF)V")) {
                 play = (MethodInsnNode) insn;
                 afterSwim = false;
             }

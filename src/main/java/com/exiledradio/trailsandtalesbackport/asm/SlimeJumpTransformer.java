@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -23,13 +24,13 @@ public final class SlimeJumpTransformer implements IClassTransformer {
                 || "net.minecraft.entity.monster.EntityMagmaCube".equals(transformedName))) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
         String cls = node.name.substring(node.name.lastIndexOf('/') + 1);
-        MethodNode m = Asm.method(node, "jump", "func_70664_aZ", "()V");
+        MethodNode m = AsmUtil.method(node, "jump", "func_70664_aZ", "()V");
         if (m == null) {
             Asm.LOG.warn("{} skipped: {}.jump not found", PATCH, cls);
             return false;

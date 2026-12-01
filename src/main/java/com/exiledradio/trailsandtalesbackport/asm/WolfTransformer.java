@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
@@ -33,13 +34,13 @@ public final class WolfTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.entity.passive.EntityWolf".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
-        MethodNode read = Asm.method(node, "readEntityFromNBT", "func_70037_a", "(" + NBT + ")V");
-        MethodNode write = Asm.method(node, "writeEntityToNBT", "func_70014_b", "(" + NBT + ")V");
+        MethodNode read = AsmUtil.method(node, "readEntityFromNBT", "func_70037_a", "(" + NBT + ")V");
+        MethodNode write = AsmUtil.method(node, "writeEntityToNBT", "func_70014_b", "(" + NBT + ")V");
         if (read == null || write == null) {
             Asm.LOG.warn("{} skipped: EntityWolf's NBT methods not found; wolves keep 1.12.2's spawn and tag", PATCH);
             return false;
@@ -48,7 +49,7 @@ public final class WolfTransformer implements IClassTransformer {
         head(write, "writeNbt");
         boolean mcp = "readEntityFromNBT".equals(read.name);
         String spawnName = mcp ? "onInitialSpawn" : "func_180482_a";
-        if (Asm.method(node, "onInitialSpawn", "func_180482_a", SPAWN_DESC) != null) {
+        if (AsmUtil.method(node, "onInitialSpawn", "func_180482_a", SPAWN_DESC) != null) {
             Asm.LOG.warn("{}: EntityWolf already has onInitialSpawn (another coremod); spawn packs are not given one variant", PATCH);
         } else {
             MethodNode spawn = new MethodNode(Opcodes.ACC_PUBLIC, spawnName, SPAWN_DESC, null, null);

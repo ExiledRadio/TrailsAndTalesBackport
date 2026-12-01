@@ -1,3 +1,9 @@
+# 1.1.0
+
+*   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
+
+Needs Backport Core 1.6.0 or newer.
+
 # 1.0.7
 
 *   **Biome weights**: `biomes.weights` sets how often the cherry grove generates (`cherry_grove=1` is the default, 2 doubles it, 0 turns it off). Only newly generated chunks change. Caves & Cliffs' 1.18 worlds place it by 1.20's climate instead.

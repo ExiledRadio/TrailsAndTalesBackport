@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
@@ -21,12 +22,12 @@ public final class PortalTimeTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.entity.player.EntityPlayer".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
-        MethodNode m = Asm.method(node, "getMaxInPortalTime", "func_82145_z", "()I");
+        MethodNode m = AsmUtil.method(node, "getMaxInPortalTime", "func_82145_z", "()I");
         if (m == null || (m.access & Opcodes.ACC_ABSTRACT) != 0) {
             Asm.LOG.warn("{} skipped: EntityPlayer.getMaxInPortalTime not found", PATCH);
             return false;

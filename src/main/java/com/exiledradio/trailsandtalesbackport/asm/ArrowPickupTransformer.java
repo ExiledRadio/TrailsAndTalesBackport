@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -24,12 +25,12 @@ public final class ArrowPickupTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.entity.projectile.EntityArrow".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
-        MethodNode m = Asm.method(node, "onCollideWithPlayer", "func_70100_b_", "(Lnet/minecraft/entity/player/EntityPlayer;)V");
+        MethodNode m = AsmUtil.method(node, "onCollideWithPlayer", "func_70100_b_", "(Lnet/minecraft/entity/player/EntityPlayer;)V");
         if (m == null) {
             Asm.LOG.warn("{} skipped: EntityArrow.onCollideWithPlayer not found", PATCH);
             return false;
@@ -37,7 +38,7 @@ public final class ArrowPickupTransformer implements IClassTransformer {
         int calls = 0;
         for (AbstractInsnNode insn : m.instructions.toArray()) {
             if (insn.getOpcode() == Opcodes.INVOKEVIRTUAL
-                    && Asm.isCall(insn, "net/minecraft/entity/projectile/EntityArrow", "getArrowStack", "func_184550_j", "()" + STACK)) {
+                    && AsmUtil.isCall(insn, "net/minecraft/entity/projectile/EntityArrow", "getArrowStack", "func_184550_j", "()" + STACK)) {
                 InsnList after = new InsnList();
                 after.add(new VarInsnNode(Opcodes.ALOAD, 0));
                 after.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "com/exiledradio/trailsandtalesbackport/mechanics/MechanicsHooks",

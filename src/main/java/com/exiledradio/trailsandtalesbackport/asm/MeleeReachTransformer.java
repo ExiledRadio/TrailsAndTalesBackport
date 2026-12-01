@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.Opcodes;
@@ -42,12 +43,12 @@ public final class MeleeReachTransformer implements IClassTransformer {
                 return bytes;
             }
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
-        MethodNode m = Asm.method(node, "checkAndPerformAttack", "func_190102_a", DESC);
+        MethodNode m = AsmUtil.method(node, "checkAndPerformAttack", "func_190102_a", DESC);
         if (m == null || (m.access & (Opcodes.ACC_ABSTRACT | Opcodes.ACC_STATIC)) != 0) {
             return false;
         }

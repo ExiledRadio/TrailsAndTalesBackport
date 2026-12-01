@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -26,12 +27,12 @@ public final class JukeboxTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.block.BlockJukebox".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
-        MethodNode m = Asm.method(node, "getComparatorInputOverride", "func_180641_l",
+        MethodNode m = AsmUtil.method(node, "getComparatorInputOverride", "func_180641_l",
                 "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)I");
         if (m == null || (m.access & Opcodes.ACC_STATIC) != 0) {
             Asm.LOG.warn("{} skipped: BlockJukebox.getComparatorInputOverride not found; Relic gives 1.12.2's id-offset signal", PATCH);

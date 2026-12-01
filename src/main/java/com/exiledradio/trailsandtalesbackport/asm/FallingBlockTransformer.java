@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -22,12 +23,12 @@ public final class FallingBlockTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.entity.item.EntityFallingBlock".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
-        MethodNode m = Asm.method(node, "fall", "func_180430_e", "(FF)V");
+        MethodNode m = AsmUtil.method(node, "fall", "func_180430_e", "(FF)V");
         if (m == null) {
             Asm.LOG.warn("{} skipped: EntityFallingBlock.fall not found", PATCH);
             return false;

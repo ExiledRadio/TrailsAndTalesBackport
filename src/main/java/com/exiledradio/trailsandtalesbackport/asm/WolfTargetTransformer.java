@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -24,12 +25,12 @@ public final class WolfTargetTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.entity.passive.EntityWolf".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
-        MethodNode m = Asm.method(node, "shouldAttackEntity", "func_142018_a", "(" + LIVING + LIVING + ")Z");
+        MethodNode m = AsmUtil.method(node, "shouldAttackEntity", "func_142018_a", "(" + LIVING + LIVING + ")Z");
         if (m == null) {
             Asm.LOG.warn("{} skipped: EntityWolf.shouldAttackEntity not found", PATCH);
             return false;

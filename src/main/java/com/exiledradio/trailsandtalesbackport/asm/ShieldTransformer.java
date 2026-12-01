@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -21,12 +22,12 @@ public final class ShieldTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.entity.EntityLivingBase".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
-        MethodNode m = Asm.method(node, "canBlockDamageSource", "func_184583_d", "(Lnet/minecraft/util/DamageSource;)Z");
+        MethodNode m = AsmUtil.method(node, "canBlockDamageSource", "func_184583_d", "(Lnet/minecraft/util/DamageSource;)Z");
         if (m == null) {
             Asm.LOG.warn("{} skipped: EntityLivingBase.canBlockDamageSource not found", PATCH);
             return false;
@@ -35,8 +36,8 @@ public final class ShieldTransformer implements IClassTransformer {
         int calls = 0;
         for (AbstractInsnNode insn : m.instructions.toArray()) {
             if (insn.getOpcode() == Opcodes.INVOKEVIRTUAL
-                    && (Asm.isCall(insn, "net/minecraft/entity/EntityLivingBase", "getLook", "func_70676_i", "(F)" + VEC)
-                    || Asm.isCall(insn, "net/minecraft/entity/Entity", "getLook", "func_70676_i", "(F)" + VEC))) {
+                    && (AsmUtil.isCall(insn, "net/minecraft/entity/EntityLivingBase", "getLook", "func_70676_i", "(F)" + VEC)
+                    || AsmUtil.isCall(insn, "net/minecraft/entity/Entity", "getLook", "func_70676_i", "(F)" + VEC))) {
                 call = (MethodInsnNode) insn;
                 calls++;
             }

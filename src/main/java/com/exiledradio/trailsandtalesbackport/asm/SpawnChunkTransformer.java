@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -27,18 +28,18 @@ public final class SpawnChunkTransformer implements IClassTransformer {
             return bytes;
         }
         if ("net.minecraft.world.World".equals(transformedName)) {
-            ClassNode node = Asm.read(bytes);
-            return patchWorld(node) ? Asm.write(node) : bytes;
+            ClassNode node = AsmUtil.read(bytes);
+            return patchWorld(node) ? AsmUtil.write(node) : bytes;
         }
         if ("net.minecraft.server.MinecraftServer".equals(transformedName)) {
-            ClassNode node = Asm.read(bytes);
-            return patchServer(node) ? Asm.write(node) : bytes;
+            ClassNode node = AsmUtil.read(bytes);
+            return patchServer(node) ? AsmUtil.write(node) : bytes;
         }
         return bytes;
     }
 
     public static boolean patchWorld(ClassNode node) {
-        MethodNode m = Asm.method(node, "isSpawnChunk", "func_72916_c", "(II)Z");
+        MethodNode m = AsmUtil.method(node, "isSpawnChunk", "func_72916_c", "(II)Z");
         if (m == null || (m.access & Opcodes.ACC_ABSTRACT) != 0) {
             Asm.LOG.warn("{} skipped: World.isSpawnChunk not found", PATCH);
             return false;
@@ -58,7 +59,7 @@ public final class SpawnChunkTransformer implements IClassTransformer {
     }
 
     public static boolean patchServer(ClassNode node) {
-        MethodNode m = Asm.method(node, "initialWorldChunkLoad", "func_71222_d", "()V");
+        MethodNode m = AsmUtil.method(node, "initialWorldChunkLoad", "func_71222_d", "()V");
         if (m == null) {
             Asm.LOG.warn("{} skipped: MinecraftServer.initialWorldChunkLoad not found", PATCH);
             return false;

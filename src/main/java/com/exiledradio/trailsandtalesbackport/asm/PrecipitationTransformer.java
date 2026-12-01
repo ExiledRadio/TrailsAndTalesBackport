@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -25,8 +26,8 @@ public final class PrecipitationTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.world.WorldServer".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     private static AbstractInsnNode next(AbstractInsnNode insn) {
@@ -38,7 +39,7 @@ public final class PrecipitationTransformer implements IClassTransformer {
     }
 
     public static boolean patch(ClassNode node) {
-        MethodNode m = Asm.method(node, "updateBlocks", "func_147456_g", "()V");
+        MethodNode m = AsmUtil.method(node, "updateBlocks", "func_147456_g", "()V");
         if (m == null) {
             Asm.LOG.warn("{} skipped: WorldServer.updateBlocks not found", PATCH);
             return false;
@@ -46,7 +47,7 @@ public final class PrecipitationTransformer implements IClassTransformer {
         MethodInsnNode roll = null;
         int found = 0;
         for (AbstractInsnNode insn : m.instructions.toArray()) {
-            if (!Asm.isCall(insn, "net/minecraft/world/WorldProvider", "canDoRainSnowIce", "canDoRainSnowIce",
+            if (!AsmUtil.isCall(insn, "net/minecraft/world/WorldProvider", "canDoRainSnowIce", "canDoRainSnowIce",
                     "(Lnet/minecraft/world/chunk/Chunk;)Z")) {
                 continue;
             }
@@ -58,7 +59,7 @@ public final class PrecipitationTransformer implements IClassTransformer {
             AbstractInsnNode call = sixteen == null ? null : next(sixteen);
             if (jump != null && jump.getOpcode() == Opcodes.IFEQ && self.getOpcode() == Opcodes.ALOAD && rand.getOpcode() == Opcodes.GETFIELD
                     && sixteen.getOpcode() == Opcodes.BIPUSH && ((IntInsnNode) sixteen).operand == 16
-                    && Asm.isCall(call, "java/util/Random", "nextInt", "nextInt", "(I)I")) {
+                    && AsmUtil.isCall(call, "java/util/Random", "nextInt", "nextInt", "(I)I")) {
                 roll = (MethodInsnNode) call;
                 found++;
             }

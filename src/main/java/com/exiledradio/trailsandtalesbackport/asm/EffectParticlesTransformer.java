@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -34,8 +35,8 @@ public final class EffectParticlesTransformer implements IClassTransformer {
         if (!TARGET.equals(transformedName) || basicClass == null) {
             return basicClass;
         }
-        ClassNode node = Asm.read(basicClass);
-        MethodNode m = Asm.method(node, "updatePotionEffects", "func_70679_bo", "()V");
+        ClassNode node = AsmUtil.read(basicClass);
+        MethodNode m = AsmUtil.method(node, "updatePotionEffects", "func_70679_bo", "()V");
         AbstractInsnNode read = m == null ? null : colorRead(m);
         if (read == null) {
             Asm.LOG.warn("{} effect particles: {}.updatePotionEffects has no read of POTION_EFFECTS of the expected shape; patch skipped.",
@@ -47,7 +48,7 @@ public final class EffectParticlesTransformer implements IClassTransformer {
         hook.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "effectColor", "(IL" + ELB + ";)I", false));
         m.instructions.insert(read, hook);
         Asm.applied(PATCH);
-        return Asm.write(node);
+        return AsmUtil.write(node);
     }
 
     /**
@@ -66,10 +67,10 @@ public final class EffectParticlesTransformer implements IClassTransformer {
             AbstractInsnNode get = next(insn);
             AbstractInsnNode cast = next(get);
             AbstractInsnNode unbox = next(cast);
-            if (Asm.isCall(get, "net/minecraft/network/datasync/EntityDataManager", "get", "func_187225_a",
+            if (AsmUtil.isCall(get, "net/minecraft/network/datasync/EntityDataManager", "get", "func_187225_a",
                     "(Lnet/minecraft/network/datasync/DataParameter;)Ljava/lang/Object;")
                     && cast != null && cast.getOpcode() == Opcodes.CHECKCAST
-                    && Asm.isCall(unbox, "java/lang/Integer", "intValue", "intValue", "()I")) {
+                    && AsmUtil.isCall(unbox, "java/lang/Integer", "intValue", "intValue", "()I")) {
                 return unbox;
             }
             return null;

@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -22,12 +23,12 @@ public final class SpawnChanceTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.world.WorldEntitySpawner".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
-        MethodNode m = Asm.method(node, "performWorldGenSpawning", "func_77191_a",
+        MethodNode m = AsmUtil.method(node, "performWorldGenSpawning", "func_77191_a",
                 "(Lnet/minecraft/world/World;L" + BIOME + ";IIIILjava/util/Random;)V");
         if (m == null) {
             Asm.LOG.warn("{} skipped: WorldEntitySpawner.performWorldGenSpawning not found", PATCH);
@@ -36,7 +37,7 @@ public final class SpawnChanceTransformer implements IClassTransformer {
         MethodInsnNode call = null;
         int calls = 0;
         for (AbstractInsnNode insn : m.instructions.toArray()) {
-            if (insn.getOpcode() == Opcodes.INVOKEVIRTUAL && Asm.isCall(insn, BIOME, "getSpawningChance", "func_76741_f", "()F")) {
+            if (insn.getOpcode() == Opcodes.INVOKEVIRTUAL && AsmUtil.isCall(insn, BIOME, "getSpawningChance", "func_76741_f", "()F")) {
                 call = (MethodInsnNode) insn;
                 calls++;
             }

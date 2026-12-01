@@ -1,5 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
@@ -22,12 +23,12 @@ public final class BarrierTransformer implements IClassTransformer {
         if (bytes == null || !"net.minecraft.block.BlockBarrier".equals(transformedName)) {
             return bytes;
         }
-        ClassNode node = Asm.read(bytes);
-        return patch(node) ? Asm.write(node) : bytes;
+        ClassNode node = AsmUtil.read(bytes);
+        return patch(node) ? AsmUtil.write(node) : bytes;
     }
 
     public static boolean patch(ClassNode node) {
-        if (Asm.method(node, "addLandingEffects", "addLandingEffects", DESC) != null) {
+        if (AsmUtil.method(node, "addLandingEffects", "addLandingEffects", DESC) != null) {
             Asm.LOG.warn("{} skipped: BlockBarrier already has addLandingEffects (another coremod)", PATCH);
             return false;
         }
