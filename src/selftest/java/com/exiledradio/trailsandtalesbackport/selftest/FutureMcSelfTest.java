@@ -40,6 +40,10 @@ public final class FutureMcSelfTest implements SelfTest {
             String path = pair[1];
             c.ok(FutureMcTable.recorded(path), "their " + path + " is in the recorded table");
             Block ours = Owners.ourBlock(pair[0]);
+            if (ours == null && pair[0].startsWith("stripped_")) {
+                // Backport Core's from Core 1.5.1 (its shared blocks): theirs become Core's.
+                ours = net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS.getValue(new ResourceLocation("backportcore", pair[0]));
+            }
             if (ours == null) {
                 // The smithing stream's table copy is not in this build yet.
                 c.eq("smithing_table", pair[0], "only the smithing table copy may be missing");
@@ -100,7 +104,9 @@ public final class FutureMcSelfTest implements SelfTest {
             tag.setByte("Count", (byte) 3);
             tag.setShort("Damage", (short) 0);
             int changed = FutureMcConvert.item(tag);
-            Item ours = Owners.ours(path);
+            Item ours = path.startsWith("stripped_")
+                    ? net.minecraftforge.fml.common.registry.ForgeRegistries.ITEMS.getValue(new ResourceLocation("backportcore", path))
+                    : Owners.ours(path);
             c.ok(changed == 1 && ours != null && ours.getRegistryName().toString().equals(tag.getString("id")) && tag.getByte("Count") == 3,
                     "their item " + path + " becomes ours (" + tag.getString("id") + ")");
         }
