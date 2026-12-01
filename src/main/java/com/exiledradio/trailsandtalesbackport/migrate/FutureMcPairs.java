@@ -83,9 +83,33 @@ public final class FutureMcPairs {
         // Village & Pillage's smithing table, which the smithing stream copies, does not turn.
         table.ignoreProperty("smithing_table", "facing");
         table.recordedStates("/assets/trailsandtalesbackport/migration/futuremc_states.json");
+        // The stripped logs and woods are Backport Core's from Core 1.5.1 (its shared blocks): theirs become Core's.
+        for (String wood : WOODS) {
+            table.rename("stripped_" + wood + "_log", "backportcore:stripped_" + wood + "_log");
+            table.rename("stripped_" + wood + "_wood", "backportcore:stripped_" + wood + "_wood");
+        }
 
         DuplicateBlocks.register(TrailsAndTalesBackport.MOD_ID, FutureMcTable.FUTURE_MC, () -> ModConfig.compat.duplicates,
                 FutureMcPairs::blockPairs);
+        // Village & Pillage pairs Core's stripped logs with Future MC's by its own setting; without it, this mod does.
+        if (!Loader.isModLoaded("villagerbackport")) {
+            DuplicateBlocks.register("backportcore", FutureMcTable.FUTURE_MC, () -> ModConfig.compat.duplicates,
+                    FutureMcPairs::corePairs);
+        }
+    }
+
+    /** {Core's, Future MC's} for Backport Core's stripped logs and woods, while Core registers them. */
+    public static List<String[]> corePairs() {
+        List<String[]> pairs = new ArrayList<String[]>();
+        for (String wood : WOODS) {
+            for (String kind : new String[] {"_log", "_wood"}) {
+                String path = "stripped_" + wood + kind;
+                if (com.exiledradio.backportcore.shared.SharedBlocks.registers(path)) {
+                    pairs.add(new String[] {path, path});
+                }
+            }
+        }
+        return pairs;
     }
 
     /** With ours kept, our stripping goes ahead of theirs; it cancels the click when it strips, so theirs never runs. */

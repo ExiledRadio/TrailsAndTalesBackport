@@ -34,7 +34,9 @@ import java.util.Map;
 /**
  * Our copies of Village & Pillage's stripped logs and stripped wood (family Rule 1): the 1.20 hanging sign
  * recipes take stripped logs, so this mod must have them even alone. Registered only when neither Village &
- * Pillage nor Update Aquatic (which copies them too) is installed, and the hanging sign stream is on.
+ * Pillage nor Update Aquatic (which copies them too) is installed, and the hanging sign stream is on. From Backport
+ * Core 1.5.1 Core has them in every game (its shared blocks, the owner in its ownership table), so these are never
+ * registered and a world's copies become Core's as it loads.
  *
  * <p>The blocks are the owner's classes ({@link BlockStrippedLog}, {@link Wood}), copied by
  * {@code tools/woodcopy/copy_from_owner.py}. As the owner does: an axe strips vanilla's logs and bark into them

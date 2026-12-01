@@ -1,6 +1,7 @@
 # 1.0.7
 
 *   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static cherry there.
+*   Hanging signs of the six vanilla woods are made from Backport Core's stripped logs (Backport Core 1.5.1). This mod's own copies of those logs in existing worlds become Backport Core's.
 
 Needs Backport Core 1.5.1 or newer.
 
