@@ -4,7 +4,7 @@ import com.exiledradio.backportcore.ownership.BlockOwnership;
 import com.exiledradio.trailsandtalesbackport.ModConfig;
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 import com.exiledradio.trailsandtalesbackport.common.Content;
-import com.exiledradio.trailsandtalesbackport.common.wood.WoodKind;
+import com.exiledradio.backportcore.wood.WoodKind;
 
 import net.minecraft.advancements.Advancement;
 import net.minecraft.block.Block;
@@ -46,7 +46,7 @@ public final class BookshelfContent {
     public static final ResourceLocation ADVANCEMENT = Content.id("adventure/read_power_of_chiseled_bookshelf");
 
     private static final List<SoundEvent> SOUNDS = new ArrayList<SoundEvent>();
-    static final SoundType SOUND = WoodKind.soundType(SOUNDS, "block.chiseled_bookshelf", 1.0F, 1.0F);
+    static final SoundType SOUND = WoodKind.soundType(TrailsAndTalesBackport.MOD_ID, SOUNDS, "block.chiseled_bookshelf", 1.0F, 1.0F);
     static final SoundEvent INSERT = event("block.chiseled_bookshelf.insert");
     static final SoundEvent INSERT_ENCHANTED = event("block.chiseled_bookshelf.insert.enchanted");
     static final SoundEvent PICKUP = event("block.chiseled_bookshelf.pickup");

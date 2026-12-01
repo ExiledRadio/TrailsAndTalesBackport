@@ -1,3 +1,9 @@
+# 1.1.0
+
+*   For mod authors: the cherry and bamboo wood sets, the boats and rafts, the biome weights and the composter hand-over now use Backport Core's shared code instead of copies of it. Nothing changes in game.
+
+Needs Backport Core 1.6.0 or newer.
+
 # 1.0.7
 
 *   **Biome weights**: `biomes.weights` sets how often the cherry grove generates (`cherry_grove=1` is the default, 2 doubles it, 0 turns it off). Only newly generated chunks change. Caves & Cliffs' 1.18 worlds place it by 1.20's climate instead.

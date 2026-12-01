@@ -1,6 +1,8 @@
 package com.exiledradio.trailsandtalesbackport.common;
 
+import com.exiledradio.backportcore.compat.Composting;
 import com.exiledradio.backportcore.creative.CreativePlacement;
+import com.exiledradio.backportcore.wood.WoodRegistrar;
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 
 import net.minecraft.block.Block;
@@ -30,6 +32,13 @@ import java.util.Map;
  */
 public final class Content {
 
+    /**
+     * Items this mod makes compostable, for Village &amp; Pillage's composter: asked for while items register, handed
+     * over from init (Backport Core's {@code compat.Composting}, Core 1.6.0).
+     */
+    public static final Composting COMPOST =
+            new Composting(TrailsAndTalesBackport.LOGGER);
+
     /** item -> (metadata -> model name under this mod's {@code models/item/}), in registration order */
     private static final Map<Item, Map<Integer, String>> ITEM_MODELS = new LinkedHashMap<Item, Map<Integer, String>>();
 
@@ -38,6 +47,29 @@ public final class Content {
 
     private Content() {
     }
+
+    /** This mod's names for Backport Core's wood sets ({@code wood.WoodSet}): blocks harvested by axes, items, models. */
+    public static final WoodRegistrar WOOD = new WoodRegistrar() {
+        @Override
+        public <B extends Block> B block(IForgeRegistry<Block> registry, String name, B block) {
+            return Content.block(registry, name, block, "axe");
+        }
+
+        @Override
+        public void multipart(Block block) {
+            Content.multipart(block);
+        }
+
+        @Override
+        public <I extends Item> I blockItem(IForgeRegistry<Item> registry, Block block, I item) {
+            return Content.blockItem(registry, block, item);
+        }
+
+        @Override
+        public <I extends Item> I item(IForgeRegistry<Item> registry, String name, I item) {
+            return Content.item(registry, name, item);
+        }
+    };
 
     public static ResourceLocation id(String name) {
         return new ResourceLocation(TrailsAndTalesBackport.MOD_ID, name);

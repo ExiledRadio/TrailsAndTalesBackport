@@ -1,5 +1,7 @@
 package com.exiledradio.trailsandtalesbackport;
 
+import com.exiledradio.backportcore.worldgen.BiomeWeights;
+import com.exiledradio.trailsandtalesbackport.common.Content;
 import com.exiledradio.trailsandtalesbackport.network.NetworkHandler;
 
 import net.minecraftforge.fml.common.Mod;
@@ -34,7 +36,7 @@ import org.apache.logging.log4j.Logger;
         // ahead of this mod's it turned this mod's planks into oak trapdoors instead of their own.
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/trailsandtalesbackport.json",
-        dependencies = "required-after:backportcore@[1.5.1,);before:quark"
+        dependencies = "required-after:backportcore@[1.6.0,);before:quark"
 )
 public final class TrailsAndTalesBackport {
 
@@ -43,6 +45,12 @@ public final class TrailsAndTalesBackport {
     public static final String VERSION = "@VERSION@";
 
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
+
+    /**
+     * {@code biomes.weights}: how often each of this mod's biomes generates. The reader is Backport Core's
+     * {@link BiomeWeights} (Core 1.6.0); the setting stays in this mod's config.
+     */
+    public static final BiomeWeights BIOME_WEIGHTS = new BiomeWeights(() -> ModConfig.biomes.weights, LOGGER);
 
     @Mod.Instance(MOD_ID)
     public static TrailsAndTalesBackport instance;
@@ -84,7 +92,7 @@ public final class TrailsAndTalesBackport {
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         com.exiledradio.trailsandtalesbackport.sniffer.SnifferContent.init();
-        com.exiledradio.trailsandtalesbackport.common.Compat.init();
+        Content.COMPOST.handOver();
         com.exiledradio.trailsandtalesbackport.armadillo.ArmadilloContent.init();
         com.exiledradio.trailsandtalesbackport.camel.CamelContent.init();
         com.exiledradio.trailsandtalesbackport.wolf.WolfContent.init();

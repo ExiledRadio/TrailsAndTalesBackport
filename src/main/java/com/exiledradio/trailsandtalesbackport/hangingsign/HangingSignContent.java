@@ -5,7 +5,7 @@ import com.exiledradio.trailsandtalesbackport.ModConfig;
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 import com.exiledradio.trailsandtalesbackport.common.Content;
 import com.exiledradio.trailsandtalesbackport.common.Owners;
-import com.exiledradio.trailsandtalesbackport.common.wood.WoodKind;
+import com.exiledradio.backportcore.wood.WoodKind;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
@@ -39,12 +39,12 @@ public final class HangingSignContent {
     private static final List<SoundEvent> SOUNDS = new ArrayList<SoundEvent>();
     /** One sound type per 1.20 sound set, made eagerly (blocks take it in their constructors). */
     private static final Map<String, SoundType> SOUND_TYPES = new LinkedHashMap<String, SoundType>();
-    static final SoundType CHAIN_SOUND = WoodKind.soundType(SOUNDS, "block.chain", 1.0F, 1.0F);
+    static final SoundType CHAIN_SOUND = WoodKind.soundType(TrailsAndTalesBackport.MOD_ID, SOUNDS, "block.chain", 1.0F, 1.0F);
 
     static {
         for (HangingWood w : HangingWood.values()) {
             if (!SOUND_TYPES.containsKey(w.soundSet)) {
-                SOUND_TYPES.put(w.soundSet, WoodKind.soundType(SOUNDS, "block." + w.soundSet, 1.0F, 1.0F));
+                SOUND_TYPES.put(w.soundSet, WoodKind.soundType(TrailsAndTalesBackport.MOD_ID, SOUNDS, "block." + w.soundSet, 1.0F, 1.0F));
             }
         }
     }

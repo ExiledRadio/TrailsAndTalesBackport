@@ -18,8 +18,8 @@ themselves), no config, no packets. Branch `tt-waterlog`. Test server port 25941
 
 | Block | 1.20.6 rule kept |
 | --- | --- |
-| `common/wood/WoodBlocks` `Stairs`, `Slab`, `Fence`, `TrapDoor` (cherry, bamboo, bamboo mosaic) | plain `Waterloggable`; slab `canHoldWater = !isDouble()`; door, fence gate, button, pressure plate, planks and logs stay dry (1.20.6's are) |
-| `common/wood/WoodSign` `Standing`, `Wall` (cherry, bamboo) | plain `Waterloggable` |
+| Core's `wood/WoodBlocks` `WetStairs`, `Slab.WetHalf`/`WetDouble`, `WetFence`, `WetTrapDoor` (cherry, bamboo, bamboo mosaic) | plain `Waterloggable`; slab `canHoldWater = !isDouble()`; door, fence gate, button, pressure plate, planks and logs stay dry (1.20.6's are) |
+| Core's `wood/WoodSign` `WetStanding`, `WetWall` (cherry, bamboo) | plain `Waterloggable` |
 | `hangingsign/BlockHangingSign` (`Ceiling`, `Wall`, every wood) | plain `Waterloggable`; one that loses its support drops and leaves its water |
 | `hangingsign/BlockChain` (the copy) | plain `Waterloggable`, as 1.16's and Nether Update's copy; states unchanged (axis only) |
 | `archaeology/BlockDecoratedPot` | plain `Waterloggable`; broken, it leaves its water |

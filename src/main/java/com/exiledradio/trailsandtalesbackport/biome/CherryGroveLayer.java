@@ -1,6 +1,7 @@
 package com.exiledradio.trailsandtalesbackport.biome;
 
-import com.exiledradio.trailsandtalesbackport.BiomeWeights;
+import com.exiledradio.backportcore.worldgen.BiomeWeights;
+import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 
 import net.minecraft.init.Biomes;
 import net.minecraft.world.biome.Biome;
@@ -67,7 +68,7 @@ public final class CherryGroveLayer {
         BiomeCherryGrove grove = CherryGroveContent.biome;
         GenLayer[] layers = event.getNewBiomeGens();
         if (grove == null || !CherryGroveContent.generates() || layers == null || layers.length < 2
-                || BiomeWeights.get(BiomeWeights.CHERRY_GROVE) <= 0.0D) {
+                || TrailsAndTalesBackport.BIOME_WEIGHTS.get("cherry_grove") <= 0.0D) {
             return;
         }
         event.setNewBiomeGens(wrap(layers, event.getSeed(), grove));
@@ -126,7 +127,7 @@ public final class CherryGroveLayer {
 
         Cells(long seed) {
             super(seed);
-            this.weight = BiomeWeights.get(BiomeWeights.CHERRY_GROVE);
+            this.weight = TrailsAndTalesBackport.BIOME_WEIGHTS.get("cherry_grove");
         }
 
         /** One cell's roll, after {@code initChunkSeed}: at weight 1 the one draw it always made. */

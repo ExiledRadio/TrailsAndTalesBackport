@@ -6,8 +6,8 @@ import com.exiledradio.trailsandtalesbackport.cherry.BlockPinkPetals;
 import com.exiledradio.trailsandtalesbackport.cherry.CherryContent;
 import com.exiledradio.trailsandtalesbackport.cherry.CherryTree;
 import com.exiledradio.trailsandtalesbackport.common.Content;
-import com.exiledradio.trailsandtalesbackport.common.wood.WoodSet;
-import com.exiledradio.trailsandtalesbackport.common.wood.WoodSign;
+import com.exiledradio.backportcore.wood.WoodSet;
+import com.exiledradio.backportcore.wood.WoodSign;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoor;

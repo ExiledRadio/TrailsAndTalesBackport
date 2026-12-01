@@ -1,7 +1,9 @@
 package com.exiledradio.trailsandtalesbackport.client;
 
+import com.exiledradio.backportcore.wood.client.WoodSignRenderer;
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 import com.exiledradio.trailsandtalesbackport.common.Content;
+import com.exiledradio.trailsandtalesbackport.common.wood.SignTile;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -36,8 +38,8 @@ public final class ClientSetup {
     public static void init() {
         MinecraftForge.EVENT_BUS.register(new ClientSetup());
         net.minecraftforge.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(
-                com.exiledradio.trailsandtalesbackport.common.wood.WoodSign.Tile.class,
-                new com.exiledradio.trailsandtalesbackport.common.wood.client.WoodSignRenderer());
+                SignTile.class,
+                new WoodSignRenderer());
         // Streams add their client init calls below, one line each.
         com.exiledradio.trailsandtalesbackport.cherry.client.CherryClient.init();
         com.exiledradio.trailsandtalesbackport.effectparticles.client.EffectParticlesClient.init();

@@ -5,11 +5,11 @@ import com.exiledradio.backportcore.structure.JigsawPools;
 import com.exiledradio.trailsandtalesbackport.ModConfig;
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 import com.exiledradio.trailsandtalesbackport.common.BlockPotted;
-import com.exiledradio.trailsandtalesbackport.common.Compat;
 import com.exiledradio.trailsandtalesbackport.common.Content;
 import com.exiledradio.trailsandtalesbackport.common.wood.AxeStripping;
-import com.exiledradio.trailsandtalesbackport.common.wood.WoodKind;
-import com.exiledradio.trailsandtalesbackport.common.wood.WoodSet;
+import com.exiledradio.backportcore.wood.WoodKind;
+import com.exiledradio.backportcore.wood.WoodSet;
+import com.exiledradio.trailsandtalesbackport.common.wood.SignTile;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
@@ -38,13 +38,13 @@ import java.util.List;
 @Mod.EventBusSubscriber(modid = TrailsAndTalesBackport.MOD_ID)
 public final class CherryContent {
 
-    public static final WoodKind CHERRY = new WoodKind("cherry", "cherry_wood",
+    public static final WoodKind CHERRY = new WoodKind(TrailsAndTalesBackport.MOD_ID, "cherry", "cherry_wood",
             MapColor.WHITE_STAINED_HARDENED_CLAY, MapColor.GRAY_STAINED_HARDENED_CLAY);
 
     private static final List<SoundEvent> SOUNDS = new ArrayList<SoundEvent>();
-    static final SoundType LEAVES_SOUND = WoodKind.soundType(SOUNDS, "block.cherry_leaves", 1.0F, 1.0F);
-    static final SoundType SAPLING_SOUND = WoodKind.soundType(SOUNDS, "block.cherry_sapling", 1.0F, 1.0F);
-    static final SoundType PETALS_SOUND = WoodKind.soundType(SOUNDS, "block.pink_petals", 1.0F, 1.0F);
+    static final SoundType LEAVES_SOUND = WoodKind.soundType(TrailsAndTalesBackport.MOD_ID, SOUNDS, "block.cherry_leaves", 1.0F, 1.0F);
+    static final SoundType SAPLING_SOUND = WoodKind.soundType(TrailsAndTalesBackport.MOD_ID, SOUNDS, "block.cherry_sapling", 1.0F, 1.0F);
+    static final SoundType PETALS_SOUND = WoodKind.soundType(TrailsAndTalesBackport.MOD_ID, SOUNDS, "block.pink_petals", 1.0F, 1.0F);
 
     /** Null when the stream is off. */
     public static WoodSet set;
@@ -98,7 +98,7 @@ public final class CherryContent {
         if (!enabled()) {
             return;
         }
-        set = WoodSet.tree(CHERRY);
+        set = WoodSet.tree(CHERRY).waterloggable().sign(SignTile.class, SignTile::new).build(Content.WOOD);
         set.registerBlocks(event.getRegistry());
         leaves = Content.block(event.getRegistry(), "cherry_leaves", new BlockCherryLeaves(LEAVES_SOUND), "hoe");
         sapling = Content.block(event.getRegistry(), "cherry_sapling", new BlockCherrySapling(SAPLING_SOUND), null);
@@ -132,9 +132,9 @@ public final class CherryContent {
         OreDictionary.registerOre("treeLeaves", leaves);
         OreDictionary.registerOre("treeSapling", sapling);
 
-        Compat.compost(0.3F, leavesItem);
-        Compat.compost(0.3F, saplingItem);
-        Compat.compost(0.3F, petalsItem);
+        Content.COMPOST.add(0.3F, leavesItem);
+        Content.COMPOST.add(0.3F, saplingItem);
+        Content.COMPOST.add(0.3F, petalsItem);
     }
 
     @SubscribeEvent

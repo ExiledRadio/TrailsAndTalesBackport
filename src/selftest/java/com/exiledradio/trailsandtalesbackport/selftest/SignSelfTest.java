@@ -1,6 +1,6 @@
 package com.exiledradio.trailsandtalesbackport.selftest;
 
-import com.exiledradio.trailsandtalesbackport.common.wood.WoodSign;
+import com.exiledradio.trailsandtalesbackport.common.wood.SignTile;
 import com.exiledradio.trailsandtalesbackport.hangingsign.HangingSignContent;
 import com.exiledradio.trailsandtalesbackport.hangingsign.HangingWood;
 import com.exiledradio.trailsandtalesbackport.hangingsign.TileHangingSign;
@@ -50,7 +50,7 @@ public final class SignSelfTest implements SelfTest {
         c.world.setBlockState(at, Blocks.STANDING_SIGN.getDefaultState().withProperty(BlockStandingSign.ROTATION, 0));
         TileEntitySign sign = (TileEntitySign) c.world.getTileEntity(at);
         c.ok(SignSides.data(sign) != null, "vanilla's sign tile has the data");
-        c.ok(SignSides.data(new WoodSign.Tile()) != null, "our wood sign tile has the data");
+        c.ok(SignSides.data(new SignTile()) != null, "our wood sign tile has the data");
         c.ok(SignSides.data(new TileHangingSign()) != null, "hanging sign tile has the data");
         c.ok(SignSides.data(new net.minecraft.tileentity.TileEntityChest()) == null, "other tiles do not");
 
