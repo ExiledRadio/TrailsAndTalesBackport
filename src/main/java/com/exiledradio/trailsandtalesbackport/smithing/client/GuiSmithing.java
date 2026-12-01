@@ -1,6 +1,7 @@
 package com.exiledradio.trailsandtalesbackport.smithing.client;
 
 import com.exiledradio.backportcore.smithing.SmithingTemplates;
+import com.exiledradio.backportcore.smithing.client.ArmorStandPreview;
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
 import com.exiledradio.trailsandtalesbackport.smithing.ContainerSmithing;
 
@@ -8,19 +9,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.resources.I18n;
-import net.minecraft.entity.item.EntityArmorStand;
 import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.inventory.Slot;
-import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -60,8 +54,8 @@ public class GuiSmithing extends GuiContainer {
     private final Cycling templateIcon = new Cycling(ContainerSmithing.SLOT_TEMPLATE);
     private final Cycling baseIcon = new Cycling(ContainerSmithing.SLOT_BASE);
     private final Cycling additionIcon = new Cycling(ContainerSmithing.SLOT_ADDITION);
-    private EntityArmorStand stand;
-    private ItemStack shown = ItemStack.EMPTY;
+    /** 1.20's armor stand preview, shared with the recipe viewer's smithing page (Backport Core). */
+    private final ArmorStandPreview stand = new ArmorStandPreview();
 
     public GuiSmithing(InventoryPlayer playerInventory, ContainerSmithing container) {
         super(container);
@@ -76,13 +70,7 @@ public class GuiSmithing extends GuiContainer {
     @Override
     public void initGui() {
         super.initGui();
-        this.stand = new EntityArmorStand(this.mc.world);
-        NBTTagCompound tag = new NBTTagCompound();
-        tag.setBoolean("NoBasePlate", true);
-        tag.setBoolean("ShowArms", true);
-        this.stand.readEntityFromNBT(tag);
-        this.shown = ItemStack.EMPTY;
-        dress(this.container.getSlot(ContainerSmithing.SLOT_RESULT).getStack());
+        this.stand.dress(this.container.getSlot(ContainerSmithing.SLOT_RESULT).getStack());
     }
 
     @Override
@@ -94,25 +82,6 @@ public class GuiSmithing extends GuiContainer {
         this.templateIcon.tick(TEMPLATE_ICONS);
         this.baseIcon.tick(upgrade ? UPGRADE_BASE : trim ? TRIM_BASE : Collections.<ResourceLocation>emptyList());
         this.additionIcon.tick(upgrade ? UPGRADE_ADDITIONS : trim ? TRIM_ADDITIONS : Collections.<ResourceLocation>emptyList());
-    }
-
-    /** 1.20's {@code updateArmorStandPreview}: armor on its slot, anything else in the off hand. */
-    private void dress(ItemStack stack) {
-        if (ItemStack.areItemStacksEqual(stack, this.shown) || this.stand == null) {
-            return;
-        }
-        this.shown = stack.copy();
-        for (EntityEquipmentSlot s : EntityEquipmentSlot.values()) {
-            this.stand.setItemStackToSlot(s, ItemStack.EMPTY);
-        }
-        if (!stack.isEmpty()) {
-            ItemStack copy = stack.copy();
-            if (stack.getItem() instanceof ItemArmor) {
-                this.stand.setItemStackToSlot(((ItemArmor) stack.getItem()).armorType, copy);
-            } else {
-                this.stand.setItemStackToSlot(EntityEquipmentSlot.OFFHAND, copy);
-            }
-        }
     }
 
     @Override
@@ -143,44 +112,9 @@ public class GuiSmithing extends GuiContainer {
             this.mc.getTextureManager().bindTexture(ERROR);
             Gui.drawModalRectWithCustomSizedTexture(this.guiLeft + 65, this.guiTop + 46, 0, 0, 28, 21, 28, 21);
         }
-        dress(this.container.getSlot(ContainerSmithing.SLOT_RESULT).getStack());
-        drawStand(this.guiLeft + 141, this.guiTop + 75, 25);
-    }
-
-    /**
-     * The armor stand as 1.20's {@code renderEntityInInventory} draws it: translated to (x, y, 50), scaled by
-     * (scale, scale, -scale), turned by 1.20's {@code ARMOR_STAND_ANGLE} (25 degrees about X, then 180 about Z), body
-     * at 210 degrees (turned 30 degrees toward the inventory), not following the mouse; no base plate, arms shown.
-     */
-    private void drawStand(int x, int y, int scale) {
-        EntityArmorStand e = this.stand;
-        if (e == null) {
-            return;
-        }
-        GlStateManager.enableColorMaterial();
-        GlStateManager.pushMatrix();
-        GlStateManager.translate((float) x, (float) y, 50.0F);
-        GlStateManager.scale((float) scale, (float) scale, (float) -scale);
-        GlStateManager.rotate(25.0F, 1.0F, 0.0F, 0.0F);
-        GlStateManager.rotate(180.0F, 0.0F, 0.0F, 1.0F);
-        GlStateManager.rotate(135.0F, 0.0F, 1.0F, 0.0F);
-        RenderHelper.enableStandardItemLighting();
-        GlStateManager.rotate(-135.0F, 0.0F, 1.0F, 0.0F);
-        e.renderYawOffset = e.prevRenderYawOffset = 210.0F;
-        e.rotationYaw = e.prevRotationYaw = 210.0F;
-        e.rotationYawHead = e.prevRotationYawHead = 210.0F;
-        e.rotationPitch = e.prevRotationPitch = 25.0F;
-        RenderManager rm = Minecraft.getMinecraft().getRenderManager();
-        rm.setPlayerViewY(180.0F);
-        rm.setRenderShadow(false);
-        rm.renderEntity(e, 0.0D, 0.0D, 0.0D, 0.0F, 1.0F, false);
-        rm.setRenderShadow(true);
-        GlStateManager.popMatrix();
-        RenderHelper.disableStandardItemLighting();
-        GlStateManager.disableRescaleNormal();
-        GlStateManager.setActiveTexture(OpenGlHelper.lightmapTexUnit);
-        GlStateManager.disableTexture2D();
-        GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
+        this.stand.dress(this.container.getSlot(ContainerSmithing.SLOT_RESULT).getStack());
+        // 1.20's renderEntityInInventory at (141, 75), scale 25, the body at 210 degrees (ArmorStandPreview).
+        this.stand.draw(this.guiLeft + 141, this.guiTop + 75, 25, ArmorStandPreview.VANILLA_YAW);
     }
 
     /** 1.20's {@code renderOnboardingTooltips}. */
