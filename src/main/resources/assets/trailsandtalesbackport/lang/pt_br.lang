@@ -493,3 +493,7 @@ subtitles.trailsandtalesbackport.entity.player.teleport=Jogador teletransporta-s
 item.trailsandtalesbackport.poplar_hanging_sign.name=Placa Suspensa de Álamo
 tile.trailsandtalesbackport.poplar_hanging_sign.name=Placa Suspensa de Álamo
 tile.trailsandtalesbackport.poplar_wall_hanging_sign.name=Placa Suspensa de Álamo de Parede
+config.trailsandtalesbackport.biomes=Biomas
+config.trailsandtalesbackport.biomes.tooltip=Com que frequência os biomas deste mod são gerados.
+config.trailsandtalesbackport.biomes.weights=Pesos
+config.trailsandtalesbackport.biomes.weights.tooltip=Com que frequência cada bioma é gerado, como 'biome=number': 1 é o padrão, 2 dobra, 0.5 reduz pela metade e 0 desativa. Só mudam os chunks gerados daqui em diante; os chunks já gerados mantêm seus biomas. Os mundos 1.18 do Caves & Cliffs o posicionam, em vez disso, pelo clima da 1.20.

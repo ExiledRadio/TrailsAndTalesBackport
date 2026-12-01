@@ -493,3 +493,7 @@ subtitles.trailsandtalesbackport.entity.player.teleport=Giocatore si teletraspor
 item.trailsandtalesbackport.poplar_hanging_sign.name=Insegna di pioppo
 tile.trailsandtalesbackport.poplar_hanging_sign.name=Insegna di pioppo
 tile.trailsandtalesbackport.poplar_wall_hanging_sign.name=Insegna di pioppo a parete
+config.trailsandtalesbackport.biomes=Biomi
+config.trailsandtalesbackport.biomes.tooltip=Quanto spesso vengono generati i biomi di questa mod.
+config.trailsandtalesbackport.biomes.weights=Pesi
+config.trailsandtalesbackport.biomes.weights.tooltip=Quanto spesso viene generato ogni bioma, nel formato 'biome=number': 1 è il valore predefinito, 2 lo raddoppia, 0.5 lo dimezza, 0 lo disattiva. Cambiano solo i chunk generati d'ora in poi; i chunk già generati mantengono i loro biomi. I mondi 1.18 di Caves & Cliffs lo dispongono invece in base al clima della 1.20.

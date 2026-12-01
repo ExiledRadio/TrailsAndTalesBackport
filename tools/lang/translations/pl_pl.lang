@@ -141,3 +141,7 @@ config.trailsandtalesbackport.mechanics.gameRules.tooltip=Zasady gry od 1.20.2 d
 config.trailsandtalesbackport.mechanics.barrierParticles.tooltip=1.20.2: lądowanie na barierze nie tworzy cząsteczek.
 config.trailsandtalesbackport.mechanics.witherColor.tooltip=1.20: cząsteczki efektu Obumieranie mają jaśniejszy szarobrązowy kolor z 1.20.
 config.trailsandtalesbackport.mechanics.bugFixes.tooltip=Poprawki błędów z 1.20.x: spadające kowadła oszczędzają przedmioty i kule doświadczenia; oswojone wilki zostawiają stojaki na zbroję w spokoju; stojaki na zbroję nie puszczają bąbelków pod wodą; przyzywacze szlamów działają poza chunkami szlamów; dźwięk owocu refrenusu słychać tam, gdzie wylądujesz; shulkerowe skrzynie aktywują detektory przy otwieraniu i zamykaniu; cząsteczki trzymanej bariery widać przy minimalnych cząsteczkach; mokre wilki nie są dodatkowo przyciemniane przez światło. Strzały, rzucone przedmioty i kule ognia zachowują właściciela po przejściu przez portal.
+config.trailsandtalesbackport.biomes=Biomy
+config.trailsandtalesbackport.biomes.tooltip=Jak często generują się biomy tego moda.
+config.trailsandtalesbackport.biomes.weights=Wagi
+config.trailsandtalesbackport.biomes.weights.tooltip=Jak często generuje się każdy biom, w postaci 'biome=number': 1 to wartość domyślna, 2 ją podwaja, 0.5 zmniejsza o połowę, 0 wyłącza biom. Zmieniają się tylko chunki wygenerowane od teraz; już wygenerowane chunki zachowują swoje biomy. Światy 1.18 z Caves & Cliffs rozmieszczają go zamiast tego według klimatu z 1.20.

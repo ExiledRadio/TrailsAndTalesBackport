@@ -141,3 +141,7 @@ config.trailsandtalesbackport.mechanics.gameRules.tooltip=Regras do jogo da 1.20
 config.trailsandtalesbackport.mechanics.barrierParticles.tooltip=1.20.2: pousar em uma barreira não gera partículas.
 config.trailsandtalesbackport.mechanics.witherColor.tooltip=1.20: as partículas de Decomposição têm o cinza-acastanhado mais claro da 1.20.
 config.trailsandtalesbackport.mechanics.bugFixes.tooltip=Correções de bugs da 1.20.x: bigornas que caem poupam itens e orbes de experiência; lobos domesticados deixam os suportes de armaduras em paz; suportes de armaduras não fazem bolhas debaixo d'água; geradores de slimes funcionam fora dos chunks de slimes; o som da fruta-do-coro toca onde você aterrissa; caixas de Shulker ativam observadores ao abrir e fechar; as partículas de uma barreira na mão aparecem com partículas mínimas; lobos molhados não são escurecidos a mais pela luz. Flechas, itens arremessados e bolas de fogo mantêm o dono ao atravessar um portal.
+config.trailsandtalesbackport.biomes=Biomas
+config.trailsandtalesbackport.biomes.tooltip=Com que frequência os biomas deste mod são gerados.
+config.trailsandtalesbackport.biomes.weights=Pesos
+config.trailsandtalesbackport.biomes.weights.tooltip=Com que frequência cada bioma é gerado, como 'biome=number': 1 é o padrão, 2 dobra, 0.5 reduz pela metade e 0 desativa. Só mudam os chunks gerados daqui em diante; os chunks já gerados mantêm seus biomas. Os mundos 1.18 do Caves & Cliffs o posicionam, em vez disso, pelo clima da 1.20.

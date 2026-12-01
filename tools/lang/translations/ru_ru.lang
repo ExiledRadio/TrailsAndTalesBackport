@@ -141,3 +141,7 @@ config.trailsandtalesbackport.mechanics.gameRules.tooltip=Игровые пра�
 config.trailsandtalesbackport.mechanics.barrierParticles.tooltip=1.20.2: приземление на барьер не создаёт частиц.
 config.trailsandtalesbackport.mechanics.witherColor.tooltip=1.20: частицы эффекта «Иссушение» более светлого серо-коричневого цвета из 1.20.
 config.trailsandtalesbackport.mechanics.bugFixes.tooltip=Исправления ошибок из 1.20.x: падающие наковальни не уничтожают предметы и сферы опыта; приручённые волки не трогают стойки для брони; стойки для брони не пускают пузыри под водой; рассадники слизней работают вне чанков слизней; звук плода хоруса раздаётся там, где вы приземлились; шалкеровые ящики активируют наблюдатели при открытии и закрытии; частицы барьера в руке видны и при минимуме частиц; мокрые волки не затемняются светом дополнительно. Стрелы, брошенные предметы и огненные шары сохраняют владельца, пролетая через портал.
+config.trailsandtalesbackport.biomes=Биомы
+config.trailsandtalesbackport.biomes.tooltip=Как часто генерируются биомы этого мода.
+config.trailsandtalesbackport.biomes.weights=Веса
+config.trailsandtalesbackport.biomes.weights.tooltip=Как часто генерируется каждый биом, в виде 'biome=number': 1 — по умолчанию, 2 — вдвое чаще, 0.5 — вдвое реже, 0 — отключить. Меняются только чанки, сгенерированные с этого момента; уже сгенерированные чанки сохраняют свои биомы. В мирах 1.18 из Caves & Cliffs он вместо этого размещается по климату 1.20.

@@ -141,3 +141,7 @@ config.trailsandtalesbackport.mechanics.gameRules.tooltip=Spielregeln aus 1.20.2
 config.trailsandtalesbackport.mechanics.barrierParticles.tooltip=1.20.2: Die Landung auf einer Barriere erzeugt keine Partikel.
 config.trailsandtalesbackport.mechanics.witherColor.tooltip=1.20: Die Partikel von Verdorrung haben das hellere Graubraun aus 1.20.
 config.trailsandtalesbackport.mechanics.bugFixes.tooltip=Fehlerbehebungen aus 1.20.x: Fallende Ambosse verschonen Gegenstände und Erfahrungskugeln; gezähmte Wölfe lassen Rüstungsständer in Ruhe; Rüstungsständer machen unter Wasser keine Blasen; Schleim-Spawner funktionieren auch außerhalb von Schleimchunks; der Klang der Chorusfrucht ertönt dort, wo du landest; Shulker-Kisten aktualisieren Beobachter beim Öffnen und Schließen; die Partikel einer gehaltenen Barriere erscheinen auch bei minimalen Partikeln; nasse Wölfe werden nicht vom Licht zusätzlich abgedunkelt. Pfeile, geworfene Gegenstände und Feuerbälle behalten ihren Besitzer, wenn sie durch ein Portal fliegen.
+config.trailsandtalesbackport.biomes=Biome
+config.trailsandtalesbackport.biomes.tooltip=Wie oft die Biome dieses Mods generiert werden.
+config.trailsandtalesbackport.biomes.weights=Gewichtung
+config.trailsandtalesbackport.biomes.weights.tooltip=Wie oft jedes Biom generiert wird, als 'biome=number': 1 ist der Standard, 2 verdoppelt es, 0.5 halbiert es, 0 schaltet es ab. Nur ab jetzt generierte Chunks ändern sich; bereits generierte Chunks behalten ihre Biome. Die 1.18-Welten von Caves & Cliffs platzieren es stattdessen nach dem Klima von 1.20.
