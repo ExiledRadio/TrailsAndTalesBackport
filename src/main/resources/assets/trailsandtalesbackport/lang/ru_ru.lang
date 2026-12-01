@@ -493,7 +493,3 @@ subtitles.trailsandtalesbackport.entity.player.teleport=Игрок телепо�
 item.trailsandtalesbackport.poplar_hanging_sign.name=Тополевая подвесная табличка
 tile.trailsandtalesbackport.poplar_hanging_sign.name=Тополевая подвесная табличка
 tile.trailsandtalesbackport.poplar_wall_hanging_sign.name=Тополевая настенная подвесная табличка
-config.trailsandtalesbackport.biomes=Биомы
-config.trailsandtalesbackport.biomes.tooltip=Как часто генерируются биомы этого мода.
-config.trailsandtalesbackport.biomes.weights=Веса
-config.trailsandtalesbackport.biomes.weights.tooltip=Как часто генерируется каждый биом, в виде 'biome=number': 1 — по умолчанию, 2 — вдвое чаще, 0.5 — вдвое реже, 0 — отключить. Меняются только чанки, сгенерированные с этого момента; уже сгенерированные чанки сохраняют свои биомы. В мирах 1.18 из Caves & Cliffs он вместо этого размещается по климату 1.20.

@@ -493,7 +493,3 @@ subtitles.trailsandtalesbackport.entity.player.teleport=Gracz teleportuje się
 item.trailsandtalesbackport.poplar_hanging_sign.name=Topolowa podwieszana tabliczka
 tile.trailsandtalesbackport.poplar_hanging_sign.name=Topolowa podwieszana tabliczka
 tile.trailsandtalesbackport.poplar_wall_hanging_sign.name=Topolowa ścienna podwieszana tabliczka
-config.trailsandtalesbackport.biomes=Biomy
-config.trailsandtalesbackport.biomes.tooltip=Jak często generują się biomy tego moda.
-config.trailsandtalesbackport.biomes.weights=Wagi
-config.trailsandtalesbackport.biomes.weights.tooltip=Jak często generuje się każdy biom, w postaci 'biome=number': 1 to wartość domyślna, 2 ją podwaja, 0.5 zmniejsza o połowę, 0 wyłącza biom. Zmieniają się tylko chunki wygenerowane od teraz; już wygenerowane chunki zachowują swoje biomy. Światy 1.18 z Caves & Cliffs rozmieszczają go zamiast tego według klimatu z 1.20.

@@ -482,8 +482,6 @@ config.trailsandtalesbackport.lookAndFeel.tooltip=1.20's look: the cherry grove 
 config.trailsandtalesbackport.lookAndFeel.enabled.tooltip=1.20's title screen, splashes, menu music, options and loading screen through Backport Core.
 config.trailsandtalesbackport.lookAndFeel.gameMusic.tooltip=1.20 adds A Familiar Room to the music that plays in every overworld biome.
 config.trailsandtalesbackport.lookAndFeel.biomeMusic.tooltip=1.20's biome music: Bromeliad, Crescent Dunes, Echo in the Wind and the older tracks in jungles, deserts, badlands, forests, old growth taigas and the cherry grove, and 1.20's lists in Caves & Cliffs' 1.18 biomes.
-config.trailsandtalesbackport.biomes.tooltip=How often this mod's biomes generate.
-config.trailsandtalesbackport.biomes.weights.tooltip=How often each biome generates, as 'biome=number': 1 is the default, 2 doubles it, 0.5 halves it, 0 turns it off. Only chunks generated from now on change; chunks already generated keep their biomes. Caves & Cliffs' 1.18 worlds place it by 1.20's climate instead.
 # --- end config tooltips ---
 
 # --- mechanics ---
@@ -494,5 +492,3 @@ subtitles.trailsandtalesbackport.entity.player.teleport=Player teleports
 item.trailsandtalesbackport.poplar_hanging_sign.name=Poplar Hanging Sign
 tile.trailsandtalesbackport.poplar_hanging_sign.name=Poplar Hanging Sign
 tile.trailsandtalesbackport.poplar_wall_hanging_sign.name=Poplar Wall Hanging Sign
-config.trailsandtalesbackport.biomes=Biomes
-config.trailsandtalesbackport.biomes.weights=Weights

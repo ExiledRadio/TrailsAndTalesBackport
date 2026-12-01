@@ -141,7 +141,3 @@ config.trailsandtalesbackport.mechanics.gameRules.tooltip=1.20.2 ile 1.20.5 aras
 config.trailsandtalesbackport.mechanics.barrierParticles.tooltip=1.20.2: bir bariyere inmek parçacık oluşturmaz.
 config.trailsandtalesbackport.mechanics.witherColor.tooltip=1.20: Solma parçacıkları 1.20'deki daha açık gri-kahverengi renktedir.
 config.trailsandtalesbackport.mechanics.bugFixes.tooltip=1.20.x hata düzeltmeleri: düşen örsler eşyalara ve tecrübe kürelerine zarar vermez; evcil kurtlar zırh askılarına dokunmaz; zırh askıları su altında kabarcık çıkarmaz; balçık çağırıcıları balçık yığınlarının dışında da çalışır; nakarat meyvesinin sesi indiğin yerde çalar; Shulker kutuları açılıp kapanırken gözlemcileri tetikler; elde tutulan bariyerin parçacıkları en az parçacıkta da görünür; ıslak kurtlar ışık yüzünden fazladan karartılmaz. Oklar, fırlatılan eşyalar ve ateş topları bir geçitten geçince sahiplerini korur.
-config.trailsandtalesbackport.biomes=Biyomlar
-config.trailsandtalesbackport.biomes.tooltip=Bu modun biyomlarının ne sıklıkla oluştuğu.
-config.trailsandtalesbackport.biomes.weights=Ağırlıklar
-config.trailsandtalesbackport.biomes.weights.tooltip=Her biyomun ne sıklıkla oluştuğu, 'biome=number' biçiminde: 1 varsayılandır, 2 iki katına çıkarır, 0.5 yarıya indirir, 0 kapatır. Yalnızca bundan sonra oluşturulan chunk'lar değişir; önceden oluşturulmuş chunk'lar biyomlarını korur. Caves & Cliffs'in 1.18 dünyaları onu bunun yerine 1.20 iklimine göre yerleştirir.

@@ -47,10 +47,11 @@ public final class TrailsAndTalesBackport {
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
 
     /**
-     * {@code biomes.weights}: how often each of this mod's biomes generates. The reader is Backport Core's
-     * {@link BiomeWeights} (Core 1.6.0); the setting stays in this mod's config.
+     * How often each of this mod's biomes generates: its lines in Backport Core's one {@code biomes.weights} list
+     * (Core 1.6.0), set on Core's Biome Weights page. Core read this mod's own list, from before, across once.
      */
-    public static final BiomeWeights BIOME_WEIGHTS = new BiomeWeights(() -> ModConfig.biomes.weights, LOGGER);
+    public static final BiomeWeights BIOME_WEIGHTS = BiomeWeights.of(MOD_ID)
+            .register("cherry_grove", 1.0D, "trailsandtalesbackport:cherry_log");
 
     @Mod.Instance(MOD_ID)
     public static TrailsAndTalesBackport instance;

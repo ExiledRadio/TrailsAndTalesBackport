@@ -69,6 +69,7 @@ public final class CherryGroveSelfTest implements SelfTest {
             return;
         }
         registration(c, grove);
+        com.exiledradio.trailsandtalesbackport.biome.CherryWeightChecks.run(c, 12345L);
         spawns(c, grove);
         colors(c, grove);
         layers(c, grove);

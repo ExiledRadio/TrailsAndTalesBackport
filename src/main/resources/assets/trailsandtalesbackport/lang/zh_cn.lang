@@ -493,7 +493,3 @@ subtitles.trailsandtalesbackport.entity.player.teleport=玩家：传送
 item.trailsandtalesbackport.poplar_hanging_sign.name=悬挂式杨木告示牌
 tile.trailsandtalesbackport.poplar_hanging_sign.name=悬挂式杨木告示牌
 tile.trailsandtalesbackport.poplar_wall_hanging_sign.name=墙上的悬挂式杨木告示牌
-config.trailsandtalesbackport.biomes=生物群系
-config.trailsandtalesbackport.biomes.tooltip=本模组的生物群系生成的频率。
-config.trailsandtalesbackport.biomes.weights=权重
-config.trailsandtalesbackport.biomes.weights.tooltip=每个生物群系生成的频率，格式为 'biome=number'：1 为默认值，2 加倍，0.5 减半，0 关闭。只有从现在起生成的区块会改变；已生成的区块保留原有的生物群系。Caves & Cliffs 的 1.18 世界改为按 1.20 的气候放置它。

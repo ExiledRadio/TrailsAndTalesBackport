@@ -20,7 +20,8 @@ class) and `ModConfig` (`config/trailsandtalesbackport.cfg`).
 Other top-level classes:
 
 - `PatchCheck`: the release-jar check (`-Dtrailsandtalesbackport.loadPatched=true`), see [docs/PATCHES.md](docs/PATCHES.md).
-- `BiomeWeights`: the `biomes.weights` setting.
+- `TrailsAndTalesBackport.BIOME_WEIGHTS`: registers this mod's biomes with Backport Core's one `biomes.weights` list and reads
+  them (Core 1.6.0 `worldgen.BiomeWeights`, set on Core's Biome Weights page).
 
 Also in `common/`: `Compat` (composting), `Vibrations` (game event calls), `BlockPotted`, and `common/wood/`, the
 wood set code shared by cherry and bamboo. No `ConfigMigration` or `GuiHandler`.

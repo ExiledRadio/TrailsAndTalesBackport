@@ -493,7 +493,3 @@ subtitles.trailsandtalesbackport.entity.player.teleport=Oyuncu ışınlandı
 item.trailsandtalesbackport.poplar_hanging_sign.name=Asılı Kavak Ağacı Tabela
 tile.trailsandtalesbackport.poplar_hanging_sign.name=Asılı Kavak Ağacı Tabela
 tile.trailsandtalesbackport.poplar_wall_hanging_sign.name=Asılı Kavak Ağacı Duvar Tabelası
-config.trailsandtalesbackport.biomes=Biyomlar
-config.trailsandtalesbackport.biomes.tooltip=Bu modun biyomlarının ne sıklıkla oluştuğu.
-config.trailsandtalesbackport.biomes.weights=Ağırlıklar
-config.trailsandtalesbackport.biomes.weights.tooltip=Her biyomun ne sıklıkla oluştuğu, 'biome=number' biçiminde: 1 varsayılandır, 2 iki katına çıkarır, 0.5 yarıya indirir, 0 kapatır. Yalnızca bundan sonra oluşturulan chunk'lar değişir; önceden oluşturulmuş chunk'lar biyomlarını korur. Caves & Cliffs'in 1.18 dünyaları onu bunun yerine 1.20 iklimine göre yerleştirir.
