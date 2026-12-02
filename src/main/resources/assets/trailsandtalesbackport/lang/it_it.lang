@@ -172,21 +172,6 @@ config.trailsandtalesbackport.mechanics.bugFixes=Correzioni di bug della 1.20.x
 # --- common ---
 subtitles.trailsandtalesbackport.item.axe.strip=Ascia scorteccia
 
-# --- woodcopy ---
-# Copied from the owning mod by tools/woodcopy/copy_from_owner.py.
-tile.trailsandtalesbackport.stripped_acacia_log.name=Tronco di acacia scortecciato
-tile.trailsandtalesbackport.stripped_acacia_wood.name=Legno di acacia scortecciato
-tile.trailsandtalesbackport.stripped_birch_log.name=Tronco di betulla scortecciato
-tile.trailsandtalesbackport.stripped_birch_wood.name=Legno di betulla scortecciato
-tile.trailsandtalesbackport.stripped_dark_oak_log.name=Tronco di quercia scura scortecciato
-tile.trailsandtalesbackport.stripped_dark_oak_wood.name=Legno di quercia scura scortecciato
-tile.trailsandtalesbackport.stripped_jungle_log.name=Tronco di mogano scortecciato
-tile.trailsandtalesbackport.stripped_jungle_wood.name=Legno di mogano scortecciato
-tile.trailsandtalesbackport.stripped_oak_log.name=Tronco di quercia scortecciato
-tile.trailsandtalesbackport.stripped_oak_wood.name=Legno di quercia scortecciato
-tile.trailsandtalesbackport.stripped_spruce_log.name=Tronco di abete scortecciato
-tile.trailsandtalesbackport.stripped_spruce_wood.name=Legno di abete scortecciato
-
 # --- archaeology ---
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.description=Crea un vaso decorato con quattro cocci.
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.title=Restauro meticoloso

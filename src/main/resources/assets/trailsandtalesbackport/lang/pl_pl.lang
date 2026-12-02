@@ -172,21 +172,6 @@ config.trailsandtalesbackport.mechanics.bugFixes=Poprawki błędów z 1.20.x
 # --- common ---
 subtitles.trailsandtalesbackport.item.axe.strip=Siekiera zeskrobuje
 
-# --- woodcopy ---
-# Copied from the owning mod by tools/woodcopy/copy_from_owner.py.
-tile.trailsandtalesbackport.stripped_acacia_log.name=Ociosany akacjowy pień
-tile.trailsandtalesbackport.stripped_acacia_wood.name=Ociosane akacjowe drewno
-tile.trailsandtalesbackport.stripped_birch_log.name=Ociosany brzozowy pień
-tile.trailsandtalesbackport.stripped_birch_wood.name=Ociosane brzozowe drewno
-tile.trailsandtalesbackport.stripped_dark_oak_log.name=Ociosany ciemnodębowy pień
-tile.trailsandtalesbackport.stripped_dark_oak_wood.name=Ociosane ciemnodębowe drewno
-tile.trailsandtalesbackport.stripped_jungle_log.name=Ociosany tropikalny pień
-tile.trailsandtalesbackport.stripped_jungle_wood.name=Ociosane tropikalne drewno
-tile.trailsandtalesbackport.stripped_oak_log.name=Ociosany dębowy pień
-tile.trailsandtalesbackport.stripped_oak_wood.name=Ociosane dębowe drewno
-tile.trailsandtalesbackport.stripped_spruce_log.name=Ociosany świerkowy pień
-tile.trailsandtalesbackport.stripped_spruce_wood.name=Ociosane świerkowe drewno
-
 # --- archaeology ---
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.description=Stwórz dekorowany garniec z 4 odłamków ceramiki
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.title=Ale dzban!

@@ -88,10 +88,6 @@ public enum HangingWood {
                 if (stripped == null) {
                     stripped = Owners.theirs(Owners.UPDATE_AQUATIC, "stripped_" + this.name + "_log");
                 }
-                if (stripped == null) {
-                    // Neither installed: our own copy of the owner's stripped log (woodcopy).
-                    stripped = Owners.ours("stripped_" + this.name + "_log");
-                }
                 return stack(stripped);
         }
     }

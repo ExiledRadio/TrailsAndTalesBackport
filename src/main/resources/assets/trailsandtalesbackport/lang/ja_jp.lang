@@ -172,21 +172,6 @@ config.trailsandtalesbackport.mechanics.bugFixes=1.20.xのバグ修正
 # --- common ---
 subtitles.trailsandtalesbackport.item.axe.strip=斧で剥がす
 
-# --- woodcopy ---
-# Copied from the owning mod by tools/woodcopy/copy_from_owner.py.
-tile.trailsandtalesbackport.stripped_acacia_log.name=樹皮を剥いだアカシアの原木
-tile.trailsandtalesbackport.stripped_acacia_wood.name=樹皮を剥いだアカシアの木
-tile.trailsandtalesbackport.stripped_birch_log.name=樹皮を剥いだシラカバの原木
-tile.trailsandtalesbackport.stripped_birch_wood.name=樹皮を剥いだシラカバの木
-tile.trailsandtalesbackport.stripped_dark_oak_log.name=樹皮を剥いだダークオークの原木
-tile.trailsandtalesbackport.stripped_dark_oak_wood.name=樹皮を剥いだダークオークの木
-tile.trailsandtalesbackport.stripped_jungle_log.name=樹皮を剥いだジャングルの原木
-tile.trailsandtalesbackport.stripped_jungle_wood.name=樹皮を剥いだジャングルの木
-tile.trailsandtalesbackport.stripped_oak_log.name=樹皮を剥いだオークの原木
-tile.trailsandtalesbackport.stripped_oak_wood.name=樹皮を剥いだオークの木
-tile.trailsandtalesbackport.stripped_spruce_log.name=樹皮を剥いだトウヒの原木
-tile.trailsandtalesbackport.stripped_spruce_wood.name=樹皮を剥いだトウヒの木
-
 # --- archaeology ---
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.description=4つの壺の欠片から飾り壺を作る
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.title=丁寧な修復作業

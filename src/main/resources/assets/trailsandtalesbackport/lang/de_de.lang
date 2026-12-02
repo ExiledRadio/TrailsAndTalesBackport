@@ -172,21 +172,6 @@ config.trailsandtalesbackport.mechanics.bugFixes=Fehlerbehebungen aus 1.20.x
 # --- common ---
 subtitles.trailsandtalesbackport.item.axe.strip=Axt schabt
 
-# --- woodcopy ---
-# Copied from the owning mod by tools/woodcopy/copy_from_owner.py.
-tile.trailsandtalesbackport.stripped_acacia_log.name=Entrindeter Akazienstamm
-tile.trailsandtalesbackport.stripped_acacia_wood.name=Entrindetes Akazienholz
-tile.trailsandtalesbackport.stripped_birch_log.name=Entrindeter Birkenstamm
-tile.trailsandtalesbackport.stripped_birch_wood.name=Entrindetes Birkenholz
-tile.trailsandtalesbackport.stripped_dark_oak_log.name=Entrindeter Schwarzeichenstamm
-tile.trailsandtalesbackport.stripped_dark_oak_wood.name=Entrindetes Schwarzeichenholz
-tile.trailsandtalesbackport.stripped_jungle_log.name=Entrindeter Tropenbaumstamm
-tile.trailsandtalesbackport.stripped_jungle_wood.name=Entrindetes Tropenholz
-tile.trailsandtalesbackport.stripped_oak_log.name=Entrindeter Eichenstamm
-tile.trailsandtalesbackport.stripped_oak_wood.name=Entrindetes Eichenholz
-tile.trailsandtalesbackport.stripped_spruce_log.name=Entrindeter Fichtenstamm
-tile.trailsandtalesbackport.stripped_spruce_wood.name=Entrindetes Fichtenholz
-
 # --- archaeology ---
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.description=Stelle aus vier Töpferscherben einen verzierten Krug her
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.title=Behutsame Restaurierung

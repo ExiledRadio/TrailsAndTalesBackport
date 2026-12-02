@@ -36,7 +36,6 @@ wood set code shared by cherry and bamboo. No `ConfigMigration` or `GuiHandler`.
 | `biome` | Cherry grove | 1.20 |
 | `hangingsign` | Hanging signs and the chain copy | 1.20 |
 | `sign` | 1.20's sign changes | 1.20 |
-| `woodcopy` | Copies of the stripped logs and wood for hanging sign recipes | 1.13 (copy) |
 | `bookshelf` | Chiseled bookshelf | 1.20 |
 | `archaeology` | Brush, suspicious blocks, sherds, decorated pot | 1.20 |
 | `structure` | Trail ruins, archaeology in desert pyramids, wells and ocean ruins, Relic | 1.20 |
@@ -126,7 +125,7 @@ A test run puts the test classes in the jar: build the release jar after the las
 | `common/` | `woodset.py`: wood set models for cherry and bamboo; `generate.py` |
 | `archaeology/`, `armadillo/`, `bamboo/`, `bambooplant/`, `biome/`, `boat/`, `bookshelf/`, `camel/`, `cherry/`, `hangingsign/`, `heads/`, `lookfeel/`, `mechanics/`, `presentation1205/`, `sculk/`, `sign/`, `smithing/`, `sniffer/`, `wolf/` | Asset, model, animation and lang generators for each feature (`.sounds` lists each one's sound events) |
 | `babies/` | 26.1 baby camel and armadillo animations and textures, from 26.3's jar |
-| `bamboo/copy_from_owner.py`, `smithing/copy_from_owner.py`, `woodcopy/copy_from_owner.py` | Copy the owner mods' classes and assets for this mod's copies |
+| `bamboo/copy_from_owner.py`, `smithing/copy_from_owner.py` | Copy the owner mods' classes and assets for this mod's copies |
 | `structures/` | `generate.py` copies 1.20.1's trail ruins files; `oracle/` runs a vanilla 1.20.1 server for reference positions (`oracle120/`) |
 | `futuremc/states.py` | Writes the other-mod state table (`migration/futuremc_states.json`) |
 

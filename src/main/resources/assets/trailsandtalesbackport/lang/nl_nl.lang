@@ -172,21 +172,6 @@ config.trailsandtalesbackport.mechanics.bugFixes=Bugfixes uit 1.20.x
 # --- common ---
 subtitles.trailsandtalesbackport.item.axe.strip=Bijl schraapt
 
-# --- woodcopy ---
-# Copied from the owning mod by tools/woodcopy/copy_from_owner.py.
-tile.trailsandtalesbackport.stripped_acacia_log.name=Gestripte acaciastam
-tile.trailsandtalesbackport.stripped_acacia_wood.name=Gestript acaciahout
-tile.trailsandtalesbackport.stripped_birch_log.name=Gestripte berkenstam
-tile.trailsandtalesbackport.stripped_birch_wood.name=Gestript berkenhout
-tile.trailsandtalesbackport.stripped_dark_oak_log.name=Gestripte donkere eikenstam
-tile.trailsandtalesbackport.stripped_dark_oak_wood.name=Gestript donker eikenhout
-tile.trailsandtalesbackport.stripped_jungle_log.name=Gestripte oerwoudstam
-tile.trailsandtalesbackport.stripped_jungle_wood.name=Gestript oerwoudhout
-tile.trailsandtalesbackport.stripped_oak_log.name=Gestripte eikenstam
-tile.trailsandtalesbackport.stripped_oak_wood.name=Gestript eikenhout
-tile.trailsandtalesbackport.stripped_spruce_log.name=Gestripte sparrenstam
-tile.trailsandtalesbackport.stripped_spruce_wood.name=Gestript sparrenhout
-
 # --- archaeology ---
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.description=Maak een gedecoreerde pot van vier aardewerkscherven
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.title=Met zorg gerestaureerd
