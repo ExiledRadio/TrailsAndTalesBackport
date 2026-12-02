@@ -1,6 +1,7 @@
 # 1.1.0
 
 *   **Biome weights moved to Backport Core 1.6.0**: how often the cherry grove generates is now set on the settings screen's Biome Weights page, or in `config/backportcore.cfg` under `biomes.weights` as `trailsandtalesbackport:cherry_grove`. This mod's own `biomes.weights` is gone: the first start with this version copies your values across, then removes the old key.
+*   **Smithing in JEI and HEI** (Backport Core 1.6.0): trim templates, netherite upgrades and every armor piece in every trim material, with the smithing table's armor stand preview of the result. The smithing table's own preview is now drawn by Backport Core and looks the same.
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
 *   For mod authors: the cherry and bamboo wood sets, the boats and rafts, the biome weights and the composter hand-over now use Backport Core's shared code instead of copies of it. Nothing changes in game.
 
