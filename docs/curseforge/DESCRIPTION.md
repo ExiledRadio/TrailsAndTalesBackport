@@ -12,6 +12,8 @@ All of 1.20 Trails & Tales, with 1.20.5's armadillo and wolf armor, on Minecraft
 
 > 💬 [Join the Discord](https://discord.gg/kxQvMDJBTN) for bug reports and questions.
 
+![A sniffer, camel and armadillo at a trail ruin dig](https://media.forgecdn.net/attachments/2318/299/tt-hero-jpg.jpg)
+
 ## Cherry groves
 
 Cherry groves grow on mountain slopes. Pink cherry trees drop petals as you walk under them, and pink petals cover the grass in clumps of one to four. Cherry wood comes in every 1.20 shape, with its own sounds.
@@ -36,17 +38,23 @@ Four sherds or bricks make a decorated pot with a picture on each side. Pots hol
 
 ![Brushing suspicious sand at a desert well](https://media.forgecdn.net/attachments/2226/643/tt-dig-site-jpg.jpg)
 
+![Brushing suspicious sand down to a sherd](https://media.forgecdn.net/attachments/description/1788323/description_9c65e75e-c0ca-4243-80f2-761feab9912d.gif)
+
 ## The sniffer
 
 The sniffer is the first mob brought back from the past. Hatch one from a sniffer egg and it sniffs around grass, dirt and moss, then digs up torchflower seeds and pitcher pods. Those grow into flowers found nowhere else.
 
 ![A sniffer and a snifflet in a moss garden](https://media.forgecdn.net/attachments/2226/646/tt-sniffer-jpg.jpg)
 
+![A sniffer digging up a seed](https://media.forgecdn.net/attachments/description/1788323/description_d3bbc631-6c2d-479b-a116-c2f9dc547546.gif)
+
 ## Camels
 
 Camels spawn in desert villages. Two players can ride one, high enough that zombies can't reach. Press jump to dash.
 
 ![A camel and a wandering trader in a desert village](https://media.forgecdn.net/attachments/2226/641/tt-camel-jpg.jpg)
+
+![A camel dashing](https://media.forgecdn.net/attachments/description/1788323/description_32604304-d4d4-4d58-8259-d06539d393a8.gif)
 
 ## Armadillos and wolves
 
@@ -56,6 +64,8 @@ Wolves now come in nine variants, each from its own biome. Tamed wolves have mor
 
 ![Armadillos in the badlands](https://media.forgecdn.net/attachments/2226/639/tt-armadillo-jpg.jpg)
 
+![An armadillo rolling up](https://media.forgecdn.net/attachments/description/1788323/description_ea02f297-7bb2-4082-aadc-c494acb595c8.gif)
+
 ![A wolf in wolf armor by a campfire, black wolves in the taiga](https://media.forgecdn.net/attachments/2226/650/tt-wolves-jpg.jpg)
 
 ## Armor trims
@@ -64,7 +74,7 @@ Smithing templates turn up in structures all over the world. Put one on the smit
 
 **Bonus: trims on other mods' armor.** Their icons show the trim, fitted to each piece, and armor with a model of its own shows it on the model, not on horns or spikes. Every RLCraft and RLCraft Dregora piece was checked by hand. Other mods' armor stays as in 1.20 unless you set Modded Armor Trims to All, or Off for none.
 
-![Trimmed armor in a smithy](https://media.forgecdn.net/attachments/2226/649/tt-trims-jpg.jpg)
+![Trimmed armor in a smithy](https://media.forgecdn.net/attachments/2318/300/tt-trims-jpg.jpg)
 
 ## Blocks
 
@@ -77,9 +87,9 @@ Smithing templates turn up in structures all over the world. Put one on the smit
 
 ![Hanging signs on a village street](https://media.forgecdn.net/attachments/2226/645/tt-shop-jpg.jpg)
 
-![Chiseled bookshelves in a study](https://media.forgecdn.net/attachments/2226/647/tt-study-jpg.jpg)
+![Chiseled bookshelves in a study](https://media.forgecdn.net/attachments/2318/301/tt-study-jpg.jpg)
 
-![A calibrated sculk sensor lighting redstone lamps](https://media.forgecdn.net/attachments/2226/644/tt-sensor-jpg.jpg)
+![A calibrated sculk sensor lighting redstone lamps](https://media.forgecdn.net/attachments/2318/302/tt-sensor-jpg.jpg)
 
 ## The rest of 1.20
 
