@@ -7,6 +7,7 @@
 *   For mod authors: the cherry and bamboo wood sets, the boats and rafts, the biome weights and the composter hand-over now use Backport Core's shared code instead of copies of it. Nothing changes in game.
 *   For mod authors: the unused copies of the stripped logs and wood (unused since 1.0.7, when Backport Core took them over) are removed. Worlds that had them still load them as Backport Core's.
 
+*   Camels in desert villages: chunk population no longer looks on disk for village data the world doesn't have, once per chunk.
 Needs Backport Core 1.6.0 or newer.
 
 # 1.0.7
