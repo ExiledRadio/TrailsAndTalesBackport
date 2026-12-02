@@ -1,13 +1,12 @@
 # 1.1.0
 
-*   **Biome weights moved to Backport Core 1.6.0**: how often the cherry grove generates is now set in the Biome Weights section of the settings screen's Family page, or in `config/backportcore.cfg` under `biomes.weights` as `trailsandtalesbackport:cherry_grove`. This mod's own `biomes.weights` is gone: the first start with this version copies your values across, then removes the old key.
-*   **Smithing in JEI and HEI** (Backport Core 1.6.0): trim templates, netherite upgrades and every armor piece in every trim material, with the smithing table's armor stand preview of the result. The smithing table's own preview is now drawn by Backport Core and looks the same.
-*   **Bonus: armor trims on other mods' armor** (Modded Armor Trims, in the smithing settings): their icons show the trim, fitted to each piece, and armor with a model of its own shows it on the model, not on horns or spikes. Checked (the default) covers the RLCraft and RLCraft Dregora armor checked piece by piece, All every mod's armor, Off none. Hats, crowns and masks take no trim.
-*   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
-*   For mod authors: the cherry and bamboo wood sets, the boats and rafts, the biome weights and the composter hand-over now use Backport Core's shared code instead of copies of it. Nothing changes in game.
-*   For mod authors: the unused copies of the stripped logs and wood (unused since 1.0.7, when Backport Core took them over) are removed. Worlds that had them still load them as Backport Core's.
+*   **Armor trims on other mods' armor** (Modded Armor Trims, in the smithing settings): icons show the trim, and armor with its own model shows it on the model. Checked (default) covers the RLCraft and RLCraft Dregora armor checked piece by piece, All covers every mod's armor, Off none. Hats, crowns and masks take no trim.
+*   **Smithing in JEI and HEI** (Backport Core 1.6.0), with the armor stand preview. The smithing table's own preview is now Backport Core's and looks the same.
+*   **Biome weights moved to Backport Core**: the cherry grove is set in the Biome Weights section at the bottom of Backport Core's Family page, or `biomes.weights` in `config/backportcore.cfg`. Your old `biomes.weights` values are copied over on first start.
+*   Less lag: camel villages no longer check the disk for missing village data.
+*   The jar is now named `Backport-TrailsAndTales-1.1.0.jar`. If you install by hand, delete the old `TrailsAndTalesBackport-*.jar` first, or Forge stops with a duplicate mod error.
+*   For mod authors: the coremod helpers, wood sets, boats and rafts, biome weights and composter hand-over use Backport Core's shared code. The unused stripped log copies are gone; worlds that had them load them as Backport Core's.
 
-*   Camels in desert villages: chunk population no longer looks on disk for village data the world doesn't have, once per chunk.
 Needs Backport Core 1.6.0 or newer.
 
 # 1.0.7
