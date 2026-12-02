@@ -18,8 +18,11 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.MapGenStructureData;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
+import net.minecraft.world.storage.MapStorage;
+import net.minecraft.world.storage.WorldSavedData;
 import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.event.terraingen.PopulateChunkEvent;
+import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import javax.annotation.Nullable;
@@ -28,8 +31,11 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
 
 /**
  * Camels in desert villages: the one place this mod generates camels.
@@ -121,13 +127,49 @@ public final class CamelVillages {
         }
     }
 
+    /** Per storage, the structure names that had no data on disk: 1.12's MapStorage looks for the file on every ask. */
+    private static final Map<MapStorage, Set<String>> NO_FILE = new WeakHashMap<MapStorage, Set<String>>();
+    private static java.lang.reflect.Field loadedData;
+
+    /**
+     * The world's saved data of a structure, as {@code getOrLoadData}. A name with no file stays without one until its
+     * generator creates the data, which puts it in the storage's loaded map ({@code setData}): after one miss only
+     * that map is read.
+     */
+    @Nullable
+    @SuppressWarnings("unchecked")
+    static MapGenStructureData structureData(World world, String name) {
+        MapStorage storage = world.getPerWorldStorage();
+        Set<String> absent = NO_FILE.get(storage);
+        if (absent != null && absent.contains(name)) {
+            try {
+                if (loadedData == null) {
+                    loadedData = ObfuscationReflectionHelper.findField(MapStorage.class, "field_75749_b");
+                }
+                WorldSavedData d = ((Map<String, WorldSavedData>) loadedData.get(storage)).get(name);
+                return d instanceof MapGenStructureData ? (MapGenStructureData) d : null;
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                absent.remove(name);
+            }
+        }
+        MapGenStructureData data = (MapGenStructureData) storage.getOrLoadData(MapGenStructureData.class, name);
+        if (data == null) {
+            if (absent == null) {
+                absent = new HashSet<String>();
+                NO_FILE.put(storage, absent);
+            }
+            absent.add(name);
+        }
+        return data;
+    }
+
     /** @return the camel spots of the desert villages that start within two chunks of this one */
     static List<Spot> spotsNear(World world, int chunkX, int chunkZ) {
         List<Spot> spots = new ArrayList<Spot>();
         for (String name : STRUCTURE_NAMES) {
             MapGenStructureData data;
             try {
-                data = (MapGenStructureData) world.getPerWorldStorage().getOrLoadData(MapGenStructureData.class, name);
+                data = structureData(world, name);
             } catch (RuntimeException e) {
                 continue;
             }
