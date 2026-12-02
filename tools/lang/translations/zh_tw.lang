@@ -141,7 +141,3 @@ config.trailsandtalesbackport.mechanics.gameRules.tooltip=1.20.2 至 1.20.5 的�
 config.trailsandtalesbackport.mechanics.barrierParticles.tooltip=1.20.2：落在屏障上不會產生粒子。
 config.trailsandtalesbackport.mechanics.witherColor.tooltip=1.20：凋零的粒子變為 1.20 中更淺的灰褐色。
 config.trailsandtalesbackport.mechanics.bugFixes.tooltip=1.20.x 的錯誤修正：掉落的鐵砧不再摧毀物品和經驗球；被馴服的狼不會攻擊主人打的盔甲座；盔甲座在水下不冒泡泡；史萊姆生怪磚在史萊姆區塊外也能運作；歌萊果的聲音在落地處播放；界伏盒開關時會觸發偵測器；手持屏障的粒子在粒子效果為「最少」時也會顯示；濕掉的狼不會因光照而額外變暗。箭、投擲物和火球穿過傳送門後仍保留其主人。
-config.trailsandtalesbackport.biomes=生態域
-config.trailsandtalesbackport.biomes.tooltip=本模組的生態域生成的頻率。
-config.trailsandtalesbackport.biomes.weights=權重
-config.trailsandtalesbackport.biomes.weights.tooltip=每個生態域生成的頻率，格式為 'biome=number'：1 為預設值，2 加倍，0.5 減半，0 關閉。只有從現在起生成的區塊會改變；已生成的區塊保留原有的生態域。Caves & Cliffs 的 1.18 世界改為依 1.20 的氣候放置它。

@@ -493,7 +493,3 @@ subtitles.trailsandtalesbackport.entity.player.teleport=Speler teleporteert
 item.trailsandtalesbackport.poplar_hanging_sign.name=Populierenhouten hangbord
 tile.trailsandtalesbackport.poplar_hanging_sign.name=Populierenhouten hangbord
 tile.trailsandtalesbackport.poplar_wall_hanging_sign.name=Populierenhouten uithangbord
-config.trailsandtalesbackport.biomes=Biomen
-config.trailsandtalesbackport.biomes.tooltip=Hoe vaak de biomen van deze mod worden gegenereerd.
-config.trailsandtalesbackport.biomes.weights=Gewichten
-config.trailsandtalesbackport.biomes.weights.tooltip=Hoe vaak elk bioom wordt gegenereerd, als 'biome=number': 1 is de standaard, 2 verdubbelt het, 0.5 halveert het, 0 zet het uit. Alleen chunks die vanaf nu worden gegenereerd veranderen; al gegenereerde chunks houden hun biomen. De 1.18-werelden van Caves & Cliffs plaatsen het in plaats daarvan naar het klimaat van 1.20.
