@@ -36,23 +36,17 @@ Four sherds or bricks make a decorated pot with a picture on each side. Pots hol
 
 ![Trail ruins being dug out in a jungle](https://media.forgecdn.net/attachments/2226/648/tt-trail-ruins-jpg.jpg)
 
-![Brushing suspicious sand at a desert well](https://media.forgecdn.net/attachments/2226/643/tt-dig-site-jpg.jpg)
-
 ![Brushing suspicious sand down to a sherd](https://media.forgecdn.net/attachments/description/1788323/description_9c65e75e-c0ca-4243-80f2-761feab9912d.gif)
 
 ## The sniffer
 
 The sniffer is the first mob brought back from the past. Hatch one from a sniffer egg and it sniffs around grass, dirt and moss, then digs up torchflower seeds and pitcher pods. Those grow into flowers found nowhere else.
 
-![A sniffer and a snifflet in a moss garden](https://media.forgecdn.net/attachments/2226/646/tt-sniffer-jpg.jpg)
-
 ![A sniffer digging up a seed](https://media.forgecdn.net/attachments/description/1788323/description_d3bbc631-6c2d-479b-a116-c2f9dc547546.gif)
 
 ## Camels
 
 Camels spawn in desert villages. Two players can ride one, high enough that zombies can't reach. Press jump to dash.
-
-![A camel and a wandering trader in a desert village](https://media.forgecdn.net/attachments/2226/641/tt-camel-jpg.jpg)
 
 ![A camel dashing](https://media.forgecdn.net/attachments/description/1788323/description_32604304-d4d4-4d58-8259-d06539d393a8.gif)
 
@@ -61,8 +55,6 @@ Camels spawn in desert villages. Two players can ride one, high enough that zomb
 Armadillos live in savannas and badlands and roll up when something scares them. They drop scutes, and a brush gets one too. Six scutes make wolf armor, which you can dye and repair.
 
 Wolves now come in nine variants, each from its own biome. Tamed wolves have more health.
-
-![Armadillos in the badlands](https://media.forgecdn.net/attachments/2226/639/tt-armadillo-jpg.jpg)
 
 ![An armadillo rolling up](https://media.forgecdn.net/attachments/description/1788323/description_ea02f297-7bb2-4082-aadc-c494acb595c8.gif)
 
