@@ -172,21 +172,6 @@ config.trailsandtalesbackport.mechanics.bugFixes=Исправления ошиб
 # --- common ---
 subtitles.trailsandtalesbackport.item.axe.strip=Обтёсывание топором
 
-# --- woodcopy ---
-# Copied from the owning mod by tools/woodcopy/copy_from_owner.py.
-tile.trailsandtalesbackport.stripped_acacia_log.name=Обтёсанное акациевое бревно
-tile.trailsandtalesbackport.stripped_acacia_wood.name=Обтёсанная акациевая древесина
-tile.trailsandtalesbackport.stripped_birch_log.name=Обтёсанное берёзовое бревно
-tile.trailsandtalesbackport.stripped_birch_wood.name=Обтёсанная берёзовая древесина
-tile.trailsandtalesbackport.stripped_dark_oak_log.name=Обтёсанное бревно тёмного дуба
-tile.trailsandtalesbackport.stripped_dark_oak_wood.name=Обтёсанная древесина тёмного дуба
-tile.trailsandtalesbackport.stripped_jungle_log.name=Обтёсанное бревно джунглевого дерева
-tile.trailsandtalesbackport.stripped_jungle_wood.name=Обтёсанная древесина джунглевого дерева
-tile.trailsandtalesbackport.stripped_oak_log.name=Обтёсанное дубовое бревно
-tile.trailsandtalesbackport.stripped_oak_wood.name=Обтёсанная дубовая древесина
-tile.trailsandtalesbackport.stripped_spruce_log.name=Обтёсанное еловое бревно
-tile.trailsandtalesbackport.stripped_spruce_wood.name=Обтёсанная еловая древесина
-
 # --- archaeology ---
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.description=Создайте узорчатую вазу из четырёх глиняных черепков
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.title=Эпоха возрождения

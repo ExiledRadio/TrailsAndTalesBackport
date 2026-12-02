@@ -172,21 +172,6 @@ config.trailsandtalesbackport.mechanics.bugFixes=Correções de bugs da 1.20.x
 # --- common ---
 subtitles.trailsandtalesbackport.item.axe.strip=Machado descasca
 
-# --- woodcopy ---
-# Copied from the owning mod by tools/woodcopy/copy_from_owner.py.
-tile.trailsandtalesbackport.stripped_acacia_log.name=Tronco de Acácia Descascado
-tile.trailsandtalesbackport.stripped_acacia_wood.name=Madeira de Acácia Descascada
-tile.trailsandtalesbackport.stripped_birch_log.name=Tronco de Bétula Descascado
-tile.trailsandtalesbackport.stripped_birch_wood.name=Madeira de Bétula Descascada
-tile.trailsandtalesbackport.stripped_dark_oak_log.name=Tronco de Carvalho Escuro Descascado
-tile.trailsandtalesbackport.stripped_dark_oak_wood.name=Madeira de Carvalho Escuro Descascada
-tile.trailsandtalesbackport.stripped_jungle_log.name=Tronco da Selva Descascado
-tile.trailsandtalesbackport.stripped_jungle_wood.name=Madeira da Selva Descascada
-tile.trailsandtalesbackport.stripped_oak_log.name=Tronco de Carvalho Descascado
-tile.trailsandtalesbackport.stripped_oak_wood.name=Madeira de Carvalho Descascada
-tile.trailsandtalesbackport.stripped_spruce_log.name=Tronco de Abeto Descascado
-tile.trailsandtalesbackport.stripped_spruce_wood.name=Madeira de Abeto Descascada
-
 # --- archaeology ---
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.description=Crie um Vaso Decorado com 4 Óstracos
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.title=Restauração cuidadosa

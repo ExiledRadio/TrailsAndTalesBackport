@@ -172,21 +172,6 @@ config.trailsandtalesbackport.mechanics.bugFixes=1.20.x 버그 수정
 # --- common ---
 subtitles.trailsandtalesbackport.item.axe.strip=도끼로 긁어냄
 
-# --- woodcopy ---
-# Copied from the owning mod by tools/woodcopy/copy_from_owner.py.
-tile.trailsandtalesbackport.stripped_acacia_log.name=껍질 벗긴 아카시아나무 원목
-tile.trailsandtalesbackport.stripped_acacia_wood.name=껍질 벗긴 아카시아나무
-tile.trailsandtalesbackport.stripped_birch_log.name=껍질 벗긴 자작나무 원목
-tile.trailsandtalesbackport.stripped_birch_wood.name=껍질 벗긴 자작나무
-tile.trailsandtalesbackport.stripped_dark_oak_log.name=껍질 벗긴 짙은 참나무 원목
-tile.trailsandtalesbackport.stripped_dark_oak_wood.name=껍질 벗긴 짙은 참나무
-tile.trailsandtalesbackport.stripped_jungle_log.name=껍질 벗긴 정글나무 원목
-tile.trailsandtalesbackport.stripped_jungle_wood.name=껍질 벗긴 정글나무
-tile.trailsandtalesbackport.stripped_oak_log.name=껍질 벗긴 참나무 원목
-tile.trailsandtalesbackport.stripped_oak_wood.name=껍질 벗긴 참나무
-tile.trailsandtalesbackport.stripped_spruce_log.name=껍질 벗긴 가문비나무 원목
-tile.trailsandtalesbackport.stripped_spruce_wood.name=껍질 벗긴 가문비나무
-
 # --- archaeology ---
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.description=도자기 조각 4개로 장식된 도자기를 만드세요
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.title=세심한 복원

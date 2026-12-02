@@ -5,6 +5,7 @@
 *   **Bonus: armor trims on other mods' armor** (Modded Armor Trims, in the smithing settings): their icons show the trim, fitted to each piece, and armor with a model of its own shows it on the model, not on horns or spikes. Checked (the default) covers the RLCraft and RLCraft Dregora armor checked piece by piece, All every mod's armor, Off none. Hats, crowns and masks take no trim.
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
 *   For mod authors: the cherry and bamboo wood sets, the boats and rafts, the biome weights and the composter hand-over now use Backport Core's shared code instead of copies of it. Nothing changes in game.
+*   For mod authors: the unused copies of the stripped logs and wood (unused since 1.0.7, when Backport Core took them over) are removed. Worlds that had them still load them as Backport Core's.
 
 Needs Backport Core 1.6.0 or newer.
 

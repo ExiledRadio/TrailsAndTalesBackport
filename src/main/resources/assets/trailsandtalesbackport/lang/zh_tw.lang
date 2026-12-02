@@ -172,21 +172,6 @@ config.trailsandtalesbackport.mechanics.bugFixes=1.20.x 錯誤修正
 # --- common ---
 subtitles.trailsandtalesbackport.item.axe.strip=斧頭剝皮
 
-# --- woodcopy ---
-# Copied from the owning mod by tools/woodcopy/copy_from_owner.py.
-tile.trailsandtalesbackport.stripped_acacia_log.name=剝皮相思木原木
-tile.trailsandtalesbackport.stripped_acacia_wood.name=剝皮相思木塊
-tile.trailsandtalesbackport.stripped_birch_log.name=剝皮樺木原木
-tile.trailsandtalesbackport.stripped_birch_wood.name=剝皮樺木塊
-tile.trailsandtalesbackport.stripped_dark_oak_log.name=剝皮黑橡木原木
-tile.trailsandtalesbackport.stripped_dark_oak_wood.name=剝皮黑橡木塊
-tile.trailsandtalesbackport.stripped_jungle_log.name=剝皮叢林木原木
-tile.trailsandtalesbackport.stripped_jungle_wood.name=剝皮叢林木塊
-tile.trailsandtalesbackport.stripped_oak_log.name=剝皮橡木原木
-tile.trailsandtalesbackport.stripped_oak_wood.name=剝皮橡木塊
-tile.trailsandtalesbackport.stripped_spruce_log.name=剝皮杉木原木
-tile.trailsandtalesbackport.stripped_spruce_wood.name=剝皮杉木塊
-
 # --- archaeology ---
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.description=將四塊陶器碎片組成飾紋陶罐
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.title=精修細補

@@ -172,21 +172,6 @@ config.trailsandtalesbackport.mechanics.bugFixes=Corrections de bugs de 1.20.x
 # --- common ---
 subtitles.trailsandtalesbackport.item.axe.strip=Hache qui écorce
 
-# --- woodcopy ---
-# Copied from the owning mod by tools/woodcopy/copy_from_owner.py.
-tile.trailsandtalesbackport.stripped_acacia_log.name=Bûche d'acacia écorcée
-tile.trailsandtalesbackport.stripped_acacia_wood.name=Bois d'acacia écorcé
-tile.trailsandtalesbackport.stripped_birch_log.name=Bûche de bouleau écorcée
-tile.trailsandtalesbackport.stripped_birch_wood.name=Bois de bouleau écorcé
-tile.trailsandtalesbackport.stripped_dark_oak_log.name=Bûche de chêne noir écorcée
-tile.trailsandtalesbackport.stripped_dark_oak_wood.name=Bois de chêne noir écorcé
-tile.trailsandtalesbackport.stripped_jungle_log.name=Bûche d'acajou écorcée
-tile.trailsandtalesbackport.stripped_jungle_wood.name=Bois d'acajou écorcé
-tile.trailsandtalesbackport.stripped_oak_log.name=Bûche de chêne écorcée
-tile.trailsandtalesbackport.stripped_oak_wood.name=Bois de chêne écorcé
-tile.trailsandtalesbackport.stripped_spruce_log.name=Bûche de sapin écorcée
-tile.trailsandtalesbackport.stripped_spruce_wood.name=Bois de sapin écorcé
-
 # --- archaeology ---
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.description=Fabriquez un vase décoré à partir de quatre tessons de poterie.
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.title=Le passé recomposé

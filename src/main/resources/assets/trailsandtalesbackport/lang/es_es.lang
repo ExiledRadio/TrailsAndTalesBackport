@@ -172,21 +172,6 @@ config.trailsandtalesbackport.mechanics.bugFixes=Correcciones de errores de 1.20
 # --- common ---
 subtitles.trailsandtalesbackport.item.axe.strip=Hacha raspa
 
-# --- woodcopy ---
-# Copied from the owning mod by tools/woodcopy/copy_from_owner.py.
-tile.trailsandtalesbackport.stripped_acacia_log.name=Tronco de acacia sin corteza
-tile.trailsandtalesbackport.stripped_acacia_wood.name=Leño de acacia sin corteza
-tile.trailsandtalesbackport.stripped_birch_log.name=Tronco de abedul sin corteza
-tile.trailsandtalesbackport.stripped_birch_wood.name=Leño de abedul sin corteza
-tile.trailsandtalesbackport.stripped_dark_oak_log.name=Tronco de roble oscuro sin corteza
-tile.trailsandtalesbackport.stripped_dark_oak_wood.name=Leño de roble oscuro sin corteza
-tile.trailsandtalesbackport.stripped_jungle_log.name=Tronco de jungla sin corteza
-tile.trailsandtalesbackport.stripped_jungle_wood.name=Leño de jungla sin corteza
-tile.trailsandtalesbackport.stripped_oak_log.name=Tronco de roble sin corteza
-tile.trailsandtalesbackport.stripped_oak_wood.name=Leño de roble sin corteza
-tile.trailsandtalesbackport.stripped_spruce_log.name=Tronco de abeto sin corteza
-tile.trailsandtalesbackport.stripped_spruce_wood.name=Leño de abeto sin corteza
-
 # --- archaeology ---
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.description=Fabrica una vasija decorada con 4 fragmentos de cerámica.
 advancements.trailsandtalesbackport.adventure.craft_decorated_pot_using_only_sherds.title=Restauración meticulosa
