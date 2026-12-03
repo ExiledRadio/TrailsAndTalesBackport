@@ -40,8 +40,8 @@ public final class GameMusicPack implements IResourcePack {
     static void install() {
         GameMusicPack pack = new GameMusicPack();
         if (GameMusicPack.class.getResource(FILE) == null) {
-            // 1.2.0: the pack's sounds.json comes with Backport Music (the tracks' jar); without it there is nothing to add.
-            TrailsAndTalesBackport.LOGGER.info("Look and feel: A Familiar Room comes with Backport Music, which is not installed; skipped.");
+            // Skip quietly when the pack's sounds.json is not in the jar.
+            TrailsAndTalesBackport.LOGGER.info("Look and feel: A Familiar Room pack is missing its sounds.json; skipped.");
             return;
         }
         try {

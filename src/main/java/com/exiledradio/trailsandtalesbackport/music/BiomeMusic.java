@@ -273,8 +273,7 @@ public final class BiomeMusic {
         }
         for (String ours : OURS) {
             if (ours.equals(track)) {
-                // 1.2.0: the tracks come with Backport Music, which keeps one Left to Bloom (Caves & Cliffs' path, the
-                // same file); without Backport Music a track is left out of the lists like any other absent one.
+                // Prefer this mod's copy; if that file is missing, Left to Bloom can still use Caves & Cliffs' copy when that mod is installed.
                 if (shipped(TrailsAndTalesBackport.MOD_ID, "music/game/" + track)) {
                     return TrailsAndTalesBackport.MOD_ID + ":music/game/" + track;
                 }
