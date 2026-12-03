@@ -54,7 +54,8 @@ public final class LookAndFeel {
         }
         registered = true;
         Contribution v120 = Presentation.version("1.20");
-        v120.panorama(ID + ":textures/gui/title/background/panorama_")
+        // Core 1.7.0: the faces are Core's own copy (look/<version>/), byte for byte the ones this mod shipped.
+        v120.panorama("backportcore:look/1.20/textures/gui/title/background/panorama_")
                 .panoramaOverlay(new ResourceLocation(ID, "textures/gui/title/background/panorama_overlay.png"));
         for (String track : MENU_TRACKS) {
             v120.addMenuMusic(ID + ":music/game/" + track, 1);
