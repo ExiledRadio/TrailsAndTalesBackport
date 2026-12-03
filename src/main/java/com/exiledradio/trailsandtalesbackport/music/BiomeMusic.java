@@ -273,7 +273,12 @@ public final class BiomeMusic {
         }
         for (String ours : OURS) {
             if (ours.equals(track)) {
-                return TrailsAndTalesBackport.MOD_ID + ":music/game/" + track;
+                // 1.2.0: the tracks come with Backport Music, which keeps one Left to Bloom (Caves & Cliffs' path, the
+                // same file); without Backport Music a track is left out of the lists like any other absent one.
+                if (shipped(TrailsAndTalesBackport.MOD_ID, "music/game/" + track)) {
+                    return TrailsAndTalesBackport.MOD_ID + ":music/game/" + track;
+                }
+                return shipped("cavesandcliffsbackport", "music/game/" + track) ? "cavesandcliffsbackport:music/game/" + track : null;
             }
         }
         String owner = track.startsWith("swamp/") ? "wildupdatebackport"

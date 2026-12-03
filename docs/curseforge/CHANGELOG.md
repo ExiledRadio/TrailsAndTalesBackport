@@ -1,3 +1,9 @@
+# 1.2.0
+
+*   **Music moved to Backport Music**, a separate optional download. Without it this mod works the same, but its music and music discs are silent. The jar is much smaller.
+*   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
+*   Needs Backport Core 1.7.0 or later.
+
 # 1.1.0
 
 *   **Armor trims on other mods' armor** (Modded Armor Trims, in the smithing settings): icons show the trim, and armor with its own model shows it on the model. Checked (default) covers the RLCraft and RLCraft Dregora armor checked piece by piece, All covers every mod's armor, Off none. Hats, crowns and masks take no trim.

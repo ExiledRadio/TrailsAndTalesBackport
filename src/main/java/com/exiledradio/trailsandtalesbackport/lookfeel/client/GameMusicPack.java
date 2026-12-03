@@ -39,10 +39,12 @@ public final class GameMusicPack implements IResourcePack {
     /** Adds the pack: for every later reload, and to the live resource manager now (before the sound handler reads). */
     static void install() {
         GameMusicPack pack = new GameMusicPack();
+        if (GameMusicPack.class.getResource(FILE) == null) {
+            // 1.2.0: the pack's sounds.json comes with Backport Music (the tracks' jar); without it there is nothing to add.
+            TrailsAndTalesBackport.LOGGER.info("Look and feel: A Familiar Room comes with Backport Music, which is not installed; skipped.");
+            return;
+        }
         try {
-            if (GameMusicPack.class.getResource(FILE) == null) {
-                throw new IllegalStateException(FILE + " is missing from the jar");
-            }
             Minecraft mc = Minecraft.getMinecraft();
             @SuppressWarnings("unchecked")
             List<IResourcePack> defaults = (List<IResourcePack>) ReflectionHelper.findField(Minecraft.class, "defaultResourcePacks", "field_110449_ao").get(mc);
