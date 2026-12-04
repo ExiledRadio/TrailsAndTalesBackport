@@ -1,6 +1,7 @@
 package com.exiledradio.trailsandtalesbackport.cherry.client;
 
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
+import com.exiledradio.trailsandtalesbackport.cherry.CherryContent;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.Particle;
@@ -8,6 +9,9 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraft.world.ColorizerGrass;
+import net.minecraft.world.biome.BiomeColorHelper;
+import net.minecraftforge.client.event.ColorHandlerEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -41,6 +45,21 @@ public final class CherryClient {
     }
 
     public static final class Events {
+        /** Pink petals' stems (tint index 1) take the biome's grass color, as 1.20's FlowerBed does. */
+        @SubscribeEvent
+        public void colors(ColorHandlerEvent.Block event) {
+            if (CherryContent.petals == null) {
+                return;
+            }
+            event.getBlockColors().registerBlockColorHandler((state, world, pos, tint) -> {
+                if (tint != 1) {
+                    return -1;
+                }
+                return world != null && pos != null ? BiomeColorHelper.getGrassColorAtPos(world, pos)
+                        : ColorizerGrass.getGrassColor(0.5D, 1.0D);
+            }, CherryContent.petals);
+        }
+
         @SubscribeEvent
         public void stitch(TextureStitchEvent.Pre event) {
             for (int i = 0; i < SPRITES.length; i++) {
