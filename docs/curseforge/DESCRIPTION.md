@@ -68,7 +68,11 @@ Smithing templates turn up in structures all over the world. Put one on the smit
 
 **Bonus: trims on other mods' armor.** Their icons show the trim, fitted to each piece, and armor with a model of its own shows it on the model, not on horns or spikes. Every RLCraft and RLCraft Dregora piece was checked by hand. Other mods' armor stays as in 1.20 unless you set Modded Armor Trims to All, or Off for none.
 
+**Trims in JEI and HEI**: Backport Core's Smithing page shows every pattern on every armor piece it fits, in every material, with 1.20's armor stand preview, so you can see a template's look before you find it.
+
 ![Trimmed armor in a smithy](https://media.forgecdn.net/attachments/2318/300/tt-trims-jpg.jpg)
+
+![An armor trim recipe on JEI's Smithing page, with the armor stand preview](https://media.forgecdn.net/attachments/2339/100/trails_jei_smithing_armor_trims-png.png)
 
 ## Blocks
 
