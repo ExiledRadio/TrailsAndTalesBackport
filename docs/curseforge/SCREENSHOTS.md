@@ -90,3 +90,23 @@ frames, no transparency, one palette, under 4 MB. That size cap holds full frame
 * A sitting camel dashes in its lying pose. The village's camels sit and wander, so the GIF summons its own camel
   (`tag dashcam`) and calls `standUpInstantly` before the dash. A dash east from that spot hits a house.
 * The brushing GIF is tight: the player stands low in a corner of the plaza. Reframe it for the final if needed.
+
+### Finals, 2026-12-02 (ready to upload)
+
+Shot with shaders (Complementary Reimagined r5.7.1, the family preset; the GIFs use its GIF copy). Stills are
+1920x1080 JPEG in `Releases/screenshot-scenes/tntgd-review/finals/`; GIFs are in the 2 MB format (840x473, one
+global table, transparent deltas) in `Releases/screenshot-scenes/gifs-2mb/trails-and-tales/`. Recordings are kept in
+`G:\VBPTest\gifs50\tntgd\`, recorded with `G:\VBPTest\showcase-tntgd\tools\rec50.py`.
+
+| File | Size | On the live page |
+| --- | --- | --- |
+| `tt-hero.jpg` | 0.99 MB | New: the first image on the page, above the cherry grove |
+| `tt-trims.jpg` | 0.50 MB | Replaces `tt-trims-jpg.jpg` (Armor trims) |
+| `tt-study.jpg` | 0.56 MB | Replaces `tt-study-jpg.jpg` (Blocks, second image) |
+| `tt-sensor.jpg` | 0.60 MB | Replaces `tt-sensor-jpg.jpg` (Blocks, third image) |
+| `tt-sniffer-dig.gif` | 1.57 MB, 6 s, 33 fps | New, after `tt-sniffer-jpg.jpg` (The sniffer). Filmed face-on from the south so the pitcher pod shows at the nose |
+| `tt-brush-sherd.gif` | 1.79 MB, 4 s, 25 fps | New, after `tt-dig-site-jpg.jpg` (Archaeology). Moved to open ground on the desert plaza (suspicious sand at -1828 84 -1422, player at -1825 85 -1421.5 facing 86 / 37) |
+| `tt-armadillo-roll.gif` | 0.77 MB, 4 s, 50 fps | New, after `tt-armadillo-jpg.jpg` (Armadillos and wolves) |
+| `tt-camel-dash.gif` | 1.28 MB, 4 s, 50 fps | New, after `tt-camel-jpg.jpg` (Camels). Played at 0.8x |
+
+Brightness (`lumcheck.py`): hero 97, trims 126, sensor 113, study 63.
