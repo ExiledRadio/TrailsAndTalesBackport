@@ -6,9 +6,8 @@ Minecraft 1.20's Trails & Tales on 1.12.2: cherry groves, bamboo wood, the sniff
 
 ## Install
 
-1. Download `TrailsAndTalesBackport-<version>.jar` and `BackportCore-<version>.jar` from [Releases](https://github.com/ExiledRadio/TrailsAndTalesBackport/releases).
+1. Download `Backport-TrailsAndTales-<version>.jar` from [Releases](https://github.com/ExiledRadio/TrailsAndTalesBackport/releases) and `Backport-Core-<version>.jar` (1.7.0 or newer) from [Backport Core's releases](https://github.com/ExiledRadio/BackportCore/releases).
 2. Put both in your `mods` folder (Forge 1.12.2, 14.23.5.2847 or newer). Client and server both need them.
-3. Optional: [Fluidlogged API](https://www.curseforge.com/minecraft/mc-mods/fluidlogged-api) 3.3.3 or newer, for waterlogged blocks.
 
 Back up your worlds before adding it to one you play in.
 

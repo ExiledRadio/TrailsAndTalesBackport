@@ -18,7 +18,7 @@ All of 1.20 Trails & Tales, with 1.20.5's armadillo and wolf armor, on Minecraft
 
 ## Cherry groves
 
-Cherry groves grow on mountain slopes. Pink cherry trees drop petals as you walk under them, and pink petals cover the grass in clumps of one to four. Cherry wood comes in every 1.20 shape, with its own sounds.
+Cherry groves grow on mountain slopes. Pink cherry trees drop petals as you walk under them, and pink petals cover the grass in clumps of one to four, with stems in the biome's grass color. Cherry wood comes in every 1.20 shape, with its own sounds.
 
 ![A cherry wood pavilion in a cherry grove](https://media.forgecdn.net/attachments/2226/642/tt-cherry-grove-jpg.jpg)
 
@@ -111,13 +111,13 @@ Every feature can be turned off in Backport Core's settings screen, under Mod Op
 
 **OptiFine**: works, shaders included.
 
-**Fluidlogged API** (optional): cherry leaves, cherry and bamboo stairs, slabs, fences, trapdoors and signs, hanging signs, chains and decorated pots hold water. Without it they stay dry and everything else works.
+**Waterlogging**: cherry leaves, cherry and bamboo stairs, slabs, fences, trapdoors and signs, hanging signs, chains and decorated pots hold water, through Backport Core.
 
 Mods tested with the backports, with versions: [COMPATIBILITY.md](https://github.com/ExiledRadio/BackportCore/blob/main/docs/COMPATIBILITY.md). Report others in the Discord.
 
 ## Requirements
 
-Minecraft 1.12.2 with Forge 14.23.5.2847 or newer, and [Backport Core](https://www.curseforge.com/minecraft/mc-mods/backport-core) 1.5.1 or newer. The CurseForge app installs Backport Core with it. [Fluidlogged API](https://www.curseforge.com/minecraft/mc-mods/fluidlogged-api) 3.3.3 or newer is optional, for waterlogged blocks.
+Minecraft 1.12.2 with Forge 14.23.5.2847 or newer, and [Backport Core](https://www.curseforge.com/minecraft/mc-mods/backport-core) 1.7.0 or newer. The CurseForge app installs Backport Core with it. [Fluidlogged API](https://www.curseforge.com/minecraft/mc-mods/fluidlogged-api) is optional and takes over waterlogging when installed.
 
 ***
 
