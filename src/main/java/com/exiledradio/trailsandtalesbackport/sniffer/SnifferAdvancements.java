@@ -1,6 +1,7 @@
 package com.exiledradio.trailsandtalesbackport.sniffer;
 
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
+import com.exiledradio.trailsandtalesbackport.common.AdvancementListeners;
 import com.exiledradio.trailsandtalesbackport.common.Content;
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonObject;
@@ -36,7 +37,7 @@ import java.util.Map;
  *       another namespace's advancement file, so the loaded advancements get the criteria (their two final
  *       fields, by reflection). The server builds new advancement objects when it loads them (start,
  *       {@code /reload}); each server tick checks whether the loaded ones are still those changed, changes new
- *       ones and reloads players' progress so their listeners include the new criteria. Criteria another mod
+ *       ones and has players listen for the new criteria ({@link AdvancementListeners}). Criteria another mod
  *       adds the same way are kept.</li>
  * </ul>
  */
@@ -89,6 +90,8 @@ public final class SnifferAdvancements {
         if (two == twoByTwo && seedy == seedyPlace) {
             return;
         }
+        Map<String, Criterion> twoBefore = two == null ? null : AdvancementListeners.criteria(two);
+        Map<String, Criterion> seedyBefore = seedy == null ? null : AdvancementListeners.criteria(seedy);
         boolean changed = false;
         try {
             if (two != null && two != twoByTwo) {
@@ -110,8 +113,11 @@ public final class SnifferAdvancements {
         }
         twoByTwo = two;
         seedyPlace = seedy;
-        if (changed) {
-            server.getPlayerList().reloadResources();
+        if (changed && two != null) {
+            AdvancementListeners.changed(server, two, twoBefore);
+        }
+        if (changed && seedy != null) {
+            AdvancementListeners.changed(server, seedy, seedyBefore);
         }
     }
 
