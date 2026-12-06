@@ -1,7 +1,7 @@
 package com.exiledradio.trailsandtalesbackport.armadillo;
 
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
-import com.exiledradio.trailsandtalesbackport.common.AddedCriteria;
+import com.exiledradio.trailsandtalesbackport.common.AdvancementListeners;
 import com.exiledradio.trailsandtalesbackport.common.Content;
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonObject;
@@ -20,7 +20,6 @@ import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -34,7 +33,7 @@ import java.util.Map;
  *   <li>1.20.5 added the armadillo to <i>Two by Two</i> ({@code bred_all_animals}: one more criterion and
  *       requirement, {@code minecraft:armadillo}). 1.12.2 cannot add to another namespace's advancement file,
  *       so the loaded advancement gets the criterion by reflection whenever the server has loaded a new one
- *       (start, {@code /reload}), and online players start listening for it ({@link AddedCriteria}). Criteria
+ *       (start, {@code /reload}), and players start listening for it ({@link AdvancementListeners}). Criteria
  *       other mods add the same way are kept.</li>
  * </ul>
  */
@@ -83,6 +82,7 @@ public final class ArmadilloAdvancements {
         if (two == null || two == twoByTwo) {
             return;
         }
+        Map<String, Criterion> before = AdvancementListeners.criteria(two);
         boolean changed;
         try {
             Map<String, Criterion> criteria = (Map<String, Criterion>) CRITERIA.get(two);
@@ -108,7 +108,7 @@ public final class ArmadilloAdvancements {
         }
         twoByTwo = two;
         if (changed) {
-            AddedCriteria.listen(server, two, Collections.singleton(ARMADILLO_CRITERION));
+            AdvancementListeners.changed(server, two, before);
         }
     }
 }

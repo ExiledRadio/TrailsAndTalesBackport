@@ -1,7 +1,7 @@
 package com.exiledradio.trailsandtalesbackport.sniffer;
 
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
-import com.exiledradio.trailsandtalesbackport.common.AddedCriteria;
+import com.exiledradio.trailsandtalesbackport.common.AdvancementListeners;
 import com.exiledradio.trailsandtalesbackport.common.Content;
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonObject;
@@ -20,9 +20,7 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import java.lang.reflect.Field;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -39,7 +37,7 @@ import java.util.Map;
  *       another namespace's advancement file, so the loaded advancements get the criteria (their two final
  *       fields, by reflection). The server builds new advancement objects when it loads them (start,
  *       {@code /reload}); each server tick checks whether the loaded ones are still those changed, changes new
- *       ones and has online players listen for the new criteria ({@link AddedCriteria}). Criteria another mod
+ *       ones and has players listen for the new criteria ({@link AdvancementListeners}). Criteria another mod
  *       adds the same way are kept.</li>
  * </ul>
  */
@@ -92,8 +90,9 @@ public final class SnifferAdvancements {
         if (two == twoByTwo && seedy == seedyPlace) {
             return;
         }
-        List<String> twoAdded = new ArrayList<String>();
-        List<String> seedyAdded = new ArrayList<String>();
+        Map<String, Criterion> twoBefore = two == null ? null : AdvancementListeners.criteria(two);
+        Map<String, Criterion> seedyBefore = seedy == null ? null : AdvancementListeners.criteria(seedy);
+        boolean changed = false;
         try {
             if (two != null && two != twoByTwo) {
                 JsonObject type = new JsonObject();
@@ -101,17 +100,11 @@ public final class SnifferAdvancements {
                 JsonObject conditions = new JsonObject();
                 conditions.add("parent", type);
                 conditions.add("partner", type);
-                if (add(two, SNIFFER_CRITERION, CriteriaTriggers.BRED_ANIMALS.deserializeInstance(conditions, null), false)) {
-                    twoAdded.add(SNIFFER_CRITERION);
-                }
+                changed |= add(two, SNIFFER_CRITERION, CriteriaTriggers.BRED_ANIMALS.deserializeInstance(conditions, null), false);
             }
             if (seedy != null && seedy != seedyPlace) {
-                if (add(seedy, TORCHFLOWER_CRITERION, placed("torchflower_crop"), true)) {
-                    seedyAdded.add(TORCHFLOWER_CRITERION);
-                }
-                if (add(seedy, PITCHER_CRITERION, placed("pitcher_crop"), true)) {
-                    seedyAdded.add(PITCHER_CRITERION);
-                }
+                changed |= add(seedy, TORCHFLOWER_CRITERION, placed("torchflower_crop"), true);
+                changed |= add(seedy, PITCHER_CRITERION, placed("pitcher_crop"), true);
             }
         } catch (RuntimeException | IllegalAccessException e) {
             failed = true;
@@ -120,11 +113,11 @@ public final class SnifferAdvancements {
         }
         twoByTwo = two;
         seedyPlace = seedy;
-        if (two != null) {
-            AddedCriteria.listen(server, two, twoAdded);
+        if (changed && two != null) {
+            AdvancementListeners.changed(server, two, twoBefore);
         }
-        if (seedy != null) {
-            AddedCriteria.listen(server, seedy, seedyAdded);
+        if (changed && seedy != null) {
+            AdvancementListeners.changed(server, seedy, seedyBefore);
         }
     }
 

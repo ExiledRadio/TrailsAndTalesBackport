@@ -1,7 +1,7 @@
 package com.exiledradio.trailsandtalesbackport.camel;
 
 import com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport;
-import com.exiledradio.trailsandtalesbackport.common.AddedCriteria;
+import com.exiledradio.trailsandtalesbackport.common.AdvancementListeners;
 import com.exiledradio.trailsandtalesbackport.common.Content;
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonObject;
@@ -18,7 +18,6 @@ import net.minecraftforge.fml.relauncher.ReflectionHelper;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -29,7 +28,7 @@ import java.util.Map;
  * <p>1.12.2 cannot add to another namespace's advancement file, so the loaded advancement gets the criterion
  * (its two final fields, by reflection). The server builds new advancement objects whenever it loads them
  * (start, {@code /reload}); each server tick checks whether the loaded one is still the one changed, changes a
- * new one and has online players listen for the criterion ({@link AddedCriteria}). Criteria other mods add the
+ * new one and has players listen for the criterion ({@link AdvancementListeners}). Criteria other mods add the
  * same way are kept.
  */
 public final class CamelAdvancements {
@@ -63,9 +62,10 @@ public final class CamelAdvancements {
         if (two == null || two == this.changedTwoByTwo) {
             return;
         }
+        Map<String, Criterion> before = AdvancementListeners.criteria(two);
         try {
             if (addCamel(two)) {
-                AddedCriteria.listen(server, two, Collections.singleton(CAMEL_CRITERION));
+                AdvancementListeners.changed(server, two, before);
             }
         } catch (RuntimeException | IllegalAccessException e) {
             this.failed = true;
