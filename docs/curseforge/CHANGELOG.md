@@ -1,6 +1,10 @@
 # 1.2.1
 
 *   Fixed a server crash (ConcurrentModificationException in PlayerAdvancements) when a world loaded or after `/reload` in large packs. Adding the armadillo, camel and sniffer to Two by Two and the new seeds to A Seedy Place no longer reloads every player's advancements.
+*   Fixed: mobs placed by world generation were checked for room at the wrong spot (near 0, 0), which could load chunks there.
+*   Effect particles show for Tricky Trials Backport's effects under their `minecraft:` ids.
+*   The mod list shows the mod's icon.
+*   Needs Backport Core 1.8.0 or later.
 
 # 1.2.0
 
