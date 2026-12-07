@@ -154,8 +154,16 @@ public final class ArmadilloContent {
      */
     @SubscribeEvent
     public static void checkSpawn(LivingSpawnEvent.CheckSpawn event) {
-        if (event.getEntity() instanceof EntityArmadillo && event.getSpawner() == null && event.getResult() == Event.Result.DEFAULT
-                && !((EntityArmadillo) event.getEntity()).getCanSpawnHere()) {
+        if (!(event.getEntity() instanceof EntityArmadillo) || event.getSpawner() != null || event.getResult() != Event.Result.DEFAULT) {
+            return;
+        }
+        EntityArmadillo armadillo = (EntityArmadillo) event.getEntity();
+        // Forge 1.12 asks before world-gen spawning places the mob (it is still at 0, 0, 0 then): put it where the
+        // event says first, as 1.13+ does, so the test reads the right blocks and loads no chunk near the origin.
+        if (armadillo.posX != event.getX() || armadillo.posY != event.getY() || armadillo.posZ != event.getZ()) {
+            armadillo.setPosition(event.getX(), event.getY(), event.getZ());
+        }
+        if (!armadillo.getCanSpawnHere()) {
             event.setResult(Event.Result.DENY);
         }
     }
