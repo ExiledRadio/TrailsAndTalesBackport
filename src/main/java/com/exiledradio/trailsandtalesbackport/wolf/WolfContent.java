@@ -509,6 +509,11 @@ public final class WolfContent {
             return;
         }
         EntityWolf wolf = (EntityWolf) event.getEntity();
+        // Forge 1.12 asks before world-gen spawning places the mob (it is still at 0, 0, 0 then): put it where the
+        // event says first, as 1.13+ does, so the test reads the right blocks and loads no chunk near the origin.
+        if (wolf.posX != event.getX() || wolf.posY != event.getY() || wolf.posZ != event.getZ()) {
+            wolf.setPosition(event.getX(), event.getY(), event.getZ());
+        }
         BlockPos pos = new BlockPos(wolf.posX, wolf.getEntityBoundingBox().minY, wolf.posZ);
         boolean ok = WolfSpawns.canSpawnAt(wolf.world, pos) && wolf.getBlockPathWeight(pos) >= 0.0F
                 && wolf.world.getBlockState(pos.down()).canEntitySpawn(wolf) && wolf.isNotColliding();
