@@ -1,3 +1,7 @@
+# 1.2.2
+
+*   Fixed: placing a sign closed the editing screen before you could write, on servers and in laggy single player.
+
 # 1.2.1
 
 *   Fixed a server crash (ConcurrentModificationException in PlayerAdvancements) when a world loaded or after `/reload` in large packs. Adding the armadillo, camel and sniffer to Two by Two and the new seeds to A Seedy Place no longer reloads every player's advancements.
