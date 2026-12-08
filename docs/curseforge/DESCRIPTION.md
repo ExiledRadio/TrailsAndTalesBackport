@@ -12,6 +12,8 @@ All of 1.20 Trails & Tales, with 1.20.5's armadillo and wolf armor, on Minecraft
 
 > 💬 [Join the Discord](https://discord.gg/kxQvMDJBTN) for bug reports and questions.
 >
+> ☕ [Support the backports on Ko-fi](https://ko-fi.com/exiledradio).
+>
 > 🧩 [Tested mods and known conflicts](https://github.com/ExiledRadio/BackportCore/blob/main/docs/COMPATIBILITY.md): what works with the backports, by version.
 
 ![A sniffer, camel and armadillo at a trail ruin dig](https://media.forgecdn.net/attachments/2318/299/tt-hero-jpg.jpg)
