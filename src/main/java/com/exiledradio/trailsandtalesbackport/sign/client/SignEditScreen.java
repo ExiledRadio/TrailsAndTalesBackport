@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.EnumDyeColor;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntitySign;
 import net.minecraft.util.ChatAllowedCharacters;
 import net.minecraft.util.ResourceLocation;
@@ -49,14 +50,21 @@ public class SignEditScreen extends GuiScreen {
 
     private static final ModelSign MODEL = new ModelSign();
 
-    private final TileEntitySign sign;
+    private TileEntitySign sign;
     private final boolean front;
-    private final boolean hanging;
+    private boolean hanging;
     /** 26.2's flat texture for this sign, looked up once per screen ({@link #flatTexture}). */
     private ResourceLocation flat;
     private boolean flatChecked;
-    private final int lineHeight;
-    private final int maxWidth;
+    private int lineHeight;
+    private int maxWidth;
+    /**
+     * Opened on a stand-in sign: vanilla's {@code handleSignEditorOpen} makes one when the sign the player just placed has
+     * not reached the client yet, and the real one comes after it.
+     */
+    private final boolean standIn;
+    /** Ticks a stand-in waits for the real sign. */
+    private static final int STAND_IN_WAIT = 40;
     private final String[] messages = new String[4];
     private int line;
     private int cursor;
@@ -67,10 +75,8 @@ public class SignEditScreen extends GuiScreen {
     public SignEditScreen(TileEntitySign sign, boolean front) {
         this.sign = sign;
         this.front = front;
-        Block block = sign.getBlockType();
-        this.hanging = block != null && SignSides.isHanging(block);
-        this.lineHeight = this.hanging ? 9 : 10;
-        this.maxWidth = this.hanging ? 60 : 90;
+        sized();
+        this.standIn = sign.getWorld() == null || sign.getWorld().getTileEntity(sign.getPos()) != sign;
         ITextComponent[] lines = SignSides.lines(sign, front);
         for (int i = 0; i < 4; i++) {
             this.messages[i] = i < lines.length && lines[i] != null ? lines[i].getUnformattedText() : "";
@@ -107,11 +113,47 @@ public class SignEditScreen extends GuiScreen {
         }
     }
 
-    /** 1.20's {@code isValid}: the sign is still there and the player within 8 blocks of it. */
+    /** The sign's shape: a hanging sign's lines are shorter and closer together. */
+    private void sized() {
+        Block block = this.sign.getBlockType();
+        this.hanging = block != null && SignSides.isHanging(block);
+        this.lineHeight = this.hanging ? 9 : 10;
+        this.maxWidth = this.hanging ? 60 : 90;
+    }
+
+    /**
+     * 1.20's {@code isValid}: the sign is still there and the player within 8 blocks of it. The sign is the one in the
+     * world at that spot: a sign just placed often opens the editor on a stand-in before the real one arrives, and a
+     * resent chunk or block update replaces it too. The editor moves to the new one with what was typed; a stand-in
+     * waits for it a moment.
+     */
     private boolean valid() {
-        return this.mc.player != null && this.mc.world != null && !this.sign.isInvalid()
-                && this.mc.world.getTileEntity(this.sign.getPos()) == this.sign
-                && this.mc.player.getDistanceSqToCenter(this.sign.getPos()) <= SignSides.EDIT_DISTANCE_SQ;
+        if (this.mc.player == null || this.mc.world == null) {
+            return false;
+        }
+        TileEntity here = this.mc.world.getTileEntity(this.sign.getPos());
+        if (here instanceof TileEntitySign) {
+            if (here != this.sign) {
+                follow((TileEntitySign) here);
+            }
+        } else if (!this.standIn || this.frame > STAND_IN_WAIT) {
+            return false;
+        }
+        return this.mc.player.getDistanceSqToCenter(this.sign.getPos()) <= SignSides.EDIT_DISTANCE_SQ;
+    }
+
+    /** Moves the editor to the sign now in the world there, with the lines typed so far. */
+    private void follow(TileEntitySign now) {
+        this.sign = now;
+        this.flat = null;
+        this.flatChecked = false;
+        sized();
+        int at = this.line;
+        for (int i = 0; i < 4; i++) {
+            this.line = i;
+            set(this.messages[i]);
+        }
+        this.line = at;
     }
 
     @Override
