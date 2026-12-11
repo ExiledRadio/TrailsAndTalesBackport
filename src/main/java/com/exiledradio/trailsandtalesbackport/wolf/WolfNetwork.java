@@ -41,7 +41,7 @@ public final class WolfNetwork {
     static void sendState(EntityWolf wolf, EntityPlayerMP to) {
         WolfData data = WolfData.of(wolf);
         if (data != null && NetworkHandler.channel != null) {
-            NetworkHandler.channel.sendTo(new State(wolf.getEntityId(), data.variantOrPale().ordinal(), data.armor), to);
+            NetworkHandler.channel.sendTo(new State(wolf.getEntityId(), data.variantIdOrPale(), data.armor), to);
         }
     }
 
@@ -50,7 +50,7 @@ public final class WolfNetwork {
         WolfData data = WolfData.of(wolf);
         if (data != null && wolf.world instanceof WorldServer && NetworkHandler.channel != null) {
             ((WorldServer) wolf.world).getEntityTracker().sendToTracking(wolf, NetworkHandler.channel.getPacketFrom(
-                    new State(wolf.getEntityId(), data.variantOrPale().ordinal(), data.armor)));
+                    new State(wolf.getEntityId(), data.variantIdOrPale(), data.armor)));
         }
     }
 
@@ -63,13 +63,14 @@ public final class WolfNetwork {
 
     public static final class State implements IMessage {
         public int entity;
-        public int variant;
+        /** The variant's id: a data pack's has no fixed place (Backport Core 1.9.0). */
+        public String variant = WolfVariant.PALE.id();
         public ItemStack armor = ItemStack.EMPTY;
 
         public State() {
         }
 
-        State(int entity, int variant, ItemStack armor) {
+        State(int entity, String variant, ItemStack armor) {
             this.entity = entity;
             this.variant = variant;
             this.armor = armor.copy();
@@ -78,14 +79,14 @@ public final class WolfNetwork {
         @Override
         public void fromBytes(ByteBuf buf) {
             this.entity = buf.readInt();
-            this.variant = buf.readByte();
+            this.variant = ByteBufUtils.readUTF8String(buf);
             this.armor = ByteBufUtils.readItemStack(buf);
         }
 
         @Override
         public void toBytes(ByteBuf buf) {
             buf.writeInt(this.entity);
-            buf.writeByte(this.variant);
+            ByteBufUtils.writeUTF8String(buf, this.variant);
             ByteBufUtils.writeItemStack(buf, this.armor);
         }
 
@@ -93,7 +94,7 @@ public final class WolfNetwork {
             @Override
             public IMessage onMessage(State message, MessageContext ctx) {
                 com.exiledradio.trailsandtalesbackport.wolf.client.WolfClient.state(message.entity,
-                        WolfVariant.byOrdinal(message.variant), message.armor);
+                        message.variant, message.armor);
                 return null;
             }
         }

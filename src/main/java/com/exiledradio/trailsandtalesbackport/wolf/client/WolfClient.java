@@ -65,7 +65,7 @@ public final class WolfClient {
     }
 
     /** Packet 70, on the network thread. */
-    public static void state(final int id, final WolfVariant variant, final ItemStack armor) {
+    public static void state(final int id, final String variant, final ItemStack armor) {
         Minecraft.getMinecraft().addScheduledTask(() -> {
             WorldClient world = Minecraft.getMinecraft().world;
             Entity e = world == null ? null : world.getEntityByID(id);
@@ -81,14 +81,17 @@ public final class WolfClient {
     public static void joined(EntityWolf wolf) {
         Object[] s = PENDING.remove(wolf.getEntityId());
         if (s != null) {
-            apply(wolf, (WolfVariant) s[0], (ItemStack) s[1]);
+            apply(wolf, (String) s[0], (ItemStack) s[1]);
         }
     }
 
-    private static void apply(EntityWolf wolf, WolfVariant variant, ItemStack armor) {
+    private static void apply(EntityWolf wolf, String variant, ItemStack armor) {
         WolfData data = WolfData.of(wolf);
         if (data != null) {
-            data.variant = variant;
+            if (!data.setVariantId(variant)) {
+                data.variant = WolfVariant.PALE;
+                data.packId = null;
+            }
             data.armor = armor;
         }
     }

@@ -131,6 +131,7 @@ public final class WolfContent {
     public static void preInit() {
         if (enabled()) {
             WolfData.register();
+            WolfHooks.registerVariants();
         }
     }
 
@@ -199,7 +200,11 @@ public final class WolfContent {
         if (data.variant == null) {
             // Spawned (not yet in a chunk): 1.20.5's finalizeSpawn picks by biome. Loaded from a chunk without a
             // variant: saved before this mod, so pale, as 1.20.5's default.
-            data.variant = wolf.addedToChunk ? WolfVariant.PALE : WolfVariant.forBiome(wolf.world.getBiome(new BlockPos(wolf)));
+            if (wolf.addedToChunk) {
+                data.variant = WolfVariant.PALE;
+            } else {
+                WolfHooks.pickSpawnVariant(wolf, data);
+            }
         }
         WolfArmor.updateModifier(wolf, data);
         tamedHealth(wolf, data);
@@ -465,7 +470,7 @@ public final class WolfContent {
         if (event.getAnimal() instanceof EntityWolf && event.getTamer() instanceof EntityPlayerMP) {
             WolfData data = WolfData.of((EntityWolf) event.getAnimal());
             if (data != null) {
-                grant(event.getTamer(), WHOLE_PACK, data.variantOrPale().id());
+                grant(event.getTamer(), WHOLE_PACK, data.variantIdOrPale());
             }
         }
     }
@@ -489,7 +494,7 @@ public final class WolfContent {
         if (data == null || da == null || db == null) {
             return;
         }
-        data.variant = a.getRNG().nextBoolean() ? da.variantOrPale() : db.variantOrPale();
+        data.setVariantId(a.getRNG().nextBoolean() ? da.variantIdOrPale() : db.variantIdOrPale());
         if (pup.isTamed()) {
             pup.setCollarColor(a.getRNG().nextBoolean() ? a.getCollarColor() : b.getCollarColor());
             pup.getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(TAME_HEALTH);

@@ -122,11 +122,42 @@ public class RenderWolfVariant extends RenderWolf {
 
     @Override
     protected ResourceLocation getEntityTexture(EntityWolf wolf) {
-        ResourceLocation[] t = (modernBaby(wolf) ? BABY_TEXTURES : TEXTURES).get(variant(wolf));
+        boolean baby = modernBaby(wolf);
+        String state = wolf.isTamed() ? "tame" : wolf.isAngry() ? "angry" : "wild";
+        ResourceLocation pack = packTexture(wolf, baby ? "baby_" + state : state);
+        if (pack != null) {
+            return pack;
+        }
+        ResourceLocation[] t = (baby ? BABY_TEXTURES : TEXTURES).get(variant(wolf));
         if (wolf.isTamed()) {
             return t[1];
         }
         return wolf.isAngry() ? t[2] : t[0];
+    }
+
+    /**
+     * A data pack's texture for the wolf's variant (Backport Core 1.9.0's {@code wolf_variant}), or null for this
+     * mod's own. Only once a pack changed wolf variants; a pack's {@code minecraft:} texture for one of the nine is
+     * this mod's copy (1.12.2 has none of them), so ours is kept.
+     */
+    @javax.annotation.Nullable
+    static ResourceLocation packTexture(EntityWolf wolf, String name) {
+        com.exiledradio.backportcore.datapack.registry.MobVariants.Kind kind =
+                com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.WOLF;
+        if (!com.exiledradio.backportcore.datapack.registry.MobVariants.packChanged(kind)) {
+            return null;
+        }
+        WolfData data = WolfData.of(wolf);
+        com.exiledradio.backportcore.datapack.registry.MobVariants.Variant v = data == null ? null
+                : com.exiledradio.backportcore.datapack.registry.MobVariants.get(kind, data.variantIdOrPale());
+        ResourceLocation t = v == null ? null : v.texture(name);
+        if (t == null && v != null && name.startsWith("baby_")) {
+            t = v.texture(name.substring(5));
+        }
+        if (t == null || v.owner != null && "minecraft".equals(t.getNamespace())) {
+            return null;
+        }
+        return t;
     }
 
     @Override

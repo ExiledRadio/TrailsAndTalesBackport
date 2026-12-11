@@ -32,9 +32,10 @@ public final class WolfHooks {
 
     /** 1.20.5's {@code Wolf.WolfPackData}. */
     public static final class PackData implements IEntityLivingData {
-        public final WolfVariant variant;
+        /** The pack's variant id: one of the nine, or a data pack's (Backport Core 1.9.0). */
+        public final String variant;
 
-        public PackData(WolfVariant variant) {
+        public PackData(String variant) {
             this.variant = variant;
         }
     }
@@ -50,14 +51,59 @@ public final class WolfHooks {
             return data;
         }
         if (data instanceof PackData) {
-            d.variant = ((PackData) data).variant;
+            d.setVariantId(((PackData) data).variant);
             return data;
         }
         if (d.variant == null) {
-            d.variant = WolfVariant.forBiome(wolf.world.getBiome(new BlockPos(wolf)));
+            pickSpawnVariant(wolf, d);
         }
         // Spawn data some other mod made is left as it is (vanilla wolves pass none).
-        return data == null ? new PackData(d.variant) : data;
+        return data == null ? new PackData(d.variantIdOrPale()) : data;
+    }
+
+    /**
+     * A new wolf's variant: its biome's, or, once a data pack changed or added wolf variants, today's pick over
+     * them all (Backport Core 1.9.0's {@code wolf_variant}).
+     */
+    static void pickSpawnVariant(EntityWolf wolf, WolfData d) {
+        BlockPos pos = new BlockPos(wolf);
+        com.exiledradio.backportcore.datapack.registry.MobVariants.Kind kind =
+                com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.WOLF;
+        if (com.exiledradio.backportcore.datapack.registry.MobVariants.packChanged(kind)) {
+            String id = com.exiledradio.backportcore.datapack.registry.MobVariants.pick(kind, wolf.world, pos, wolf.world.rand);
+            if (id != null && d.setVariantId(id)) {
+                return;
+            }
+        }
+        d.variant = WolfVariant.forBiome(wolf.world.getBiome(pos));
+        d.packId = null;
+    }
+
+    /** Registers the nine with Backport Core's {@code wolf_variant} (1.9.0), by their biome rule. Pre-init. */
+    static void registerVariants() {
+        for (final WolfVariant v : WolfVariant.values()) {
+            java.util.Map<String, ResourceLocation> tex = new java.util.LinkedHashMap<String, ResourceLocation>();
+            String ns = v == WolfVariant.PALE ? "minecraft" : com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport.MOD_ID;
+            String mod = com.exiledradio.trailsandtalesbackport.TrailsAndTalesBackport.MOD_ID;
+            String stem = "textures/entity/wolf/" + v.texture;
+            tex.put("wild", new ResourceLocation(ns, stem + ".png"));
+            tex.put("tame", new ResourceLocation(ns, stem + "_tame.png"));
+            tex.put("angry", new ResourceLocation(ns, stem + "_angry.png"));
+            tex.put("baby_wild", new ResourceLocation(mod, stem + "_baby.png"));
+            tex.put("baby_tame", new ResourceLocation(mod, stem + "_tame_baby.png"));
+            tex.put("baby_angry", new ResourceLocation(mod, stem + "_angry_baby.png"));
+            java.util.List<com.exiledradio.backportcore.datapack.registry.MobVariants.Spawn> spawns =
+                    new java.util.ArrayList<com.exiledradio.backportcore.datapack.registry.MobVariants.Spawn>();
+            spawns.add(new com.exiledradio.backportcore.datapack.registry.MobVariants.Spawn(
+                    (world, pos) -> world.getBiome(pos).getRegistryName() != null
+                            && WolfVariant.forBiomePath(world.getBiome(pos).getRegistryName().getPath()) == v, 1));
+            if (v == WolfVariant.PALE) {
+                spawns.add(new com.exiledradio.backportcore.datapack.registry.MobVariants.Spawn(null, 0));
+            }
+            com.exiledradio.backportcore.datapack.registry.MobVariants.register(
+                    com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.WOLF, new ResourceLocation(v.id()),
+                    tex, "normal", spawns, v);
+        }
     }
 
     /** P5: the first line of {@code EntityWolf.readEntityFromNBT}. */
@@ -66,21 +112,31 @@ public final class WolfHooks {
             return;
         }
         WolfData d = WolfData.of(wolf);
-        WolfVariant v = byTag(tag.getString("variant"));
-        if (d != null && v != null) {
-            d.variant = v;
+        String id = idOfTag(tag.getString("variant"));
+        if (d != null && id != null) {
+            d.setVariantId(id);
         }
     }
 
     /** P5: the first line of {@code EntityWolf.writeEntityToNBT}. */
     public static void writeNbt(EntityWolf wolf, NBTTagCompound tag) {
         WolfData d = WolfContent.enabled() ? WolfData.of(wolf) : null;
-        if (d != null && d.variant != null) {
-            tag.setString("variant", d.variant.id());
+        String id = d == null ? null : d.missing != null ? d.missing : d.variantId();
+        if (id != null) {
+            tag.setString("variant", id);
         }
     }
 
     /** @return the variant of a tag value, with or without its namespace (1.20.5 reads a resource location) */
+    @Nullable
+    static String idOfTag(String value) {
+        try {
+            return new ResourceLocation(value).toString();
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
     @Nullable
     static WolfVariant byTag(String value) {
         try {
