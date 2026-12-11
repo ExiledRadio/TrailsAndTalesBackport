@@ -95,6 +95,7 @@ public class TileSuspicious extends TileEntity {
         LootTable table = world.getLootTableManager().getLootTableFromLocation(name);
         if (player instanceof EntityPlayerMP) {
             ArchaeologyContent.lootGenerated((EntityPlayerMP) player, name);
+            com.exiledradio.backportcore.advancement.ModernTriggers.containerLoot((EntityPlayerMP) player, name.toString());
         }
         LootContext.Builder context = new LootContext.Builder(world);
         if (player != null) {
