@@ -79,7 +79,7 @@ public final class LeftoversSelfTest implements SelfTest {
                 "and takes its biome's variant: " + (d1 == null ? null : d1.variant));
         net.minecraft.entity.passive.EntityWolf second = new net.minecraft.entity.passive.EntityWolf(c.world);
         second.setPosition(at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D);
-        second.onInitialSpawn(c.world.getDifficultyForLocation(at), new com.exiledradio.trailsandtalesbackport.wolf.WolfHooks.PackData(com.exiledradio.trailsandtalesbackport.wolf.WolfVariant.ASHEN));
+        second.onInitialSpawn(c.world.getDifficultyForLocation(at), new com.exiledradio.trailsandtalesbackport.wolf.WolfHooks.PackData(com.exiledradio.trailsandtalesbackport.wolf.WolfVariant.ASHEN.id()));
         c.eq(com.exiledradio.trailsandtalesbackport.wolf.WolfVariant.ASHEN, com.exiledradio.trailsandtalesbackport.wolf.WolfData.of(second).variant, "the pack's next wolf takes the pack's variant, whatever its biome");
 
         NBTTagCompound summon = new NBTTagCompound();

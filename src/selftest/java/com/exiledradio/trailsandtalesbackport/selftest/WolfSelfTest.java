@@ -609,13 +609,13 @@ public final class WolfSelfTest implements SelfTest {
         armor.setItemDamage(5);
         WolfNetwork.State out = new WolfNetwork.State();
         out.entity = 1234;
-        out.variant = WolfVariant.STRIPED.ordinal();
+        out.variant = WolfVariant.STRIPED.id();
         out.armor = armor;
         ByteBuf buf = Unpooled.buffer();
         out.toBytes(buf);
         WolfNetwork.State in = new WolfNetwork.State();
         in.fromBytes(buf);
-        c.ok(in.entity == 1234 && WolfVariant.byOrdinal(in.variant) == WolfVariant.STRIPED && in.armor.getItemDamage() == 5,
+        c.ok(in.entity == 1234 && WolfVariant.byId(in.variant) == WolfVariant.STRIPED && in.armor.getItemDamage() == 5,
                 "the state packet round-trips");
         c.eq(WolfVariant.PALE, WolfVariant.byOrdinal(99), "an unknown variant is pale");
     }
