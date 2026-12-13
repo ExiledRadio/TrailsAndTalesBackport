@@ -1,3 +1,7 @@
+# Next version
+
+*   With Tricky Trials Backport, camels have an undead kind: the camel husk, ridden by a husk and a parched in deserts.
+
 # 1.2.2
 
 *   Fixed: placing a sign closed the editing screen before you could write, on servers and in laggy single player.
