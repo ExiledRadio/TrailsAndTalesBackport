@@ -42,8 +42,7 @@ import java.util.WeakHashMap;
  * <p>A head on top of a note block makes it play that mob's sound instead of a note (1.20's
  * {@code NoteBlockInstrument} mob-head instruments: pitch 1, volume 3, record category, no note particle):
  * skeleton, wither skeleton, zombie, creeper, ender dragon, piglin. A player head is an instrument too, but
- * with no sound of its own (1.20 reads one from the head's {@code note_block_sound}, which 1.12.2's heads
- * cannot carry), so it plays nothing. 1.12.2's note block plays nothing at all with a block above it, so
+ * with no sound of its own unless a data pack or structure gave the head a {@code note_block_sound}. 1.12.2's note block plays nothing at all with a block above it, so
  * every case here is added, none replaced:
  * <ul>
  *   <li><b>Using it</b> (right click): vanilla still tunes it; the head's sound plays.</li>
@@ -104,7 +103,9 @@ public final class NoteBlockHeads {
             case 5:
                 return HeadsContent.IMITATE_ENDER_DRAGON;
             default:
-                return null; // the player head (3): 1.20's custom-head instrument with no sound set
+                // The player head (3): the sound its data names (note_block_sound), which Backport Core keeps with it.
+                String own = tile.getTileData().getCompoundTag("backportcore:kept").getString("note_block_sound");
+                return own.isEmpty() ? null : SoundEvent.REGISTRY.getObject(new net.minecraft.util.ResourceLocation(own));
         }
     }
 

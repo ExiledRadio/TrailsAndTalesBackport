@@ -152,6 +152,15 @@ public class BlockPinkPetals extends BlockBush implements IGrowable {
         }
     }
 
+    /**
+     * 1.12.2's plants check the ground under them at random too; today's only when a neighbor changes, so what a
+     * structure put on another block (petals on a village path) stays.
+     */
+    @Override
+    public void updateTick(World world, BlockPos pos, IBlockState state, Random rand) {
+        // nothing
+    }
+
     /** @return true if more petals can be placed into this state */
     public static boolean canAddTo(IBlockState state) {
         return state.getBlock() instanceof BlockPinkPetals && state.getValue(AMOUNT) < 4;
