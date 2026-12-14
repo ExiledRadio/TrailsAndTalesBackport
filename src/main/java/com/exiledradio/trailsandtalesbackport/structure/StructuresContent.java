@@ -141,7 +141,7 @@ public final class StructuresContent {
         MapGenStructureIO.registerStructure(TrailRuinsStructure.Start.class, TrailRuinsStructure.SAVE_NAME);
         MapGenStructureIO.registerStructureComponent(TrailRuinsPiece.class, TrailRuinsPiece.SAVE_NAME);
         ScatteredStructure.register(Structures.TRAIL_RUINS,
-                world -> generates() && world.provider.getDimension() == 0 && FlatWorlds.structure(world, Structures.TRAIL_RUINS)
+                world -> generates() && (world.provider.getDimension() == 0 || com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)) && FlatWorlds.structure(world, Structures.TRAIL_RUINS)
                         ? new TrailRuinsStructure() : null);
         StructureLocate.scattered("minecraft:trail_ruins", Structures.TRAIL_RUINS, null, "minecraft:trail_ruins");
         // 1.20's terrain_adaptation: bury. A terrain that adapts to structures does it in its own noise.
