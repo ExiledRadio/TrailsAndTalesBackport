@@ -1,6 +1,8 @@
 # Next version
 
 *   With Tricky Trials Backport, camels have an undead kind: the camel husk, ridden by a husk and a parched in deserts.
+*   Pink petals that a data pack's structure puts on paths and other blocks no longer drop as items.
+*   A note block under a player head plays the sound a data pack gave the head.
 
 # 1.2.2
 
