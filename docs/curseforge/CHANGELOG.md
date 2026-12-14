@@ -1,12 +1,12 @@
-# Next version
+# 1.3.0
 
-*   With Tricky Trials Backport, camels have an undead kind: the camel husk, ridden by a husk and a parched in deserts.
-*   Pink petals that a data pack's structure puts on paths and other blocks no longer drop as items.
+*   With Tricky Trials Backport 1.4.0, camels have an undead kind: the camel husk, ridden by a husk and a parched in deserts.
+*   Data packs can add and change wolf variants.
+*   Data pack advancements can test for the loot you brush out of suspicious sand and gravel.
 *   A note block under a player head plays the sound a data pack gave the head.
-
-# 1.2.2
-
+*   Fixed: pink petals that a data pack's structure put on paths dropped as items. New chunks only.
 *   Fixed: placing a sign closed the editing screen before you could write, on servers and in laggy single player.
+*   Needs Backport Core 1.9.0 or later.
 
 # 1.2.1
 
