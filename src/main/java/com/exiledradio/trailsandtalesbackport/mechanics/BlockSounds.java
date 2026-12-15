@@ -38,6 +38,7 @@ import java.util.Map;
  *       ({@code SpongeBlock.tryAbsorbWater}). The wet state's sound is picked by the method P15 adds to
  *       {@code BlockSponge}.</li>
  *   <li>1.20.5 (24w10a): cobwebs get their own sounds ({@code SoundType.COBWEB}; 1.12.2: stone).</li>
+ *   <li>1.19.3 (22w42a): the gold and iron pressure plates sound as metal (1.12.2: wood).</li>
  *   <li>1.20 (23w12a): Wither's color is 7561558 (1.12.2: 3484199), the color of its particles.</li>
  * </ul>
  * The sound types and the color are set on the vanilla objects when the game starts and again whenever the setting
@@ -109,7 +110,20 @@ public final class BlockSounds {
         set(Blocks.POWERED_COMPARATOR, on ? SoundType.STONE : null);
         set(Blocks.SPONGE, on ? SPONGE : null);
         set(Blocks.WEB, on ? COBWEB : null);
+        boolean plates = on && com.exiledradio.backportcore.sound.ModernSounds.on();
+        plate(Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE, plates);
+        plate(Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE, plates);
         setColor(MobEffects.WITHER, ModConfig.mechanics.witherColor ? WITHER_COLOR : WITHER_COLOR_1122);
+    }
+
+    /** 1.19.3: the gold and iron pressure plates sound as metal, not wood. One with another sound (Tricky Trials' iron) keeps it. */
+    private static void plate(Block block, boolean on) {
+        SoundType now = block.getSoundType();
+        if (on && now == SoundType.WOOD) {
+            set(block, SoundType.METAL);
+        } else if (!on && now == SoundType.METAL && ORIGINAL.containsKey(block)) {
+            set(block, null);
+        }
     }
 
     /** Sets a block's sound type; null puts back the one it had before this class first changed it. */
@@ -126,6 +140,12 @@ public final class BlockSounds {
         } catch (Exception e) {
             TrailsAndTalesBackport.LOGGER.error("Could not set the sound type of {}", block.getRegistryName(), e);
         }
+    }
+
+    /** Backport Core's {@code lookAndFeel.sounds} also decides the pressure plates. */
+    @SubscribeEvent
+    public static void configSaved(ConfigChangedEvent.PostConfigChangedEvent event) {
+        apply();
     }
 
     private static void setColor(Potion potion, int color) {
