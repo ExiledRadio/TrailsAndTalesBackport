@@ -6,6 +6,7 @@
 *   A note block under a player head plays the sound a data pack gave the head.
 *   Fixed: pink petals that a data pack's structure put on paths dropped as items. New chunks only.
 *   Fixed: placing a sign closed the editing screen before you could write, on servers and in laggy single player.
+*   1.20's sounds: wooden doors, trapdoors and fence gates are a little quieter, gold and iron pressure plates click lower and sound like metal, and slimes follow the Hostile slider. Setting: Core's Newer Sounds (on).
 *   Needs Backport Core 1.9.0 or later.
 
 # 1.2.1
