@@ -3,7 +3,6 @@
 *   With Tricky Trials Backport, camels have an undead kind: the camel husk, ridden by a husk and a parched in deserts.
 *   Pink petals that a data pack's structure puts on paths and other blocks no longer drop as items.
 *   A note block under a player head plays the sound a data pack gave the head.
-*   **1.19.3 to 1.20.6's sounds**: wooden doors, trapdoors and fence gates are a little quieter, gold and iron pressure plates click lower and sound like metal, and slimes and magma cubes follow the Hostile slider. Needs Backport Core 1.9.0. Switch: Newer Sounds, in Core's Look and Feel settings (on).
 
 # 1.2.2
 
