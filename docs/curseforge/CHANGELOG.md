@@ -1,3 +1,7 @@
+# 1.3.1
+
+*   Fixed: in a world hosted from a player's own game (such as Open to LAN), friends could be disconnected when a mob or player near them got a potion effect, and again each time they rejoined. A wolf's armor or variant changing could do the same.
+
 # 1.3.0
 
 *   With Tricky Trials Backport 1.4.0, camels have an undead kind: the camel husk, ridden by a husk and a parched in deserts.

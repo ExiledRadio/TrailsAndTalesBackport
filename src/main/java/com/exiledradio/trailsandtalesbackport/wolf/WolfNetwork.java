@@ -45,19 +45,20 @@ public final class WolfNetwork {
         }
     }
 
-    /** Sends the wolf's state to every player tracking it. */
+    /**
+     * Sends the wolf's state to every player tracking it: through the channel, which gives each player a copy. One
+     * FMLProxyPacket sent to two players disconnects the second (its buffer is released by the first).
+     */
     static void broadcastState(EntityWolf wolf) {
         WolfData data = WolfData.of(wolf);
         if (data != null && wolf.world instanceof WorldServer && NetworkHandler.channel != null) {
-            ((WorldServer) wolf.world).getEntityTracker().sendToTracking(wolf, NetworkHandler.channel.getPacketFrom(
-                    new State(wolf.getEntityId(), data.variantIdOrPale(), data.armor)));
+            NetworkHandler.channel.sendToAllTracking(new State(wolf.getEntityId(), data.variantIdOrPale(), data.armor), wolf);
         }
     }
 
     static void broadcastArmorBroke(EntityWolf wolf, ItemStack broken) {
         if (wolf.world instanceof WorldServer && NetworkHandler.channel != null) {
-            ((WorldServer) wolf.world).getEntityTracker().sendToTracking(wolf, NetworkHandler.channel.getPacketFrom(
-                    new ArmorBroke(wolf.getEntityId(), broken)));
+            NetworkHandler.channel.sendToAllTracking(new ArmorBroke(wolf.getEntityId(), broken), wolf);
         }
     }
 
