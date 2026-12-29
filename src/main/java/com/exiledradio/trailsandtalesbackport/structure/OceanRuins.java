@@ -31,7 +31,7 @@ import java.util.WeakHashMap;
  * with Backport Core's templates; nothing here names its classes: its ruins are Core's ocean ruin kind
  * ({@code ScatteredStructure.of(world, "ocean_ruin")}), its pieces Core's {@code TemplatePiece}s, and a piece's
  * warm or cold is the {@code BiomeType} it saves. Without Update Aquatic there are no ocean ruins
- * ({@code docs/PLAN.md}: the ocean-ruin loot then comes from fallback loot, Decided 3).
+ * (the ocean-ruin loot then comes from fallback loot).
  *
  * <p>Which blocks the capped processor picks depends on what survives the ruin's integrity, which Backport Core rolls
  * with its own per-position random (Update Aquatic's ruins are 1.13's, not 1.20's, so they are not vanilla's block
